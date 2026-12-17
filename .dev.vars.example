@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# From https://discord.com/developers/applications (OAuth2 page of your application):
+DISCORD_CLIENT_ID=
+DISCORD_CLIENT_SECRET=

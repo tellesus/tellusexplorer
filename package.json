@@ -1,0 +1,41 @@
+{
+	"name": "tellus-explorer",
+	"private": true,
+	"type": "module",
+	"description": "Tellus Explorer: an always-on campaign companion for hex crawl campaigns set on Tellus.",
+	"scripts": {
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"typecheck": "cf workers types && tsc -p tsconfig.json && tsc -p tsconfig.web.json",
+		"test": "vp test run"
+	},
+	"dependencies": {
+		"hono": "^5.0.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "^2.0.0",
+		"@cloudflare/vitest-plugin": "^1.12.1",
+		"@types/react": "^19.0.0",
+		"@types/react-dom": "^19.0.0",
+		"cf": "^1.1.0",
+		"typescript": "^7.0.2",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+		"vite-plus": "1.11.0",
+		"vitest": "5.1.2"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": "^22.23.0 || ^24.22.0 || ^26.12.0"
+	},
+	"allowScripts": {
+		"workerd@1.20261210.1": true,
+		"esbuild@0.28.2": true
+	}
+}
