@@ -7,6 +7,8 @@ export interface HexRow {
 	col: number;
 	row: number;
 	terrain: string | null;
+	level?: number | null;
+	paths?: string | null;
 	name: string | null;
 	player_text: string | null;
 	dm_notes: string | null;
@@ -16,6 +18,8 @@ export interface HexRow {
 
 export function dmHexView(h: HexRow): HexView {
 	const v: HexView = { col: h.col, row: h.row, stage: h.stage ?? 0, terrain: h.terrain ?? "unknown" };
+	if (h.level) v.level = h.level;
+	if (h.paths) v.paths = h.paths;
 	if (h.name) v.name = h.name;
 	if (h.player_text) v.text = h.player_text;
 	if (h.dm_notes) v.dmNotes = h.dm_notes;
@@ -25,7 +29,7 @@ export function dmHexView(h: HexRow): HexView {
 
 /**
  * Hidden: nothing at all. Rumoured: where it is, and its name if it has one.
- * Sighted: the terrain and the picture. Visited and Explored: the description too.
+ * Sighted: the terrain, its height, what runs through it, and the picture. Visited and Explored: the description too.
  */
 export function playerHexView(h: HexRow): HexView | null {
 	const stage = h.stage ?? 0;
@@ -34,6 +38,8 @@ export function playerHexView(h: HexRow): HexView | null {
 	if (h.name) v.name = h.name;
 	if (stage >= HEX.sighted) {
 		v.terrain = h.terrain ?? "unknown";
+		if (h.level) v.level = h.level;
+		if (h.paths) v.paths = h.paths;
 		if (h.has_tile) v.tile = true;
 	}
 	if (stage >= HEX.visited && h.player_text) v.text = h.player_text;

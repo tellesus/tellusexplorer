@@ -5,10 +5,11 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { type Grid, type Orientation, defaultGrid, neighbors } from "../../shared/hex.ts";
 import { newId } from "../../shared/ids.ts";
-import { HEX, HEX_STAGES, type HexView, type MapSummary, type MapView, type NoteView, PLACE, PLACE_STAGES } from "../../shared/types.ts";
+import { HEX, HEX_STAGES, type HexView, MAX_LEVEL, MIN_LEVEL, type MapSummary, type MapView, type NoteView, PLACE, PLACE_STAGES } from "../../shared/types.ts";
 import { type App, type Ctx, badRequest, cid, forbidden, notFound, readBody, requireDm, requireWriter } from "../../worker/app.ts";
 import { all, batch, first, run } from "../../worker/db.ts";
 import { logEvent } from "../../worker/events.ts";
+import { marksOn } from "../bastion/api.ts";
 import { linkerFor } from "../lore/links.ts";
 import { type HexRow, type PlaceRow, dmHexView, dmPlaceView, hexStageForPlace, placeOpensMap, playerHexView, playerPlaceView } from "./rules.ts";
 
@@ -30,6 +31,7 @@ interface MapRow {
 	party_col: number | null;
 	party_row: number | null;
 	party_place_id: string | null;
+	ambience_file_id: string | null;
 }
 interface ParentRow {
 	place_id: string;
@@ -99,8 +101,16 @@ mapApi.get("/maps", async (c) => {
 
 async function hexRows(c: Ctx, mapId: string): Promise<HexRow[]> {
 	const db = c.env.DB;
+	// A player's copy starts from what the party has found, so a big map costs them only the part they know.
+	if (!c.get("viewer").isDm) {
+		return await all<HexRow>(
+			db,
+			"SELECT s.col, s.row, s.stage, h.terrain, h.level, h.paths, h.name, h.player_text, NULL AS dm_notes, (SELECT 1 FROM map_tiles t WHERE t.map_id = s.map_id AND t.col = s.col AND t.row = s.row) AS has_tile FROM hex_state s LEFT JOIN hexes h ON h.map_id = s.map_id AND h.col = s.col AND h.row = s.row WHERE s.map_id = ? AND s.stage > 0",
+			mapId,
+		);
+	}
 	const [content, state, tiles] = await Promise.all([
-		all<{ col: number; row: number; terrain: string; name: string; player_text: string; dm_notes: string }>(db, "SELECT col, row, terrain, name, player_text, dm_notes FROM hexes WHERE map_id = ?", mapId),
+		all<{ col: number; row: number; terrain: string; level: number; paths: string; name: string; player_text: string; dm_notes: string }>(db, "SELECT col, row, terrain, level, paths, name, player_text, dm_notes FROM hexes WHERE map_id = ?", mapId),
 		all<{ col: number; row: number; stage: number }>(db, "SELECT col, row, stage FROM hex_state WHERE map_id = ?", mapId),
 		all<{ col: number; row: number }>(db, "SELECT col, row FROM map_tiles WHERE map_id = ?", mapId),
 	]);
@@ -126,9 +136,10 @@ const placeRows = (c: Ctx, mapId: string): Promise<PlaceRow[]> =>
 mapApi.get("/maps/:mid", async (c) => {
 	const v = c.get("viewer");
 	const { map, parent } = await openMap(c);
-	const [hexes, places, noteRows] = await Promise.all([
+	const [hexes, places, bastions, noteRows] = await Promise.all([
 		hexRows(c, map.id),
 		placeRows(c, map.id),
+		map.kind === "hex" ? marksOn(c, map.id) : [],
 		all<{ id: string; col: number | null; row: number | null; text: string; shared: number; author_id: string; author: string | null }>(
 			c.env.DB,
 			"SELECT n.id, n.col, n.row, n.text, n.shared, n.author_id, m.display_name AS author FROM map_notes n LEFT JOIN members m ON m.campaign_id = ? AND m.user_id = n.author_id WHERE n.map_id = ? ORDER BY n.created_at",
@@ -180,11 +191,13 @@ mapApi.get("/maps/:mid", async (c) => {
 		hexes: hexViews,
 		places: placeViews,
 		notes,
+		bastions,
 	};
 	if (v.isDm) {
 		view.cols = map.cols;
 		view.rows = map.rows;
 	}
+	if (map.ambience_file_id) view.ambienceFileId = map.ambience_file_id;
 	// The whole picture of a hex map goes only to the DM: players get it hex by hex.
 	if (view.image && map.image_file_id && (v.isDm || map.kind === "pin")) view.image.fileId = map.image_file_id;
 	return c.json(view);
@@ -242,11 +255,16 @@ mapApi.patch("/maps/:mid", async (c) => {
 			orientation: z.enum(["pointy", "flat"]).optional(),
 			grid: z.object({ size: z.number().min(2).max(2000), originX: z.number().min(-5000).max(50_000), originY: z.number().min(-5000).max(50_000) }).optional(),
 			image: z.object({ fileId: z.string(), w: z.number().int().min(1).max(40_000), h: z.number().int().min(1).max(40_000) }).nullable().optional(),
+			ambience: z.object({ fileId: z.string() }).nullable().optional(),
 		}),
 	);
 	if (body.image) {
 		const f = await first<{ id: string }>(c.env.DB, "SELECT id FROM files WHERE id = ? AND campaign_id = ?", body.image.fileId, cid(c));
 		if (!f) throw badRequest("That picture was not found.");
+	}
+	if (body.ambience) {
+		const f = await first<{ id: string }>(c.env.DB, "SELECT id FROM files WHERE id = ? AND campaign_id = ? AND purpose = 'map-ambience'", body.ambience.fileId, cid(c));
+		if (!f) throw badRequest("That sound was not found.");
 	}
 	const orientation = body.orientation ?? map.orientation;
 	// Turning the hexes changes where they sit, so an old grid no longer fits.
@@ -264,6 +282,7 @@ mapApi.patch("/maps/:mid", async (c) => {
 	if (body.image !== undefined) {
 		await run(c.env.DB, "UPDATE maps SET image_file_id = ?, image_w = ?, image_h = ? WHERE id = ?", body.image?.fileId ?? null, body.image?.w ?? null, body.image?.h ?? null, map.id);
 	}
+	if (body.ambience !== undefined) await run(c.env.DB, "UPDATE maps SET ambience_file_id = ? WHERE id = ?", body.ambience?.fileId ?? null, map.id);
 	return c.json({ ok: true });
 });
 
@@ -290,6 +309,7 @@ mapApi.delete("/maps/:mid", async (c) => {
 		c.env.DB.prepare("DELETE FROM hex_state WHERE map_id = ?").bind(map.id),
 		c.env.DB.prepare("DELETE FROM map_tiles WHERE map_id = ?").bind(map.id),
 		c.env.DB.prepare("DELETE FROM map_notes WHERE map_id = ?").bind(map.id),
+		c.env.DB.prepare("UPDATE bastions SET map_id = NULL, col = NULL, row = NULL WHERE map_id = ?").bind(map.id),
 		c.env.DB.prepare("DELETE FROM maps WHERE id = ?").bind(map.id),
 	]);
 	await deleteTiles(c, map.id);
@@ -306,17 +326,26 @@ mapApi.put("/maps/:mid/hexes", async (c) => {
 		c,
 		z.object({
 			hexes: z
-				.array(cell.extend({ terrain: z.string().max(30).optional(), name: z.string().max(80).optional(), text: z.string().max(8000).optional(), dmNotes: z.string().max(8000).optional() }))
+				.array(
+					cell.extend({
+						terrain: z.string().max(30).optional(),
+						level: z.number().int().min(MIN_LEVEL).max(MAX_LEVEL).optional(),
+						paths: z.string().regex(/^[rtw]{0,3}$/).optional(),
+						name: z.string().max(80).optional(),
+						text: z.string().max(8000).optional(),
+						dmNotes: z.string().max(8000).optional(),
+					}),
+				)
 				.min(1)
 				.max(3000),
 		}),
 	);
 	if (body.hexes.some((h) => !inBounds(map, h.col, h.row))) throw badRequest("A hex lies outside this map.");
 	const sql =
-		"INSERT INTO hexes (map_id, col, row, terrain, name, player_text, dm_notes) VALUES (?1, ?2, ?3, COALESCE(?4, 'unknown'), COALESCE(?5, ''), COALESCE(?6, ''), COALESCE(?7, '')) ON CONFLICT (map_id, col, row) DO UPDATE SET terrain = COALESCE(?4, terrain), name = COALESCE(?5, name), player_text = COALESCE(?6, player_text), dm_notes = COALESCE(?7, dm_notes)";
+		"INSERT INTO hexes (map_id, col, row, terrain, name, player_text, dm_notes, level, paths) VALUES (?1, ?2, ?3, COALESCE(?4, 'unknown'), COALESCE(?5, ''), COALESCE(?6, ''), COALESCE(?7, ''), COALESCE(?8, 0), COALESCE(?9, '')) ON CONFLICT (map_id, col, row) DO UPDATE SET terrain = COALESCE(?4, terrain), name = COALESCE(?5, name), player_text = COALESCE(?6, player_text), dm_notes = COALESCE(?7, dm_notes), level = COALESCE(?8, level), paths = COALESCE(?9, paths)";
 	await batch(
 		c.env.DB,
-		body.hexes.map((h) => c.env.DB.prepare(sql).bind(map.id, h.col, h.row, h.terrain ?? null, h.name ?? null, h.text ?? null, h.dmNotes ?? null)),
+		body.hexes.map((h) => c.env.DB.prepare(sql).bind(map.id, h.col, h.row, h.terrain ?? null, h.name ?? null, h.text ?? null, h.dmNotes ?? null, h.level ?? null, h.paths ?? null)),
 	);
 	return c.json({ ok: true });
 });

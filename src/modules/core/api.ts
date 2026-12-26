@@ -295,7 +295,8 @@ coreApi.post("/campaigns/:cid/sessions/end", async (c) => {
 // ---------- uploads ----------
 
 const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
-const PURPOSES: Record<string, number> = { "map-source": 30_000_000, "map-image": 12_000_000, "lore-art": 5_000_000, "place-art": 5_000_000 };
+const AUDIO_TYPES = new Set(["audio/mpeg", "audio/mp4", "audio/ogg", "audio/webm", "audio/wav", "audio/x-wav"]);
+const PURPOSES: Record<string, number> = { "map-source": 30_000_000, "map-image": 12_000_000, "lore-art": 5_000_000, "place-art": 5_000_000, "map-ambience": 12_000_000, "bastion-art": 5_000_000 };
 
 export const fileKey = (campaignId: string, fileId: string): string => `c/${campaignId}/f/${fileId}`;
 
@@ -307,8 +308,10 @@ coreApi.post("/campaigns/:cid/files", async (c) => {
 	const limit = PURPOSES[purpose];
 	if (!limit) throw badRequest("Unknown kind of upload.");
 	if (!(file instanceof File)) throw badRequest("No file was sent.");
-	if (!IMAGE_TYPES.has(file.type)) throw badRequest("Only PNG, JPEG, WebP or GIF pictures can be uploaded.");
-	if (file.size > limit) throw badRequest(`That picture is too big (the limit is ${Math.round(limit / 1_000_000)} MB).`);
+	if (purpose === "map-ambience") {
+		if (!AUDIO_TYPES.has(file.type)) throw badRequest("Only MP3, M4A, Ogg, WebM or WAV sound can be uploaded.");
+	} else if (!IMAGE_TYPES.has(file.type)) throw badRequest("Only PNG, JPEG, WebP or GIF pictures can be uploaded.");
+	if (file.size > limit) throw badRequest(`That file is too big (the limit is ${Math.round(limit / 1_000_000)} MB).`);
 	const id = newId();
 	await c.env.FILES.put(fileKey(cid(c), id), file.stream(), { httpMetadata: { contentType: file.type } });
 	await run(c.env.DB, "INSERT INTO files (id, campaign_id, uploader_id, purpose, content_type, size, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", id, cid(c), v.realUserId, purpose, file.type, file.size, Date.now());
@@ -328,10 +331,13 @@ async function playerCanSeeFile(c: Ctx, fileId: string, userId: string | null): 
 	if (lore && lore.n > 0) return true;
 	const place = await first<{ n: number }>(db, "SELECT COUNT(*) AS n FROM places p JOIN place_state s ON s.place_id = p.id WHERE p.campaign_id = ? AND p.art_file_id = ? AND s.stage >= ?", cid(c), fileId, PLACE.found);
 	if (place && place.n > 0) return true;
-	// The picture of a picture map: visible once the map itself can be opened.
+	// A bastion's picture: its owner's until the DM approves the bastion, then everyone's.
+	const bastion = await first<{ n: number }>(db, "SELECT COUNT(*) AS n FROM bastions WHERE campaign_id = ? AND art_file_id = ? AND (status = 'approved' OR owner_id = ?)", cid(c), fileId, userId ?? "");
+	if (bastion && bastion.n > 0) return true;
+	// The picture of a picture map, and any map's music: open once the map itself can be opened.
 	const map = await first<{ n: number }>(
 		db,
-		"SELECT COUNT(*) AS n FROM maps m LEFT JOIN places p ON p.child_map_id = m.id LEFT JOIN place_state s ON s.place_id = p.id WHERE m.campaign_id = ? AND m.kind = 'pin' AND m.image_file_id = ? AND (p.id IS NULL OR s.stage >= ?)",
+		"SELECT COUNT(*) AS n FROM maps m LEFT JOIN places p ON p.child_map_id = m.id LEFT JOIN place_state s ON s.place_id = p.id WHERE m.campaign_id = ?1 AND ((m.kind = 'pin' AND m.image_file_id = ?2) OR m.ambience_file_id = ?2) AND (p.id IS NULL OR s.stage >= ?3)",
 		cid(c),
 		fileId,
 		PLACE.found,
@@ -363,7 +369,7 @@ coreApi.get("/campaigns/:cid/export", async (c) => {
 	requireDm(c);
 	const db = c.env.DB;
 	const id = cid(c);
-	const byCampaign = ["members", "invites", "game_sessions", "events", "files", "maps", "places", "lore_entries", "journal"];
+	const byCampaign = ["members", "invites", "game_sessions", "events", "files", "maps", "places", "lore_entries", "journal", "bastions"];
 	const out: Record<string, unknown> = { format: "tellus-explorer/1", exportedAt: new Date().toISOString() };
 	out.campaign = await first(db, "SELECT * FROM campaigns WHERE id = ?", id);
 	for (const t of byCampaign) out[t] = await all(db, `SELECT * FROM ${t} WHERE campaign_id = ?`, id);

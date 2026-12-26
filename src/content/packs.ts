@@ -8,6 +8,8 @@ export interface PackEntry {
 	category: string;
 	tags: string[];
 	dmNotes?: string;
+	/** A picture that ships with the site, for the entry's art. */
+	art?: string;
 	stages: Array<{ label: string; body: string }>;
 }
 export interface Pack {

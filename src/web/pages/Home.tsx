@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import type { CampaignSummary, MeResponse, User } from "../../shared/types.ts";
+import { bringInRegion } from "../starters.ts";
 import { api, useLoad } from "../api.ts";
 import { Link, navigate } from "../router.tsx";
 import { Empty, ErrorLine, Field, useAction } from "../ui.tsx";
@@ -77,13 +78,16 @@ export function Home(props: { user: User; onSignedOut: () => void }): ReactNode 
 	const [name, setName] = useState("");
 	const [tagline, setTagline] = useState("");
 	const [withLore, setWithLore] = useState(true);
+	const [withRegion, setWithRegion] = useState(false);
 	const act = useAction();
 
 	const create = (): void =>
 		void act.run(async () => {
 			const { id } = await api<{ id: string }>("POST", "/api/campaigns", { name, tagline });
+			// The region first: its library is the newer telling, and the older pack then fills in only what is missing.
+			if (withRegion) await bringInRegion(`/api/campaigns/${id}`, "nightbloom");
 			if (withLore) await api("POST", `/api/campaigns/${id}/lore/import-pack`, { pack: "tellus" });
-			navigate(`/c/${id}/table`);
+			navigate(withRegion ? `/c/${id}/map` : `/c/${id}/table`);
 		});
 
 	return (
@@ -119,6 +123,13 @@ export function Home(props: { user: User; onSignedOut: () => void }): ReactNode 
 					<Field label="One line about it" hint="Optional.">
 						<input value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={200} />
 					</Field>
+					<label className="check">
+						<input type="checkbox" checked={withRegion} onChange={(e) => setWithRegion(e.target.checked)} />
+						<span>
+							Start in Blue Bend: a map of the Mithril Path and the Grand Fissure, with the Nightbloom history of Tellus and the Blue Bend guide in the library.{" "}
+							<span className="muted">The party starts in Blue Bend knowing the road. The library entries are your handouts, so players can read them from the start.</span>
+						</span>
+					</label>
 					<label className="check">
 						<input type="checkbox" checked={withLore} onChange={(e) => setWithLore(e.target.checked)} />
 						<span>

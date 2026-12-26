@@ -2,7 +2,7 @@
 
 import { Hono } from "hono";
 import { z } from "zod";
-import { PACKS } from "../../content/packs.ts";
+import { PACKS, type Pack } from "../../content/packs.ts";
 import { newId } from "../../shared/ids.ts";
 import { type JournalView, LORE_CATEGORIES } from "../../shared/types.ts";
 import { type App, type Ctx, badRequest, cid, forbidden, notFound, readBody, requireDm, requireWriter } from "../../worker/app.ts";
@@ -166,28 +166,43 @@ loreApi.post("/lore/:eid/share", async (c) => {
 });
 
 // Bring in a ready-made set of entries (all unrevealed), skipping titles already present.
-loreApi.post("/lore/import-pack", async (c) => {
-	requireDm(c);
-	const { pack } = await readBody(c, z.object({ pack: z.string() }));
-	const source = PACKS[pack];
-	if (!source) throw badRequest("No such pack.");
+/**
+ * Adds a pack's entries to the campaign's library, skipping any title it already has.
+ * Entries arrive unrevealed unless the pack is something the players have already been handed.
+ */
+export async function importPack(c: Ctx, source: Pack, opts: { revealToParty?: boolean } = {}): Promise<{ added: number; ids: Map<string, string> }> {
 	const db = c.env.DB;
 	const have = new Set((await all<{ title: string }>(db, "SELECT title FROM lore_entries WHERE campaign_id = ?", cid(c))).map((e) => e.title.toLowerCase()));
 	const statements: D1PreparedStatement[] = [];
 	const now = Date.now();
 	let added = 0;
+	const ids = new Map<string, string>();
 	for (const e of source.entries) {
 		if (have.has(e.title.toLowerCase())) continue;
 		const id = newId();
+		ids.set(e.title, id);
 		added++;
 		statements.push(
 			db
 				.prepare("INSERT INTO lore_entries (id, campaign_id, title, category, tags, dm_notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
 				.bind(id, cid(c), e.title, e.category, e.tags.join(", "), e.dmNotes ?? "", now, now),
 		);
-		e.stages.forEach((s, i) => statements.push(db.prepare("INSERT INTO lore_stages (id, entry_id, ord, label, body) VALUES (?, ?, ?, ?, ?)").bind(newId(), id, i, s.label, s.body)));
+		e.stages.forEach((s, i) => {
+			const stageId = newId();
+			statements.push(db.prepare("INSERT INTO lore_stages (id, entry_id, ord, label, body) VALUES (?, ?, ?, ?, ?)").bind(stageId, id, i, s.label, s.body));
+			if (opts.revealToParty) statements.push(db.prepare("INSERT INTO lore_reveals (stage_id, audience, revealed_by, revealed_at) VALUES (?, 'party', ?, ?)").bind(stageId, c.get("user").id, now));
+		});
 	}
 	await batch(db, statements);
+	return { added, ids };
+}
+
+loreApi.post("/lore/import-pack", async (c) => {
+	requireDm(c);
+	const { pack } = await readBody(c, z.object({ pack: z.string() }));
+	const source = PACKS[pack];
+	if (!source) throw badRequest("No such pack.");
+	const { added } = await importPack(c, source);
 	await logEvent(c, { campaignId: cid(c), kind: "lore.imported", summary: `${added} entries brought in from "${source.name}".` });
 	return c.json({ added });
 });

@@ -1,0 +1,660 @@
+[
+	{
+		"code": "001R",
+		"key": "arcane-study",
+		"size": "roomy",
+		"file": "arcane-study-roomy.webp",
+		"prompt": "Tile 001R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Arcane Study: writing desks with open spellbooks, tall bookshelves along the walls, a chalk magic circle on the floor, a crystal ball, candles, scroll racks, a deep blue rug. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "002R",
+		"key": "archive",
+		"size": "roomy",
+		"file": "archive-roomy.webp",
+		"prompt": "Tile 002R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Archive: rows of tall shelves packed with books, map cabinets with wide flat drawers, scroll cubbies, a reading table with a lamp, a rolling ladder. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "002V",
+		"key": "archive",
+		"size": "vast",
+		"file": "archive-vast.webp",
+		"prompt": "Tile 002V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Archive: rows of tall shelves packed with books, map cabinets with wide flat drawers, scroll cubbies, a reading table with a lamp, a rolling ladder. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "003R",
+		"key": "armory",
+		"size": "roomy",
+		"file": "armory-roomy.webp",
+		"prompt": "Tile 003R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Armory: racks of swords, spears and crossbows along the walls, suits of armour on stands, a wall of shields, iron-bound chests, a bench with a whetstone. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "004R",
+		"key": "barrack",
+		"size": "roomy",
+		"file": "barrack-roomy.webp",
+		"prompt": "Tile 004R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Barrack: rows of bunk beds with footlockers, a weapon rack by the door, a long table with benches, an iron stove. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "004V",
+		"key": "barrack",
+		"size": "vast",
+		"file": "barrack-vast.webp",
+		"prompt": "Tile 004V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Barrack: rows of bunk beds with footlockers, a weapon rack by the door, a long table with benches, an iron stove. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "005V",
+		"key": "demiplane",
+		"size": "vast",
+		"file": "demiplane-vast.webp",
+		"prompt": "Tile 005V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Demiplane: an otherworldly bare stone chamber, glowing arcane runes circling the floor, one shimmering magical door, faint violet light. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. The stone floor ends at all four edges of the image in a thin rim of stars and void, with one glowing door in the middle of the bottom edge. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "006V",
+		"key": "gaming-hall",
+		"size": "vast",
+		"file": "gaming-hall-vast.webp",
+		"prompt": "Tile 006V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Gaming Hall: card tables with green felt, dice tables, a chessboard table, dartboards on the wall, a wheel of fortune, a small bar with bottles, chandelier light. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "007R",
+		"key": "garden",
+		"size": "roomy",
+		"file": "garden-roomy.webp",
+		"prompt": "Tile 007R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Garden: neat planted beds of flowers, herbs and vegetables, gravel paths in a cross, a small stone fountain in the centre, trellises, a bench. The room is twenty feet across and comfortably furnished. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "007V",
+		"key": "garden",
+		"size": "vast",
+		"file": "garden-vast.webp",
+		"prompt": "Tile 007V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Garden: neat planted beds of flowers, herbs and vegetables, gravel paths in a cross, a small stone fountain in the centre, trellises, a bench. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "008R",
+		"key": "greenhouse",
+		"size": "roomy",
+		"file": "greenhouse-roomy.webp",
+		"prompt": "Tile 008R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Greenhouse: raised planters of exotic plants and softly glowing fungi, fruit trees in pots, copper watering pipes, a potting bench, seen through a faint iron-and-glass roof lattice. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "009V",
+		"key": "guildhall",
+		"size": "vast",
+		"file": "guildhall-vast.webp",
+		"prompt": "Tile 009V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Guildhall: a long council table with many chairs, guild banners, a raised dais with the guildmaster's chair, trophy cases, a great fireplace, a patterned carpet runner. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "010R",
+		"key": "laboratory",
+		"size": "roomy",
+		"file": "laboratory-roomy.webp",
+		"prompt": "Tile 010R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Laboratory: alchemy benches crowded with glass flasks, retorts and bubbling alembics, a brick furnace, shelves of jars, a copper still, a stained stone floor. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "011R",
+		"key": "library",
+		"size": "roomy",
+		"file": "library-roomy.webp",
+		"prompt": "Tile 011R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Library: tall bookshelves forming aisles, reading desks with lamps, comfortable armchairs, a globe, a rolling ladder, a patterned rug. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "012C",
+		"key": "meditation-chamber",
+		"size": "cramped",
+		"file": "meditation-chamber-cramped.webp",
+		"prompt": "Tile 012C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Meditation Chamber: a single woven mat with cushions, an incense burner, a little rock garden of raked sand, candles, a bonsai tree. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "013V",
+		"key": "menagerie",
+		"size": "vast",
+		"file": "menagerie-vast.webp",
+		"prompt": "Tile 013V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Menagerie: four large iron-barred animal enclosures with straw, rocks and water troughs, a keeper's aisle down the middle, feed barrels. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "014R",
+		"key": "observatory",
+		"size": "roomy",
+		"file": "observatory-roomy.webp",
+		"prompt": "Tile 014R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Observatory: a great brass telescope on a round rotating platform, star charts on tables, a brass orrery, gears and cranks, a ring of the open dome above. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "015R",
+		"key": "pub",
+		"size": "roomy",
+		"file": "pub-roomy.webp",
+		"prompt": "Tile 015R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Pub: a long wooden bar with stools and kegs behind it, round tables with chairs, a stone hearth, a tiny stage, barrels, mugs. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "015V",
+		"key": "pub",
+		"size": "vast",
+		"file": "pub-vast.webp",
+		"prompt": "Tile 015V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Pub: a long wooden bar with stools and kegs behind it, round tables with chairs, a stone hearth, a tiny stage, barrels, mugs. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "016C",
+		"key": "reliquary",
+		"size": "cramped",
+		"file": "reliquary-cramped.webp",
+		"prompt": "Tile 016C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Reliquary: a central pedestal holding a softly glowing holy relic under glass, wall niches with sacred objects, candles, warding sigils inlaid in the floor, a heavy iron door. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "017R",
+		"key": "sacristy",
+		"size": "roomy",
+		"file": "sacristy-roomy.webp",
+		"prompt": "Tile 017R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Sacristy: vestment wardrobes, a table with chalices and holy water fonts, shelves of candles and incense, a wash basin, sacred symbols. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "018R",
+		"key": "sanctuary",
+		"size": "roomy",
+		"file": "sanctuary-roomy.webp",
+		"prompt": "Tile 018R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Sanctuary: an altar with a holy icon at the top end, rows of wooden pews, votive candle stands, coloured light from stained glass on the floor, a carpet runner. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "019R",
+		"key": "sanctum",
+		"size": "roomy",
+		"file": "sanctum-roomy.webp",
+		"prompt": "Tile 019R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Sanctum: a round pool of softly glowing water in the centre, cushioned resting beds, white pillars, potted lilies, soft golden light. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "020R",
+		"key": "scriptorium",
+		"size": "roomy",
+		"file": "scriptorium-roomy.webp",
+		"prompt": "Tile 020R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Scriptorium: rows of slanted writing desks with parchment, inkwells and quills, shelves of scrolls, a book press, racks of drying pages. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "021R",
+		"key": "smithy",
+		"size": "roomy",
+		"file": "smithy-roomy.webp",
+		"prompt": "Tile 021R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Smithy: a blazing brick forge with bellows, an anvil, a quench trough, racks of hammers and tongs, a grindstone, stacks of iron bars, a coal bin. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "022R",
+		"key": "stable",
+		"size": "roomy",
+		"file": "stable-roomy.webp",
+		"prompt": "Tile 022R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Stable: horse stalls with straw bedding along two walls, a central aisle, hay bales, saddle racks, water troughs, tack on hooks. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "022V",
+		"key": "stable",
+		"size": "vast",
+		"file": "stable-vast.webp",
+		"prompt": "Tile 022V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Stable: horse stalls with straw bedding along two walls, a central aisle, hay bales, saddle racks, water troughs, tack on hooks. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "023R",
+		"key": "storehouse",
+		"size": "roomy",
+		"file": "storehouse-roomy.webp",
+		"prompt": "Tile 023R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Storehouse: stacked wooden crates, barrels, sacks of grain, shelves of trade goods, a hand cart, a ledger desk, cool dim light. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "024R",
+		"key": "teleportation-circle",
+		"size": "roomy",
+		"file": "teleportation-circle-roomy.webp",
+		"prompt": "Tile 024R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Teleportation Circle: a large glowing circle of intricate arcane runes inlaid in the stone floor, four rune-carved pillars at the corners, blue-white magical light. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "025V",
+		"key": "theater",
+		"size": "vast",
+		"file": "theater-vast.webp",
+		"prompt": "Tile 025V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Theater: a raised wooden stage with red curtains at the top end, rows of audience benches, costume racks and props behind the stage, footlights. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "026V",
+		"key": "training-area",
+		"size": "vast",
+		"file": "training-area-vast.webp",
+		"prompt": "Tile 026V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Training Area: a sand-floored sparring ring, straw training dummies, archery targets, weapon racks, a climbing frame, a water barrel. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "027R",
+		"key": "trophy-room",
+		"size": "roomy",
+		"file": "trophy-room-roomy.webp",
+		"prompt": "Tile 027R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Trophy Room: glass display cases, mounted monster heads on plaques along the walls, a dragon skull centrepiece, weapon displays, a bearskin rug. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "028V",
+		"key": "war-room",
+		"size": "vast",
+		"file": "war-room-vast.webp",
+		"prompt": "Tile 028V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious War Room: a huge central map table with miniature armies and flags, chairs around it, wall maps, banners, weapon stands, candelabra. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "029R",
+		"key": "workshop",
+		"size": "roomy",
+		"file": "workshop-roomy.webp",
+		"prompt": "Tile 029R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Workshop: sturdy workbenches each with different craft tools: a loom, a carpenter's bench with saws, a potter's wheel, a leatherworking table, a tinker's bench with gears. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "029V",
+		"key": "workshop",
+		"size": "vast",
+		"file": "workshop-vast.webp",
+		"prompt": "Tile 029V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Workshop: sturdy workbenches each with different craft tools: a loom, a carpenter's bench with saws, a potter's wheel, a leatherworking table, a tinker's bench with gears. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "030V",
+		"key": "amethyst-dragon-den",
+		"size": "vast",
+		"file": "amethyst-dragon-den-vast.webp",
+		"prompt": "Tile 030V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Amethyst Dragon Den: a deep clear pool glowing violet, clusters of amethyst crystal growing from a rocky cave floor, a wide flat sunning rock, scattered gems. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Rough cave walls run along all four edges of the image, with one arched opening in the middle of the bottom edge. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "031R",
+		"key": "cult-of-the-dragon-archive",
+		"size": "roomy",
+		"file": "cult-of-the-dragon-archive-roomy.webp",
+		"prompt": "Tile 031R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Cult of the Dragon Archive: dark shelves of dragon lore, dragon skulls and bones on display, a lectern with an open tome, scale-patterned banners, purple candles, a floor mosaic of a coiled dragon. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "031V",
+		"key": "cult-of-the-dragon-archive",
+		"size": "vast",
+		"file": "cult-of-the-dragon-archive-vast.webp",
+		"prompt": "Tile 031V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Cult of the Dragon Archive: dark shelves of dragon lore, dragon skulls and bones on display, a lectern with an open tome, scale-patterned banners, purple candles, a floor mosaic of a coiled dragon. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "032V",
+		"key": "emerald-enclave-grove",
+		"size": "vast",
+		"file": "emerald-enclave-grove-vast.webp",
+		"prompt": "Tile 032V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Emerald Enclave Grove: ancient trees seen from above, a clear spring-fed pond, a ring of mossy standing stones, ferns and wildflowers, a winding stream. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. A living hedge and low mossy wall run along all four edges of the image, with one wooden gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "033R",
+		"key": "harper-hideout",
+		"size": "roomy",
+		"file": "harper-hideout-roomy.webp",
+		"prompt": "Tile 033R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Harper Hideout: a trapdoor to a tunnel in the floor, two bunks, a table with maps and coded letters, a wardrobe of disguises, a harp, a hidden weapons cache, lantern light. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "034V",
+		"key": "lords-alliance-noble-residence",
+		"size": "vast",
+		"file": "lords-alliance-noble-residence-vast.webp",
+		"prompt": "Tile 034V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Lords' Alliance Noble Residence: a four-poster bed, fine carpets, a marble fireplace, a dining table set with silver, sofas, a writing desk, potted palms, gilded details. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "035V",
+		"key": "order-of-the-gauntlet-tournament-field",
+		"size": "vast",
+		"file": "order-of-the-gauntlet-tournament-field-vast.webp",
+		"prompt": "Tile 035V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Order of the Gauntlet Tournament Field: a jousting lane with a central tilt rail on sand and grass, striped pavilion tents, spectator stands along one side, heraldic banners, a weapons rack. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "036R",
+		"key": "red-wizard-necropolis",
+		"size": "roomy",
+		"file": "red-wizard-necropolis-roomy.webp",
+		"prompt": "Tile 036R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Red Wizard Necropolis: rows of stone sarcophagi, burial niches in the walls, a ritual circle glowing red, braziers of green flame, skulls, red banners. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "037V",
+		"key": "zhentarim-travel-station",
+		"size": "vast",
+		"file": "zhentarim-travel-station-vast.webp",
+		"prompt": "Tile 037V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Zhentarim Travel Station: four large animal stalls with straw, two parked covered wagons, stacked travel supplies and crates, a farrier's corner, water troughs, a waybill desk. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "038R",
+		"key": "artificers-forge",
+		"size": "roomy",
+		"file": "artificers-forge-roomy.webp",
+		"prompt": "Tile 038R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Artificer's Forge: a magical forge burning with blue flame, benches covered in half-built wands and gadgets, glowing crystal shards in racks, brass tools, schematics. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "039V",
+		"key": "construct-forge",
+		"size": "vast",
+		"file": "construct-forge-vast.webp",
+		"prompt": "Tile 039V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Construct Forge: a great cradle holding a half-assembled metal golem, channels of molten metal in the floor, gantry cranes, racks of mechanical limbs, glowing rune plates. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "040R",
+		"key": "dragonmark-outpost",
+		"size": "roomy",
+		"file": "dragonmark-outpost-roomy.webp",
+		"prompt": "Tile 040R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Dragonmark Outpost: a reception counter, a large heraldic sigil mosaic on the floor, desks with ledgers, a banner, brass message tubes, a strongbox, waiting benches. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "041R",
+		"key": "inquisitives-agency",
+		"size": "roomy",
+		"file": "inquisitives-agency-roomy.webp",
+		"prompt": "Tile 041R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Inquisitive's Agency: a big desk with case files and a magnifying glass, an evidence board with pinned notes and string, filing cabinets, a secretary's desk, a coat rack, a worn rug. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "042C",
+		"key": "kundarak-vault",
+		"size": "cramped",
+		"file": "kundarak-vault-cramped.webp",
+		"prompt": "Tile 042C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Kundarak Vault: a massive round vault door, walls lined with safe-deposit drawers, coin chests and stacked gold bars, glowing ward runes. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "043C",
+		"key": "lyrandar-helm",
+		"size": "cramped",
+		"file": "lyrandar-helm-cramped.webp",
+		"prompt": "Tile 043C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Lyrandar Helm: a ship's wheel on a raised dais inside a ring of swirling blue wind energy, brass instruments, navigation charts. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "044V",
+		"key": "manifest-zone",
+		"size": "vast",
+		"file": "manifest-zone-vast.webp",
+		"prompt": "Tile 044V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Manifest Zone: a swirling many-coloured rift of planar energy in the centre of the floor, crystal growths, floating motes of light, strange otherworldly plants along the edges. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "045R",
+		"key": "museum",
+		"size": "roomy",
+		"file": "museum-roomy.webp",
+		"prompt": "Tile 045R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Museum: display plinths with relics under glass, a great fossil skeleton centrepiece, statues, framed artefacts, velvet rope barriers, a polished marble floor. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "045V",
+		"key": "museum",
+		"size": "vast",
+		"file": "museum-vast.webp",
+		"prompt": "Tile 045V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Museum: display plinths with relics under glass, a great fossil skeleton centrepiece, statues, framed artefacts, velvet rope barriers, a polished marble floor. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "046C",
+		"key": "navigators-helm",
+		"size": "cramped",
+		"file": "navigators-helm-cramped.webp",
+		"prompt": "Tile 046C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Navigator's Helm: a wooden ship's wheel, a brass compass binnacle, a chart table with maps and dividers, a spyglass, lanterns, coils of rope. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "047C",
+		"key": "orien-helm",
+		"size": "cramped",
+		"file": "orien-helm-cramped.webp",
+		"prompt": "Tile 047C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Orien Helm: a conductor's control console with crackling lightning stones, brass levers, a glowing blue stone ring set in the floor, pressure gauges. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "048C",
+		"key": "ancient-altar",
+		"size": "cramped",
+		"file": "ancient-altar-cramped.webp",
+		"prompt": "Tile 048C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Ancient Altar: a stained ancient stone altar, offering bowls, dripping black candles, eldritch carvings on the floor, creeping mist. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "049C",
+		"key": "cabinet-of-curiosities",
+		"size": "cramped",
+		"file": "cabinet-of-curiosities-cramped.webp",
+		"prompt": "Tile 049C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Cabinet of Curiosities: glass cabinets of strange specimens in jars, stuffed oddities, antique curios on shelves, a velvet armchair, a patterned rug. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "050R",
+		"key": "infirmary",
+		"size": "roomy",
+		"file": "infirmary-roomy.webp",
+		"prompt": "Tile 050R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Infirmary: rows of clean cot beds with white sheets, folding privacy screens, a medicine cabinet, a surgeon's table with instruments, wash basins, racks of drying herbs. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "050V",
+		"key": "infirmary",
+		"size": "vast",
+		"file": "infirmary-vast.webp",
+		"prompt": "Tile 050V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Infirmary: rows of clean cot beds with white sheets, folding privacy screens, a medicine cabinet, a surgeon's table with instruments, wash basins, racks of drying herbs. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "051R",
+		"key": "lightning-generator",
+		"size": "roomy",
+		"file": "lightning-generator-roomy.webp",
+		"prompt": "Tile 051R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Lightning Generator: towering copper coils crackling with electric arcs, a central capacitor sphere, huge switches and levers, cables across the floor, glass insulators. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "052V",
+		"key": "liminal-space",
+		"size": "vast",
+		"file": "liminal-space-vast.webp",
+		"prompt": "Tile 052V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Liminal Space: an impossible shadowy room: an open closet door leading into endless darkness, doors hanging in the air, staircases going nowhere, pale eerie mist. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. The floor fades into black shadow at all four edges of the image. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "053C",
+		"key": "rookery",
+		"size": "cramped",
+		"file": "rookery-cramped.webp",
+		"prompt": "Tile 053C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Rookery: wooden perches and nesting boxes with several ravens seen from above, scattered black feathers, message scroll cubbies, a feed bin. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "054C",
+		"key": "seance-parlor",
+		"size": "cramped",
+		"file": "seance-parlor-cramped.webp",
+		"prompt": "Tile 054C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Séance Parlor: a round table draped in dark cloth with a crystal ball and spirit board, six chairs, candles, heavy purple curtains, ghostly wisps of mist. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "055R",
+		"key": "spirit-vault",
+		"size": "roomy",
+		"file": "spirit-vault-roomy.webp",
+		"prompt": "Tile 055R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Spirit Vault: eerie old portraits on the walls, cursed relics chained on pedestals, salt circles and glowing warding glyphs on the floor, iron bars. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "056V",
+		"key": "circus-tent",
+		"size": "vast",
+		"file": "circus-tent-vast.webp",
+		"prompt": "Tile 056V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Circus Tent: a central sawdust ring, tiered spectator benches around it, trapeze rigging and ropes, juggling props, a ringmaster's podium. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Striped red-and-gold tent canvas runs along all four edges of the image, with one tent flap opening in the middle of the bottom edge. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "057R",
+		"key": "entertainment-salon",
+		"size": "roomy",
+		"file": "entertainment-salon-roomy.webp",
+		"prompt": "Tile 057R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Entertainment Salon: reclining velvet couches, a polished bar with bottles, a grand piano, low tables, potted ferns, plush carpet, golden lamplight. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "058R",
+		"key": "geothermal-vent",
+		"size": "roomy",
+		"file": "geothermal-vent-roomy.webp",
+		"prompt": "Tile 058R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Geothermal Vent: a glowing volcanic fissure in a rocky floor venting steam, copper pipes and brass valves leading away, a steam turbine, pressure gauges, warm orange glow. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "059R",
+		"key": "heist-planning-chamber",
+		"size": "roomy",
+		"file": "heist-planning-chamber-roomy.webp",
+		"prompt": "Tile 059R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Heist Planning Chamber: a big table with a miniature model of a building and floor plans, a wall of blueprints and pinned notes, lockpicking practice boards, safes, a rack of disguises. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "059V",
+		"key": "heist-planning-chamber",
+		"size": "vast",
+		"file": "heist-planning-chamber-vast.webp",
+		"prompt": "Tile 059V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Heist Planning Chamber: a big table with a miniature model of a building and floor plans, a wall of blueprints and pinned notes, lockpicking practice boards, safes, a rack of disguises. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "060R",
+		"key": "lighthouse",
+		"size": "roomy",
+		"file": "lighthouse-roomy.webp",
+		"prompt": "Tile 060R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Lighthouse: a round lantern room with a great brass-and-crystal lamp lens in the centre, a ring walkway with a railing, a spiral stair hatch. The room is twenty feet across and comfortably furnished. A round tower wall fits inside the square, with rocks and breaking waves in the four corners and one door at the bottom. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "061C",
+		"key": "morgue",
+		"size": "cramped",
+		"file": "morgue-cramped.webp",
+		"prompt": "Tile 061C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Morgue: cold stone slabs with sheet-covered shapes, a wall of body drawers, an embalming table with instruments, a drain in the tiled floor, jars, cold blue light. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "061R",
+		"key": "morgue",
+		"size": "roomy",
+		"file": "morgue-roomy.webp",
+		"prompt": "Tile 061R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Morgue: cold stone slabs with sheet-covered shapes, a wall of body drawers, an embalming table with instruments, a drain in the tiled floor, jars, cold blue light. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "062R",
+		"key": "planar-gateway",
+		"size": "roomy",
+		"file": "planar-gateway-roomy.webp",
+		"prompt": "Tile 062R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Planar Gateway: a great inscribed stone archway in the centre holding a swirling portal of shimmering light, a rune circle on the floor, crystal focusing pylons, steps up to the arch. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "063R",
+		"key": "soup-kitchen",
+		"size": "roomy",
+		"file": "soup-kitchen-roomy.webp",
+		"prompt": "Tile 063R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Soup Kitchen: huge steaming cauldrons on stoves, a serving counter with stacked bowls, long tables with benches, sacks of vegetables, bread baskets. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "064C",
+		"key": "transmutation-vat",
+		"size": "cramped",
+		"file": "transmutation-vat-cramped.webp",
+		"prompt": "Tile 064C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Transmutation Vat: a big copper vat of bubbling iridescent liquid, pipes and valves, a step-up platform, glowing runes on the vat, shelves of ingredients. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "064R",
+		"key": "transmutation-vat",
+		"size": "roomy",
+		"file": "transmutation-vat-roomy.webp",
+		"prompt": "Tile 064R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Transmutation Vat: a big copper vat of bubbling iridescent liquid, pipes and valves, a step-up platform, glowing runes on the vat, shelves of ingredients. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "065C",
+		"key": "bedroom",
+		"size": "cramped",
+		"file": "bedroom-cramped.webp",
+		"prompt": "Tile 065C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Bedroom: a bed with a quilt, a wardrobe, a nightstand with a candle, a rug, a clothes chest. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "065R",
+		"key": "bedroom",
+		"size": "roomy",
+		"file": "bedroom-roomy.webp",
+		"prompt": "Tile 065R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Bedroom: a bed with a quilt, a wardrobe, a nightstand with a candle, a rug, a clothes chest. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "065V",
+		"key": "bedroom",
+		"size": "vast",
+		"file": "bedroom-vast.webp",
+		"prompt": "Tile 065V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Bedroom: a bed with a quilt, a wardrobe, a nightstand with a candle, a rug, a clothes chest. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "066C",
+		"key": "dining-room",
+		"size": "cramped",
+		"file": "dining-room-cramped.webp",
+		"prompt": "Tile 066C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Dining Room: a dining table set with plates and candles, chairs, a sideboard, a fireplace. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "066R",
+		"key": "dining-room",
+		"size": "roomy",
+		"file": "dining-room-roomy.webp",
+		"prompt": "Tile 066R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Dining Room: a dining table set with plates and candles, chairs, a sideboard, a fireplace. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "066V",
+		"key": "dining-room",
+		"size": "vast",
+		"file": "dining-room-vast.webp",
+		"prompt": "Tile 066V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Dining Room: a dining table set with plates and candles, chairs, a sideboard, a fireplace. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "067C",
+		"key": "parlor",
+		"size": "cramped",
+		"file": "parlor-cramped.webp",
+		"prompt": "Tile 067C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Parlor: sofas and armchairs around a low table, a fireplace, a bookshelf, a rug, a small game table. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "067R",
+		"key": "parlor",
+		"size": "roomy",
+		"file": "parlor-roomy.webp",
+		"prompt": "Tile 067R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Parlor: sofas and armchairs around a low table, a fireplace, a bookshelf, a rug, a small game table. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "067V",
+		"key": "parlor",
+		"size": "vast",
+		"file": "parlor-vast.webp",
+		"prompt": "Tile 067V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Parlor: sofas and armchairs around a low table, a fireplace, a bookshelf, a rug, a small game table. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "068C",
+		"key": "courtyard",
+		"size": "cramped",
+		"file": "courtyard-cramped.webp",
+		"prompt": "Tile 068C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Courtyard: flagstone paving, a stone well or fountain, potted trees, benches, climbing ivy. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "068R",
+		"key": "courtyard",
+		"size": "roomy",
+		"file": "courtyard-roomy.webp",
+		"prompt": "Tile 068R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Courtyard: flagstone paving, a stone well or fountain, potted trees, benches, climbing ivy. The room is twenty feet across and comfortably furnished. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "068V",
+		"key": "courtyard",
+		"size": "vast",
+		"file": "courtyard-vast.webp",
+		"prompt": "Tile 068V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Courtyard: flagstone paving, a stone well or fountain, potted trees, benches, climbing ivy. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. A low stone wall runs along all four edges of the image, with one gate in the middle of the bottom edge; inside it is open to the sky. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "069C",
+		"key": "kitchen",
+		"size": "cramped",
+		"file": "kitchen-cramped.webp",
+		"prompt": "Tile 069C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Kitchen: a cooking hearth and iron stove, a preparation table with vegetables, hanging pots and pans, pantry shelves, barrels, a water pump. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "069R",
+		"key": "kitchen",
+		"size": "roomy",
+		"file": "kitchen-roomy.webp",
+		"prompt": "Tile 069R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Kitchen: a cooking hearth and iron stove, a preparation table with vegetables, hanging pots and pans, pantry shelves, barrels, a water pump. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "069V",
+		"key": "kitchen",
+		"size": "vast",
+		"file": "kitchen-vast.webp",
+		"prompt": "Tile 069V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Kitchen: a cooking hearth and iron stove, a preparation table with vegetables, hanging pots and pans, pantry shelves, barrels, a water pump. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "070C",
+		"key": "storage",
+		"size": "cramped",
+		"file": "storage-cramped.webp",
+		"prompt": "Tile 070C. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a tiny, cramped Storage: crates, barrels, sacks, shelves of supplies, a ladder, a few cobwebs. The room is only ten feet across: just the few most important of these things fit, packed in tight and drawn large. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "070R",
+		"key": "storage",
+		"size": "roomy",
+		"file": "storage-roomy.webp",
+		"prompt": "Tile 070R. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a medium-sized Storage: crates, barrels, sacks, shelves of supplies, a ladder, a few cobwebs. The room is twenty feet across and comfortably furnished. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	},
+	{
+		"code": "070V",
+		"key": "storage",
+		"size": "vast",
+		"file": "storage-vast.webp",
+		"prompt": "Tile 070V. Top-down view from directly overhead, flat and orthographic with no perspective: one square room of a fantasy stronghold, painted like a detailed hand-painted RPG battle-map tile. It is a grand, spacious Storage: crates, barrels, sacks, shelves of supplies, a ladder, a few cobwebs. The room is a great hall thirty feet across: many of these furnishings, drawn smaller, with open floor between them. Thick stone and timber walls run along all four edges of the image, with one wooden door in the middle of the bottom wall. Warm lantern light, rich colour, crisp readable shapes, western frontier high-fantasy style with small brass steampunk touches. The room fills the whole square image edge to edge. No people, no text, no letters, no numbers, no labels, no grid lines, no outside scenery, no border."
+	}
+]

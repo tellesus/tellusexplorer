@@ -64,6 +64,27 @@ const DIRS: Array<[number, number]> = [
 	[0, 1],
 ];
 
+/**
+ * The side of a hex that faces each neighbour, in the same order as `neighbors`:
+ * its two corner points and its middle, for a hex centred on (0,0).
+ */
+export function hexSides(o: Orientation, size: number): Array<{ a: [number, number]; b: [number, number]; mid: [number, number] }> {
+	const corners = hexCorners(o, size);
+	return DIRS.map(([dq, dr]) => {
+		// Where that neighbour's centre lies, then the two corners nearest to it.
+		const nx = o === "pointy" ? SQ3 * (dq + dr / 2) : 1.5 * dq;
+		const ny = o === "pointy" ? 1.5 * dr : SQ3 * (dr + dq / 2);
+		const near = corners
+			.map((p, i) => ({ i, d: (p[0] / size - nx) ** 2 + (p[1] / size - ny) ** 2 }))
+			.sort((x, y) => x.d - y.d)
+			.slice(0, 2)
+			.sort((x, y) => x.i - y.i);
+		const a = corners[near[0]!.i]!;
+		const b = corners[near[1]!.i]!;
+		return { a, b, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+	});
+}
+
 export function neighbors(col: number, row: number, o: Orientation): Cell[] {
 	const a = toAxial(col, row, o);
 	return DIRS.map(([dq, dr]) => fromAxial(a.q + dq, a.r + dr, o));

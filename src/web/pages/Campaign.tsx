@@ -1,6 +1,7 @@
 // The frame around one campaign: its name, the tabs, and the DM's "view as" switch.
 
 import { type ReactNode, createContext, useContext, useEffect } from "react";
+import { BastionsPage } from "../../modules/bastion/ui/BastionsPage.tsx";
 import { JournalPage } from "../../modules/lore/ui/JournalPage.tsx";
 import { LorePage } from "../../modules/lore/ui/LorePage.tsx";
 import { MapPage } from "../../modules/map/ui/MapPage.tsx";
@@ -32,6 +33,7 @@ const TABS = [
 	{ id: "map", name: "Map" },
 	{ id: "library", name: "Library" },
 	{ id: "journal", name: "Journal" },
+	{ id: "bastions", name: "Bastions" },
 	{ id: "timeline", name: "Timeline" },
 	{ id: "table", name: "Table" },
 ];
@@ -106,10 +108,11 @@ export function CampaignPage(props: { cid: string; section: string; arg?: string
 						</button>
 					</div>
 				)}
-				<main className={props.section === "map" ? "fill" : "narrow"}>
+				<main className={props.section === "map" || (props.section === "bastions" && props.arg) ? "fill" : "narrow"}>
 					{props.section === "map" && <MapPage mapId={props.arg} />}
 					{props.section === "library" && <LorePage entryId={props.arg} />}
 					{props.section === "journal" && <JournalPage />}
+					{props.section === "bastions" && <BastionsPage bastionId={props.arg} />}
 					{props.section === "timeline" && <TimelinePage />}
 					{props.section === "table" && <TablePage />}
 				</main>

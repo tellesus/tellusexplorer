@@ -4,12 +4,20 @@
 import core from "../../migrations/0001_core.sql?raw";
 import map from "../../migrations/0002_map.sql?raw";
 import lore from "../../migrations/0003_lore.sql?raw";
+import ground from "../../migrations/0004_ground.sql?raw";
+import ambience from "../../migrations/0005_ambience.sql?raw";
+import bastions from "../../migrations/0006_bastions.sql?raw";
+import bastionPlace from "../../migrations/0007_bastion_place.sql?raw";
 
 /** Add new files to the end. Never edit one that has been deployed. */
 const MIGRATIONS: Array<{ name: string; sql: string }> = [
 	{ name: "0001_core", sql: core },
 	{ name: "0002_map", sql: map },
 	{ name: "0003_lore", sql: lore },
+	{ name: "0004_ground", sql: ground },
+	{ name: "0005_ambience", sql: ambience },
+	{ name: "0006_bastions", sql: bastions },
+	{ name: "0007_bastion_place", sql: bastionPlace },
 ];
 
 type Param = string | number | null;

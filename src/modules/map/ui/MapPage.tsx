@@ -2,24 +2,47 @@
 // for whatever is selected. The DM's brushes and editors appear only for the DM.
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { HexMap, type Pending, boundsOf, hexLabel } from "./HexMap.tsx";
+import { HexMap, KEEP_FLAG, KEEP_GATE, KEEP_WALLS, type Pending, boundsOf, hexLabel } from "./HexMap.tsx";
 import { MapPictureModal } from "./MapPicture.tsx";
 import { PinMap, pinSize } from "./PinMap.tsx";
 import { PlaceCard, PlaceForm, Segmented } from "./Places.tsx";
 import { usePanZoom } from "./usePanZoom.ts";
-import { type Cell, cellKey, pixelToHex } from "../../../shared/hex.ts";
-import { HEX, HEX_STAGES, type MapSummary, type MapView, PLACE, type PlaceView, TERRAINS, terrainById } from "../../../shared/types.ts";
+import { type Cell, cellKey, hexCenter, pixelToHex } from "../../../shared/hex.ts";
+import { type BastionMark, HEX, HEX_STAGES, LEVELS, type MapSummary, type MapView, PATHS, PLACE, type PlaceView, TERRAINS, terrainById } from "../../../shared/types.ts";
 import { api, sendForm, useLoad } from "../../../web/api.ts";
 import { useCampaign } from "../../../web/pages/Campaign.tsx";
 import { Link, navigate } from "../../../web/router.tsx";
+import { bringInRegion } from "../../../web/starters.ts";
 import { Empty, ErrorLine, Field, Modal, Prose, useAction } from "../../../web/ui.tsx";
+import type { BastionList } from "../../bastion/rules.ts";
+import { hasHexArt, hexArtSample } from "./ground.ts";
 
 type Mode = "select" | "paint" | "reveal" | "party";
+/** What the paint brush lays down: a terrain, a height, or a road, trail or river ("" rubs those out). */
+type Brush = { kind: "terrain"; terrain: string } | { kind: "level"; level: number } | { kind: "path"; path: string };
+
+/** A link can ask for a hex to be shown: /map/<id>?hex=<col>,<row>. */
+function hexAsked(): Cell | null {
+	const m = /^(\d{1,3}),(\d{1,3})$/.exec(new URLSearchParams(window.location.search).get("hex") ?? "");
+	return m ? { col: Number(m[1]), row: Number(m[2]) } : null;
+}
+
+/** The little keep that stands for a bastion, as on the map. */
+function Keep(): ReactNode {
+	return (
+		<svg className="keep-icon" viewBox="-5 -7 10 11" aria-hidden="true">
+			<path className="keep-flag" d={KEEP_FLAG} />
+			<path className="keep-walls" d={KEEP_WALLS} />
+			<path className="keep-gate" d={KEEP_GATE} />
+		</svg>
+	);
+}
 
 export function MapPage(props: { mapId?: string }): ReactNode {
 	const { base, isDm } = useCampaign();
 	const list = useLoad<{ maps: MapSummary[] }>(`${base}/maps`);
 	const [creating, setCreating] = useState(false);
+	const starter = useAction();
 	if (!list.data) return <div className="pad muted">{list.error ? list.error.message : "Unrolling the map…"}</div>;
 	const maps = list.data.maps;
 	const current = props.mapId ?? maps.find((m) => !m.parent)?.id ?? maps[0]?.id;
@@ -28,10 +51,25 @@ export function MapPage(props: { mapId?: string }): ReactNode {
 			<div className="pad narrow-block">
 				<Empty>{isDm ? "This campaign has no map yet. Make its first one: usually the world or region the party will explore." : "There is no map yet. Your DM will reveal one soon."}</Empty>
 				{isDm && (
-					<button className="primary" onClick={() => setCreating(true)}>
-						Make the first map
-					</button>
+					<p className="row">
+						<button className="primary" onClick={() => setCreating(true)}>
+							Make the first map
+						</button>
+						<button
+							disabled={starter.busy}
+							title="A ready-made map of the Mithril Path and the Grand Fissure, with the Nightbloom history and the Blue Bend guide in the library"
+							onClick={() =>
+								void starter.run(async () => {
+									await bringInRegion(base, "nightbloom");
+									await list.reload();
+								})
+							}
+						>
+							{starter.busy ? "Laying out the land…" : "Start in Blue Bend"}
+						</button>
+					</p>
 				)}
+				<ErrorLine error={starter.error} />
 				{creating && <NewMapModal onClose={() => setCreating(false)} onDone={list.reload} />}
 			</div>
 		);
@@ -69,18 +107,30 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 	const { base, path, isDm } = useCampaign();
 	const hex = map.kind === "hex";
 	const [mode, setMode] = useState<Mode>("select");
-	const [terrain, setTerrain] = useState("plains");
+	const [brush, setBrush] = useState<Brush>({ kind: "terrain", terrain: "plains" });
 	const [stage, setStage] = useState<number>(HEX.visited);
-	const [selected, setSelected] = useState<Cell | null>(null);
+	const [selected, setSelected] = useState<Cell | null>(() => (hex ? hexAsked() : null));
 	const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
 	const [pending, setPending] = useState<Map<string, Pending>>(new Map());
 	const pendingRef = useRef(pending);
 	const lastStroke = useRef<{ x: number; y: number } | null>(null);
 	const [dialog, setDialog] = useState<null | { kind: "picture" } | { kind: "settings" } | { kind: "newmap"; parentPlaceId?: string } | { kind: "place"; at: Cell | { x: number; y: number }; place?: PlaceView }>(null);
 	const act = useAction();
+	const music = useRef<HTMLAudioElement | null>(null);
+	const [playing, setPlaying] = useState(false);
+	const toggleMusic = (): void => {
+		const el = music.current;
+		if (!el) return;
+		if (playing) el.pause();
+		else {
+			el.volume = 0.45;
+			void el.play().catch(() => setPlaying(false));
+		}
+		setPlaying(!playing);
+	};
 	const brushing = isDm && hex && (mode === "paint" || mode === "reveal");
-	const live = useRef({ mode, terrain, stage, brushing });
-	live.current = { mode, terrain, stage, brushing };
+	const live = useRef({ mode, brush, stage, brushing });
+	live.current = { mode, brush, stage, brushing };
 
 	// A preview as a player has no brushes.
 	useEffect(() => {
@@ -97,8 +147,19 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 			return { col: col!, row: row! };
 		});
 		await act.run(async () => {
-			if (live.current.mode === "paint") await api("PUT", `${base}/maps/${map.id}/hexes`, { hexes: cells.map((c) => ({ ...c, terrain: live.current.terrain })) });
-			else await api("POST", `${base}/maps/${map.id}/reveal`, { cells, stage: live.current.stage });
+			const b = live.current.brush;
+			if (live.current.mode !== "paint") await api("POST", `${base}/maps/${map.id}/reveal`, { cells, stage: live.current.stage });
+			else if (b.kind === "terrain") await api("PUT", `${base}/maps/${map.id}/hexes`, { hexes: cells.map((c) => ({ ...c, terrain: b.terrain })) });
+			else if (b.kind === "level") await api("PUT", `${base}/maps/${map.id}/hexes`, { hexes: cells.map((c) => ({ ...c, level: b.level })) });
+			else {
+				// A road is added to whatever already runs through the hex; rubbing out clears everything.
+				const had = new Map(map.hexes.map((h) => [cellKey(h.col, h.row), h.paths ?? ""]));
+				const withPath = (c: Cell): string => {
+					const now = had.get(cellKey(c.col, c.row)) ?? "";
+					return b.path === "" ? "" : now.includes(b.path) ? now : now + b.path;
+				};
+				await api("PUT", `${base}/maps/${map.id}/hexes`, { hexes: cells.map((c) => ({ ...c, paths: withPath(c) })) });
+			}
 			await reload();
 		});
 		pendingRef.current = new Map();
@@ -126,7 +187,8 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 				const k = cellKey(c.col, c.row);
 				if (!inMap(c) || (next ?? pendingRef.current).has(k)) continue;
 				next ??= new Map(pendingRef.current);
-				next.set(k, live.current.mode === "paint" ? { terrain: live.current.terrain } : { stage: live.current.stage });
+				const b = live.current.brush;
+				next.set(k, live.current.mode !== "paint" ? { stage: live.current.stage } : b.kind === "terrain" ? { terrain: b.terrain } : b.kind === "level" ? { level: b.level } : { path: b.path });
 			}
 			if (next) {
 				pendingRef.current = next;
@@ -134,6 +196,16 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 			}
 		},
 	});
+
+	// Arriving by a link to a hex: bring it to the middle, close enough to read.
+	// Only on arrival, so it runs after the map has first been fitted to the screen.
+	useEffect(() => {
+		const at = hex ? hexAsked() : null;
+		if (!at) return;
+		const p = hexCenter(at.col, at.row, map.orientation, map.grid);
+		pz.centerOn(p.x, p.y, 34 / map.grid.size);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const pick = (col: number, row: number): void => {
 		if (brushing) return;
@@ -176,7 +248,7 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 							<button className={mode === "select" ? "on" : ""} onClick={() => setMode("select")} title="Click a hex to read or edit it">
 								Select
 							</button>
-							<button className={mode === "paint" ? "on" : ""} onClick={() => setMode("paint")} title="Click or drag across hexes to set their terrain">
+							<button className={mode === "paint" ? "on" : ""} onClick={() => setMode("paint")} title="Click or drag across hexes to set their terrain, height, roads and rivers">
 								Paint
 							</button>
 							<button className={mode === "reveal" ? "on" : ""} onClick={() => setMode("reveal")} title="Click or drag across hexes to set what the party knows">
@@ -188,6 +260,14 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 						</div>
 					)}
 					<span className="spacer" />
+					{map.ambienceFileId && (
+						<>
+							<audio ref={music} src={`${base}/files/${map.ambienceFileId}`} loop preload="none" />
+							<button className={`small music${playing ? " on" : ""}`} onClick={toggleMusic} title={playing ? "Stop this map's music" : "Play this map's music"} aria-pressed={playing}>
+								♪{playing ? " On" : ""}
+							</button>
+						</>
+					)}
 					<div className="zoom">
 						<button onClick={() => pz.zoomBy(1.3)} aria-label="Zoom in">
 							+
@@ -202,9 +282,26 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 				</div>
 				{isDm && hex && mode === "paint" && (
 					<div className="brush-bar">
+						<div className="brush-kinds">
+							<span className="muted small">Height:</span>
+							{LEVELS.map((l) => (
+								<button key={l.level} className={`swatch${brush.kind === "level" && brush.level === l.level ? " on" : ""}`} onClick={() => setBrush({ kind: "level", level: l.level })} title={l.level === 0 ? "The ordinary lie of the land" : l.level < 0 ? "Below the land around it: a fissure floor, a pit" : "Above the land around it: a mesa top, a plateau"}>
+									{l.name}
+								</button>
+							))}
+							<span className="muted small">Runs through:</span>
+							{PATHS.map((p) => (
+								<button key={p.id} className={`swatch${brush.kind === "path" && brush.path === p.id ? " on" : ""}`} onClick={() => setBrush({ kind: "path", path: p.id })}>
+									{p.name}
+								</button>
+							))}
+							<button className={`swatch${brush.kind === "path" && brush.path === "" ? " on" : ""}`} onClick={() => setBrush({ kind: "path", path: "" })} title="Rub out the roads, trails and rivers in a hex">
+								Rub out
+							</button>
+						</div>
 						{TERRAINS.map((t) => (
-							<button key={t.id} className={`swatch${terrain === t.id ? " on" : ""}`} onClick={() => setTerrain(t.id)} title={t.name}>
-								<span style={{ background: t.color }}>{t.glyph}</span>
+							<button key={t.id} className={`swatch${brush.kind === "terrain" && brush.terrain === t.id ? " on" : ""}`} onClick={() => setBrush({ kind: "terrain", terrain: t.id })} title={t.name}>
+								<span style={hexArtSample(t.id) ? { background: `${t.color} url(${hexArtSample(t.id)}) center / 150%` } : { background: t.color }}>{hasHexArt(t.id) ? "" : t.glyph}</span>
 								{t.name}
 							</button>
 						))}
@@ -271,7 +368,7 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 						/>
 					</div>
 				) : (
-					<MapInfo map={map} onPlace={(p) => (p.col !== null && p.row !== null ? setSelected({ col: p.col, row: p.row }) : setSelectedPlace(p.id))} onDialog={(kind) => setDialog({ kind })} reload={reload} />
+					<MapInfo map={map} onBastion={(b) => setSelected({ col: b.col, row: b.row })} onPlace={(p) => (p.col !== null && p.row !== null ? setSelected({ col: p.col, row: p.row }) : setSelectedPlace(p.id))} onDialog={(kind) => setDialog({ kind })} reload={reload} />
 				)}
 			</aside>
 
@@ -285,7 +382,7 @@ function MapCanvas(props: { map: MapView; maps: MapSummary[]; reload: () => Prom
 
 // ---------- side panel: the map as a whole ----------
 
-function MapInfo(props: { map: MapView; onPlace: (p: PlaceView) => void; onDialog: (kind: "picture" | "settings" | "newmap") => void; reload: () => Promise<void> }): ReactNode {
+function MapInfo(props: { map: MapView; onPlace: (p: PlaceView) => void; onBastion: (b: BastionMark) => void; onDialog: (kind: "picture" | "settings" | "newmap") => void; reload: () => Promise<void> }): ReactNode {
 	const { map } = props;
 	const { base, path, isDm } = useCampaign();
 	const act = useAction();
@@ -321,6 +418,21 @@ function MapInfo(props: { map: MapView; onPlace: (p: PlaceView) => void; onDialo
 								{isDm && p.stage === PLACE.hidden && <span className="chip quiet">Hidden</span>}
 								{isDm && p.stage === PLACE.rumoured && <span className="chip quiet">Rumoured</span>}
 								{p.stage === PLACE.cleared && <span className="chip quiet">Cleared</span>}
+							</li>
+						))}
+					</ul>
+				</>
+			)}
+			{map.bastions.length > 0 && (
+				<>
+					<h4>Bastions</h4>
+					<ul className="place-list">
+						{map.bastions.map((b) => (
+							<li key={b.id}>
+								<button className="linklike" onClick={() => props.onBastion(b)}>
+									<Keep /> {b.name}
+								</button>
+								{b.proposed && <span className="chip quiet">Not yet approved</span>}
 							</li>
 						))}
 					</ul>
@@ -400,6 +512,10 @@ function HexPanel(props: {
 	}, [key, hex?.name, hex?.terrain, typed, hex?.dmNotes]);
 
 	const places = map.places.filter((p) => p.col === cell.col && p.row === cell.row);
+	const bastionsHere = map.bastions.filter((b) => b.col === cell.col && b.row === cell.row);
+	// The bastions this person may move: their own, or for the DM every one.
+	const owned = useLoad<BastionList>(`${base}/bastions`);
+	const [chosen, setChosen] = useState("");
 	const notes = map.notes.filter((n) => n.col === cell.col && n.row === cell.row);
 	const stage = hex?.stage ?? 0;
 	const partyHere = map.party?.col === cell.col && map.party?.row === cell.row;
@@ -411,6 +527,14 @@ function HexPanel(props: {
 		});
 	// A DM previewing as a player is only looking.
 	const canWrite = campaign.role !== "spectator" && realDm === isDm;
+	// Only ground the party knows can be built on; the DM may mark any hex.
+	const movable = canWrite && (isDm || hex) ? (owned.data?.bastions ?? []).filter((b) => (isDm || b.mine) && !bastionsHere.some((h) => h.id === b.id)) : [];
+	const toMove = movable.find((b) => b.id === chosen) ?? movable[0];
+	const site = (id: string, at: Cell | null): void =>
+		run(async () => {
+			await api("POST", `${base}/bastions/${id}/site`, { at: at && { mapId: map.id, ...at } });
+			await owned.reload();
+		});
 
 	return (
 		<div className="panel">
@@ -430,6 +554,12 @@ function HexPanel(props: {
 					<p className="chips">
 						<span className="chip">{HEX_STAGES[stage]}</span>
 						{hex.terrain && <span className="chip quiet">{terrainById(hex.terrain).name}</span>}
+						{!!hex.level && <span className="chip quiet">{hex.level < 0 ? "Below the rim" : "High ground"}</span>}
+						{PATHS.filter((p) => hex.paths?.includes(p.id)).map((p) => (
+							<span key={p.id} className="chip quiet">
+								{p.name}
+							</span>
+						))}
 						{partyHere && <span className="chip live">The party is here</span>}
 					</p>
 					{stage === HEX.rumoured && <p className="muted">You have only heard of this place.</p>}
@@ -484,6 +614,44 @@ function HexPanel(props: {
 				<button className="small" onClick={props.onAddPlace}>
 					Add a place in this hex
 				</button>
+			)}
+
+			{(bastionsHere.length > 0 || toMove) && <h4>Bastions</h4>}
+			{bastionsHere.map((b) => (
+				<div className="keep-row" key={b.id}>
+					<Link to={`${path}/bastions/${b.id}`} className="keep-link" title="Open this bastion">
+						<Keep />
+						<span className="grow">
+							{b.name}
+							<small>
+								{b.mine ? "Yours" : b.ownerName}
+								{b.proposed ? " · not yet approved" : ""}
+							</small>
+						</span>
+					</Link>
+					{canWrite && (isDm || b.mine) && (
+						<button className="ghost small" disabled={act.busy} title="Take it off the map" onClick={() => site(b.id, null)}>
+							✕
+						</button>
+					)}
+				</div>
+			))}
+			{toMove && (
+				<div className="row tight">
+					{movable.length > 1 && (
+						<select value={toMove.id} onChange={(e) => setChosen(e.target.value)} aria-label="Which bastion">
+							{movable.map((b) => (
+								<option key={b.id} value={b.id}>
+									{b.name}
+									{isDm && !b.mine ? ` (${b.ownerName})` : ""}
+								</option>
+							))}
+						</select>
+					)}
+					<button className="small" disabled={act.busy} onClick={() => site(toMove.id, cell)} title={toMove.at ? "It leaves the hex it is marked in now" : "Mark this hex as where it stands"}>
+						{movable.length > 1 ? (toMove.at ? "Move it here" : "Put it here") : `${toMove.at ? "Move" : "Put"} ${toMove.name} here`}
+					</button>
+				</div>
 			)}
 
 			{(hex || isDm) && (
@@ -606,12 +774,20 @@ function MapSettingsModal(props: { map: MapView; onClose: () => void; onDone: ()
 	const [rows, setRows] = useState(map.rows ?? 1);
 	const [orientation, setOrientation] = useState(map.orientation);
 	const [file, setFile] = useState<File | null>(null);
+	const [sound, setSound] = useState<File | null>(null);
+	const [dropSound, setDropSound] = useState(false);
 	const act = useAction();
 	const hex = map.kind === "hex";
 
 	const save = (): void =>
 		void act.run(async () => {
 			const body: Record<string, unknown> = { name };
+			if (sound) {
+				const form = new FormData();
+				form.set("file", sound);
+				form.set("purpose", "map-ambience");
+				body.ambience = { fileId: (await sendForm<{ id: string }>(`${base}/files`, form)).id };
+			} else if (dropSound) body.ambience = null;
 			if (hex) Object.assign(body, { cols, rows, orientation });
 			if (file) {
 				const size = await new Promise<{ w: number; h: number }>((resolve, reject) => {
@@ -657,6 +833,15 @@ function MapSettingsModal(props: { map: MapView; onClose: () => void; onDone: ()
 				<Field label="Picture" hint="Players see the whole picture once they can open this map. Up to 12 MB.">
 					<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
 				</Field>
+			)}
+			<Field label="Music or background sound" hint={map.ambienceFileId ? "This map has a sound. Choose a file to replace it. Up to 12 MB." : "Anyone who can open this map can switch it on with the ♪ button. MP3 works everywhere. Up to 12 MB."}>
+				<input type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/webm,audio/wav" onChange={(e) => setSound(e.target.files?.[0] ?? null)} />
+			</Field>
+			{map.ambienceFileId && !sound && (
+				<label className="check">
+					<input type="checkbox" checked={dropSound} onChange={(e) => setDropSound(e.target.checked)} />
+					<span>Take the sound off this map</span>
+				</label>
 			)}
 			<div className="row">
 				<button className="primary" disabled={act.busy || !name.trim()} onClick={save}>

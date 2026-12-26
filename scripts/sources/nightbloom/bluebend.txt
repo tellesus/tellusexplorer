@@ -1,0 +1,70 @@
+Blue Bend
+
+A small town that consists of several inns, taverns, and bunkhouses intended to serve as an overnight stop along the way from Tol’Lok to Anzioc. The town has several large structures for such a small town, including an old Imperial tower that is now a high end hotel.
+Accommodations:
+
+Blue Bend Bunkhouse (Poor)
+Cost: 2 sp/day
+Sign: 3 bees flying in a circle
+Owner and Proprietor: Martha, an older goliath woman of great girth and legendary strength. Her youngest children, all now in their late teens, still help out around the property.
+Also known as the Triple B, a long house with several large bunkrooms and the most basic possible accommodation. Includes a breakfast of porridge and light ale and a dinner of bread, vegetables, and beans.
+Facilitated Rest (Modest)
+Cost: 1 gp/day
+Sign: A simple line graphic of a person lying in a bed
+Owner and Proprietor: Paxion, a warforged man crafted from high quality wood and mithril. Known for his straightforward and matter of fact manner.
+Single and Double rooms with a maximum of four people per room. Includes a breakfast of fruits, cheese, and fine breads along with eggs and a dinner of a Perpetual Stew that is said to have been simmering for twenty years.
+
+Sarravel’s Inn (Comfortable)
+Cost: 2 gp/day
+Sign: Two slender hands holding up a fireplace
+Owner and Proprietor: Sarravel, an older elven woman with long blonde hair and a light step
+Sarravel purchased and improved the Inn only a few years ago, drastically bringing up the quality of the lodging and the associated tavern. Known for clean rooms and with a maximum of two people per room, all of which are singles. Breakfast is elven fried bread topped with fruits, jams, and nuts and a side of elven candied fish. Dinner rotates among various simple but hearty options.
+
+The Riftview (Wealthy)
+Cost: 4 gp/day
+Sign: A simple triangle peak over two lines
+Owner and Proprietor: Harlan Westmore, a human man with a fancy curling mustache and fine clothing
+The Riftview is a converted old imperial watchtower and command post, now well over 300 years old. It sat abandoned and was haunted for centuries but was cleared out by adventurers several decades ago. It was then used mostly for storage but was bought by Harlan and the top two floors converted into luxury lodging, with six total units. The structure is massive and it’s brutal dwarven design done in white granite shows little sign of its age. The observation deck can be reserved for fine dining with one day advance notice for a 30 gold fee. Food is alacarte and on demand.
+
+Town Facilities available
+
+Ruold’s Forgeworks
+Blacksmith: Ruold, a tiefling with dark purple skin and black ram’s horns. His eyes glow red with an interior light.
+Has basic arms, armor, and tools that can be made by a smith (including arrows) available for purchase. Can also perform custom crafting.
+
+Belle’s Apothecary and Potions
+Potion Mixologist: Belle Banf, a human woman covered in tattoos with an easygoing attitude and a passion for making your potion perfect the first time.
+
+Provides basic potions at standard prices, but also provides various special brews, drinks, and blends. Known for fantastic small batch beer and cocktails that leave you just a little better off than when you arrived. These do not mix well with each other, and drinking more than one in the same period requires a constitution save DC 14 or both brews have no effect and the person who drank them is poisoned for 1 hour. Drinking three automatically results in a failure on that saving throw and negates the effects of all of them.
+
+Special Brews Menu
+1. Housekeeper’s Balm – 2 sp. Perfect for dealing with the aches and pains of a hard day of work. A mix of whiskey, honey, and several healing herbs and spices. When consumed, heals 1 point of damage. Can only benefit from this healing once per long rest. Cocktail is good for up to 8 hours after it is mixed.
+2. Greentone Bark Tea – 2 sp. When you absolutely need to get a good night’s sleep. If you drink this you will feel sleepy within thirty minutes. If you then take a long rest you will recover two levels of exhaustion instead of one. You are considered poisoned during the long rest period due to excessive sleepiness, and if this condition is cured during your long rest you will not recover any levels of exhaustion from that rest (but otherwise recover things on a long rest as normal).
+3. Ride the Eyefire – 1 sp. When you consume this energizing brew you are unusually energetic and productive, but at the cost of good rest. This brew lasts for 24 hours, and during that time you only need to short rest for half the normal time to gain the results of a short rest. However, during that 24 hour period you can not take a long rest as you are unable to properly sleep or enter elven trance.
+4. Spirit of Spirits – 1sp. This cocktail is a mix of elven wine and dwarven brandy, bridged by a special combination of spices and bitters. The final ingredient is a special mushroom that only grows in the dung of horses that have been grazing along the Mithril Path. Drinking this results in a meditative and relaxed state of mind, opening one to the universe. For the next 24 hours you can utilize the insight given during this time to add +1 to any D20 roll. You can add this bonus after seeing the roll but it must be added before the result is announced.
+
+Blue Bend Adventurer’s Guild
+Guildmaster: Grady McClure, a strangely strong halfling with brown hair and amber eyes who is always kitted out for adventure of any sort in black leathers and with an ornate shortsword at his waist.
+
+This guild hall was set up to help support adventurers operating out of Blue Bend, coordinating their efforts and making sure that common threats or problems were being properly addressed. Grady, a local guide who led tours to the edge of the Grand Fissures, was asked to come on as guild master, a job which now eats most of his time. Adventurers who join the guild, which costs five gold, can make use of it’s services.
+1. Job assignments – Adventurer’s Guild members are allowed to take on jobs that have been passed to the guild. These are often well paying and shorter duration, but the guild will also contract longer or more dangerous assignments on occasion.
+2. Training – The guild has a training program where new skills, languages, and tools can be learned. Training is 10 gold per week and takes four weeks. The currently available things to train are Survival, Nature, History, Acrobatics, Athletics, Animal Handling, Medicine, Undercommon, Goblin, Orcish, Elvish, and Halfling.
+3. Simple Weapon Enchanting – A Dark Elf wizard named Tashayen, in addition to teaching several training classes at the guild, can also do simple weapon enchantments for prices ranging from 20-100 gold.
+4. Healing Services – The adventurer’s guild can procure special healers to cast spells like ressurection, greater restoration, or remove curse, but this can be very expensive as the adventurer is required to cover the cost.
+Temple Row
+The number of visitors to this town means that all of the major Gods have at least a small presence here.
+
+Bastion – The temple of Bastion, the God of Civilization, Commerce, Warfare, and Order, has been strangely empty since most of the Imperial Garrison was called away.
+Celenthia – The Goddess of Light, Cleansing, Purity, and Healing. Her temple is a small collection of standing stones that catch and channel the light of dawn and sunset each day onto different sacred scriptures. They also operate a small hospital on their temple grounds which serves the sick and injured for free with simple medicine and care.
+Lady Ashel – The goddess of Magic, Knowledge, Learning, Understanding, and Connection. Her temple is a library where followers and community members can come relax and read or study in peace. They often also host lectures and some classes for the community on tool skills. The current class will start soon and teaches Carpenters tools.
+The Tempest – Not to be confused with the God of War (Bastion), the Tempest is the God of Battle, focused on the combat of individuals over the clash of armies. The Tempest is also the God of the Sea and Storms, the God of Tests, and the Lord of Protectors.
+Bureaos – The God of Contracts, Laws, Agreements, and Logic. Bureaos has a small consecrated temple here and provides contract services, reading and writing, scribing, and use of their sacred contract chamber for special agreements. This temple is famously the oldest on Temple Row.
+Garandos – The temple of Garandos has seen a resurgance since the war started. He is the God of Punishment, Revenge, Rage, and Being Punched in the Face. His tenets are based in the idea that the weak must be punished so that they may be made strong. His followers stage bare knuckle boxing exhibitions and engage in acts of reckless bravado, always sure to make sure someone is watching.
+Ragna – The God of the Mountain, Patience, Insight, and the deep mysteries. Known for letting his enemies break themselves on his body and then moving all at once with overwhelming force. Ragna is also considered the God of the Forge and the Father of Crafting. Strength, durability, and steadfast devotion are all seen as core principles of Ragna. His temple has a small blacksmith that focuses on creating simple household goods and tools.
+Thea – The Goddess of Nature. She oversees Creation in the context of life of all kinds, nature, and the cycles of the world. Her temple space was a grove of trees that was burned several years ago in a ritual and is now showing signs of greenery and new growth. This grove surrounds a small waterfall that runs into a pond with a small stream running out.
+Pavellion – The God of Celebration, Art, Song, Dance, and Creativity. While often depicted as a slender androgynous man, Pavellion is comfortable with any gender or none at all, but typically is referred to as he/him. His faith suffered after the Cataclysm as he seemed to go quiet and stop answering prayers for a long time, and the world suffered as a result. Several decades ago it was discovered that the bulk of his divine essence was trapped during the cataclysm and was finally released by a group of adventurers. Since then his church has seen a huge resurgence. The Temple in Blue Bend is a massive roofed over but open sided structure that hosts a never ending series of festivals, music shows, performances, and art galleries.
+Randall – The God of Death, Trickery, Luck, and Cheese. An ascended God who only took his position in the last century, Randall was an adventurer who got pulled into a war between universes, and when the previous God of Death and Trickery, Mourne, was himself killed Randall took his place. He favors the virtuous thief and just (as opposed to unjust) killing and looks poorly upon murder. Randall will go out of his way for a laugh, especially if it teaches a lesson to someone who desperately needs to learn one. He is also very fond of Cheese, and will sometimes disguise himself as an “Imperial Cheese Inspector” and, flashing a badge, insist on gorging himself on all the cheeses available at a place of dining. He also, for some reason, often manifests as a Raccoon, and they are considered blessed animals by his followers. Since he ascended to Godhood there has been a sharp increase in the amount of people infected with Raccoon lycanthropy. His temple is a small dairy farm with generally well treated cows and an extensive product line of cheeses and similar products. The pasture lands also double as a graveyard.
+Gods that do not have followers:
+Primus – The God of Universal Laws. Primus lives in a realm known as Mechanus and is a tri-part God of entropy, made of three distinct beings that sit on throne/towers at the three corners of the Determinant Well. One is the Determinant of Mechanics, the governor of Physical Laws: Dystrum, the Clockwork God. One is the Determinant of Time, the governor of causality and the order of events: Chronus, the Keeper of the Narrative. One is the Determinant of Structure, the governor of Material Reality:  Adamant, The Ancient Crafter. Their bodies, spider-like and massive, rest on their respective machines, their legs operating the machines like organists playing a never ending symphony. Primus does not take on followers, nor does it answer prayers.
+The Pyrnemos – The God of Destruction, the consuming Maws. Often depicted as a swarm of locusts, a pyroclastic flow, a tidal wave, or some other disaster, this divine entity shows no responsiveness to followers or worship, but it remains among the Pantheon as an ever present force that can not be denied. It does not speak in ways that morals can understand and almost seems mindless, driven only to unmake, not for evil’s sake, but to clear out old things so that new ones can arise. Many times in History cults have arisen trying to channel power from or curry favor with this God, and all have failed. Pyrnemos cultists are often depicts as laughable and stupid figures in stories, plays, and poems because of this.
+

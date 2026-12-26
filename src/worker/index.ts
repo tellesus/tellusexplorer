@@ -3,9 +3,11 @@
 
 import { Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
+import { bastionApi } from "../modules/bastion/api.ts";
 import { coreApi } from "../modules/core/api.ts";
 import { loreApi } from "../modules/lore/api.ts";
 import { mapApi } from "../modules/map/api.ts";
+import { starterApi } from "../modules/map/starter.ts";
 import { type App, HttpError } from "./app.ts";
 import { authApi, campaignAccess, requireUser } from "./auth.ts";
 import { ensureSchema } from "./db.ts";
@@ -37,7 +39,9 @@ app.route("/api", authApi);
 app.route("/api", coreApi);
 // A new feature module is one more line here.
 app.route("/api/campaigns/:cid", mapApi);
+app.route("/api/campaigns/:cid", starterApi);
 app.route("/api/campaigns/:cid", loreApi);
+app.route("/api/campaigns/:cid", bastionApi);
 
 app.all("/api/*", (c) => c.json({ error: "Not found." }, 404));
 

@@ -24,6 +24,8 @@ export interface PanZoom {
 	toWorld: (clientX: number, clientY: number) => { x: number; y: number };
 	zoomBy: (factor: number) => void;
 	fit: () => void;
+	/** Put a point of the map in the middle of the screen, zooming in if it is drawn smaller than `minK`. */
+	centerOn: (x: number, y: number, minK?: number) => void;
 	handlers: {
 		onPointerDown: (e: RPointerEvent<SVGSVGElement>) => void;
 		onPointerMove: (e: RPointerEvent<SVGSVGElement>) => void;
@@ -63,6 +65,15 @@ export function usePanZoom(bounds: Box, fitKey: string, options: Options = {}): 
 	useLayoutEffect(() => {
 		fit();
 	}, [fit, fitKey]);
+
+	const centerOn = useCallback((x: number, y: number, minK = 0) => {
+		const r = ref.current?.getBoundingClientRect();
+		if (!r || r.width < 2 || r.height < 2) return;
+		setView((v) => {
+			const k = Math.max(v.k, minK);
+			return { k, x: x - r.width / (2 * k), y: y - r.height / (2 * k) };
+		});
+	}, []);
 
 	const toWorld = useCallback((clientX: number, clientY: number) => {
 		const r = ref.current!.getBoundingClientRect();
@@ -112,6 +123,7 @@ export function usePanZoom(bounds: Box, fitKey: string, options: Options = {}): 
 			if (r) zoomAt(r.left + r.width / 2, r.top + r.height / 2, factor);
 		},
 		fit,
+		centerOn,
 		handlers: {
 			onPointerDown: (e) => {
 				pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -145,7 +157,12 @@ export function usePanZoom(bounds: Box, fitKey: string, options: Options = {}): 
 				if (g.kind === "stroke") {
 					opts.current.onStroke?.(toWorld(e.clientX, e.clientY), "move");
 				} else if (g.kind === "pan" && g.moved > 5) {
-					if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
+					// A pointer that has already gone (lifted mid-move) cannot be captured; the drag just ends.
+					try {
+						if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
+					} catch {
+						// nothing to hold on to
+					}
 					setView((v) => ({ ...v, x: v.x - dx / v.k, y: v.y - dy / v.k }));
 				}
 			},

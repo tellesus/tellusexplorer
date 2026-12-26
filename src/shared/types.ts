@@ -40,7 +40,11 @@ export const TERRAINS: Terrain[] = [
 	{ id: "mountains", name: "Mountains", color: "#857f78", glyph: "▲" },
 	{ id: "desert", name: "Desert", color: "#d6b877", glyph: "" },
 	{ id: "dunes", name: "Dunes", color: "#c9a765", glyph: "∿" },
+	{ id: "scrub", name: "Scrubland", color: "#b3a66a", glyph: "⁖" },
 	{ id: "badlands", name: "Badlands", color: "#a8684a", glyph: "⋰" },
+	{ id: "mesa", name: "Mesa", color: "#b9794f", glyph: "⊓" },
+	{ id: "rock", name: "Bare rock", color: "#8d7f70", glyph: "" },
+	{ id: "ruins", name: "Ruins", color: "#8a8577", glyph: "∏" },
 	{ id: "swamp", name: "Swamp", color: "#5c6b4d", glyph: "⌇" },
 	{ id: "tundra", name: "Tundra", color: "#b9c4c4", glyph: "" },
 	{ id: "volcanic", name: "Volcanic", color: "#5a3a36", glyph: "▲" },
@@ -51,6 +55,24 @@ export const TERRAINS: Terrain[] = [
 	{ id: "underground", name: "Underground", color: "#4a4353", glyph: "" },
 ];
 export const terrainById = (id: string | undefined): Terrain => TERRAINS.find((t) => t.id === id) ?? TERRAINS[0]!;
+
+/** What can run through a hex. Each is one letter in a hex's `paths`. */
+export const PATHS = [
+	{ id: "r", name: "Road" },
+	{ id: "t", name: "Trail" },
+	{ id: "w", name: "River" },
+] as const;
+export type PathId = (typeof PATHS)[number]["id"];
+
+/** How high a hex sits. 0 is the ordinary ground; a cliff is drawn wherever two heights meet. */
+export const LEVELS = [
+	{ level: -2, name: "Depths" },
+	{ level: -1, name: "Sunken" },
+	{ level: 0, name: "Ground" },
+	{ level: 1, name: "Raised" },
+] as const;
+export const MIN_LEVEL = -2;
+export const MAX_LEVEL = 1;
 
 export interface User {
 	id: string;
@@ -120,6 +142,10 @@ export interface HexView {
 	row: number;
 	stage: number;
 	terrain?: string;
+	/** Height above (or below) the ordinary ground. Left out when 0. */
+	level?: number;
+	/** Letters from PATHS for what runs through the hex. Left out when nothing does. */
+	paths?: string;
 	name?: string;
 	text?: string;
 	/** As typed, for the DM's editor. `text` has its library links resolved. */
@@ -174,10 +200,26 @@ export interface MapView extends MapSummary {
 	rows?: number;
 	image: { w: number; h: number; fileId?: string } | null;
 	tilesVersion: number;
+	/** A sound to play while this map is open. */
+	ambienceFileId?: string;
 	party: { col: number | null; row: number | null; placeId: string | null } | null;
 	hexes: HexView[];
 	places: PlaceView[];
 	notes: NoteView[];
+	/** Bastions standing on this map that the viewer may know of. */
+	bastions: BastionMark[];
+}
+
+/** A bastion as the map shows it: a keep in a hex that opens the bastion itself. */
+export interface BastionMark {
+	id: string;
+	name: string;
+	ownerName: string;
+	col: number;
+	row: number;
+	/** Not yet approved: only its owner and the DM are sent these. */
+	proposed: boolean;
+	mine: boolean;
 }
 
 export const LORE_CATEGORIES = ["People", "Places", "Factions", "Gods", "History", "Creatures", "Items", "Rumours", "Other"] as const;
