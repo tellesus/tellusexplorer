@@ -11,6 +11,7 @@ import { all, first, run } from "../../worker/db.ts";
 import { effectsSchema } from "../../worker/effectSchema.ts";
 import { STASH, applyEffects, changeGold, changeItem, serverDice } from "../../worker/effects.ts";
 import { logEvent } from "../../worker/events.ts";
+import { passDays } from "../clocks/api.ts";
 import { type CharacterView, type Held, ITEM_KINDS, type ItemView, type PartyView, type PendingSheet, reviveSheet } from "./rules.ts";
 
 export const charactersApi = new Hono<App>();
@@ -446,6 +447,8 @@ charactersApi.post("/calendar/advance", async (c) => {
 	const parts = [`${n} day${n === 1 ? "" : "s"} pass${n === 1 ? "es" : ""}${body.note ? `: ${body.note}` : "."}`, `It is now ${formatDate(calendar, to)}.`];
 	if (body.award) parts.push(`Everyone has ${n} more downtime day${n === 1 ? "" : "s"} to spend.`);
 	if (turns) parts.push(turns === 1 ? "A bastion turn has come round." : `${turns} bastion turns have come round.`);
+	const clocks = await passDays(c, n);
+	if (clocks.length) parts.push(`${clocks.join(". ")}.`);
 	await logEvent(c, { campaignId: cid(c), kind: "calendar.advanced", summary: parts.join(" "), audience: "party", data: { from: day, to, turns } });
 	return c.json({ day: to, date: formatDate(calendar, to), turns });
 });

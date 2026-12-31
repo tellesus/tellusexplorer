@@ -76,8 +76,10 @@ select {
 	width: 100%;
 	min-width: 0;
 }
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
 	width: auto;
+	flex: none;
 	accent-color: var(--gold);
 	margin-top: 5px;
 }
@@ -2694,4 +2696,162 @@ button.stud:active:not(:disabled) {
 .card.dm-only {
 	border-style: dashed;
 	border-color: #5a4a86;
+}
+
+/* ---------- the World tab: the board, factions, clocks ---------- */
+.world-head {
+	align-items: baseline;
+	margin-bottom: 0.4rem;
+}
+.subtabs {
+	display: flex;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+}
+.subtabs .chip {
+	text-decoration: none;
+}
+.board-add {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+	gap: 0.5rem;
+	align-items: center;
+}
+.board-lead {
+	border-left: 3px solid var(--line);
+}
+.board-lead.in {
+	border-left-color: var(--gold);
+}
+.board-lead h3 {
+	margin: 0;
+}
+.board-lead .prose {
+	margin-top: 0.4rem;
+}
+.board-star {
+	min-width: 3.2rem;
+	justify-content: center;
+}
+.board-done {
+	margin-top: 1rem;
+	color: var(--muted);
+}
+.board-done summary {
+	cursor: pointer;
+}
+.board-done .row {
+	padding: 0.3rem 0;
+	border-bottom: 1px solid var(--line);
+}
+.clock-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 0.8rem;
+}
+.clock-list .card {
+	margin: 0;
+}
+.clock.full {
+	border-color: var(--danger);
+}
+.clock-face {
+	display: flex;
+	gap: 3px;
+	margin: 0.5rem 0;
+}
+.clock-face .seg {
+	flex: 1;
+	height: 14px;
+	border: 1px solid var(--line);
+	border-radius: 3px;
+	background: var(--panel-2);
+}
+.clock-face .seg.on {
+	background: var(--gold);
+	border-color: var(--gold-2);
+}
+.clock.full .seg.on {
+	background: var(--danger);
+	border-color: var(--danger);
+}
+.faction.unknown {
+	border-style: dashed;
+}
+.faction h3 {
+	margin-top: 0.9rem;
+	font-size: 1rem;
+}
+.rank-ladder {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+	margin: 0.4rem 0;
+}
+table.standing {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 0.4rem;
+}
+table.standing th {
+	text-align: left;
+	font-weight: 600;
+	width: 30%;
+	padding: 0.3rem 0.5rem 0.3rem 0;
+}
+table.standing td {
+	padding: 0.3rem 0;
+}
+table.standing tr + tr {
+	border-top: 1px solid var(--line);
+}
+table.standing td.steps {
+	text-align: right;
+	white-space: nowrap;
+	width: 5.5rem;
+}
+table.standing td.steps button + button {
+	margin-left: 0.25rem;
+}
+ul.contacts {
+	list-style: none;
+	margin: 0.3rem 0 0.5rem;
+	padding: 0;
+}
+ul.contacts li {
+	padding: 0.4rem 0;
+	border-top: 1px solid var(--line);
+}
+ul.contacts p {
+	margin: 0.15rem 0 0;
+}
+.heat-bar {
+	display: inline-block;
+	vertical-align: middle;
+	width: 110px;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--panel-2);
+	border: 1px solid var(--line);
+	overflow: hidden;
+}
+.heat-fill {
+	display: block;
+	height: 100%;
+	background: var(--muted);
+}
+.heat-fill.b1 {
+	background: var(--gold);
+}
+.heat-fill.b2 {
+	background: #d99152;
+}
+.heat-fill.b3,
+.heat-fill.b4 {
+	background: var(--danger);
+}
+@media (max-width: 640px) {
+	.board-add {
+		grid-template-columns: 1fr;
+	}
 }

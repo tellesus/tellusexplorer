@@ -167,6 +167,29 @@ export function ActivityEditor(props: { activity?: ActivityView; refs: Refs; rul
 				<input type="checkbox" checked={def.repeat} onChange={(e) => set({ repeat: e.target.checked })} />
 				<span>Can be done several times in one go (each rolled on its own)</span>
 			</label>
+			{props.refs.factions.length > 0 && (
+				<Field label="Only for someone with standing" hint="Players are not offered work for a faction the party has not heard of.">
+					<span className="row tight">
+						<select value={def.gate?.factionId ?? ""} onChange={(e) => set({ gate: e.target.value ? { factionId: e.target.value, rank: 0 } : null })}>
+							<option value="">Anyone may do this</option>
+							{props.refs.factions.map((f) => (
+								<option key={f.id} value={f.id}>
+									{f.name}
+								</option>
+							))}
+						</select>
+						{def.gate && (
+							<select value={def.gate.rank} onChange={(e) => set({ gate: { factionId: def.gate!.factionId, rank: Number(e.target.value) } })} aria-label="Rank needed">
+								{(props.refs.factions.find((f) => f.id === def.gate!.factionId)?.ranks ?? []).map((r, i) => (
+									<option key={i} value={i}>
+										{r.name} or higher
+									</option>
+								))}
+							</select>
+						)}
+					</span>
+				</Field>
+			)}
 			<label className="check">
 				<input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
 				<span>Offered to players</span>

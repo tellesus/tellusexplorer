@@ -3,6 +3,8 @@
 
 import { type Applied, type Effect, type Rng, pickWeighted, rollDice } from "../shared/effects.ts";
 import { HEX_STAGES } from "../shared/types.ts";
+import { tickClock } from "../modules/clocks/api.ts";
+import { HEAT_MAX, heatBand, heatName, rankIndex, reviveRanks } from "../modules/factions/rules.ts";
 import type { Ctx } from "./app.ts";
 import { first, run } from "./db.ts";
 import { logEvent } from "./events.ts";
@@ -61,6 +63,25 @@ export async function changeItem(c: Ctx, campaignId: string, holder: string, ite
 	const next = Math.max(0, have + delta);
 	if (next === 0) await run(db, "DELETE FROM inventory WHERE campaign_id = ? AND holder = ? AND item_id = ?", campaignId, holder, itemId);
 	else await run(db, "INSERT INTO inventory (campaign_id, holder, item_id, qty) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (campaign_id, holder, item_id) DO UPDATE SET qty = ?4", campaignId, holder, itemId, next);
+	return next - have;
+}
+
+/** Changes a character's reputation with a faction and says by how much. */
+export async function changeRep(c: Ctx, factionId: string, characterId: string, delta: number): Promise<number> {
+	if (!delta) return 0;
+	const have = (await first<{ rep: number }>(c.env.DB, "SELECT rep FROM standing WHERE faction_id = ? AND character_id = ?", factionId, characterId))?.rep ?? 0;
+	const next = Math.max(-100, Math.min(1000, have + delta));
+	await run(c.env.DB, "INSERT INTO standing (faction_id, character_id, rep) VALUES (?1, ?2, ?3) ON CONFLICT (faction_id, character_id) DO UPDATE SET rep = ?3", factionId, characterId, next);
+	return next - have;
+}
+
+/** Heat never falls below nothing. Returns how much really changed. */
+export async function changeHeat(c: Ctx, campaignId: string, characterId: string, delta: number): Promise<number> {
+	if (!delta) return 0;
+	const have = (await first<{ h: number }>(c.env.DB, "SELECT heat AS h FROM characters WHERE id = ? AND campaign_id = ?", characterId, campaignId))?.h;
+	if (have === undefined) return 0;
+	const next = Math.max(0, Math.min(HEAT_MAX, have + delta));
+	await run(c.env.DB, "UPDATE characters SET heat = ? WHERE id = ?", next, characterId);
 	return next - have;
 }
 
@@ -151,6 +172,40 @@ export async function applyEffects(c: Ctx, target: Target, effects: Effect[], rn
 			await run(db, "UPDATE puzzle_boxes SET holder = ?, updated_at = ? WHERE id = ?", holder, Date.now(), e.boxId);
 			out.applied.push({ type: "box", boxId: e.boxId, name: box.name });
 			out.lines.push(`A puzzle box: ${box.name}`);
+		} else if (e.type === "rep") {
+			if (!target.characterId) continue;
+			const f = await first<{ name: string; ranks: string; known: number }>(db, "SELECT name, ranks, known FROM factions WHERE id = ? AND campaign_id = ?", e.factionId, campaignId);
+			if (!f) continue;
+			const before = (await first<{ rep: number }>(db, "SELECT rep FROM standing WHERE faction_id = ? AND character_id = ?", e.factionId, target.characterId))?.rep ?? 0;
+			const delta = await changeRep(c, e.factionId, target.characterId, rollDice(e.amount, rng));
+			if (!delta) continue;
+			out.applied.push({ type: "rep", factionId: e.factionId, characterId: target.characterId, delta });
+			// Standing with a faction nobody has heard of would give its name away: earning it is how the party hears.
+			if (!f.known) await run(db, "UPDATE factions SET known = 1 WHERE id = ?", e.factionId);
+			const ranks = reviveRanks(f.ranks);
+			const was = rankIndex(ranks, before);
+			const now = rankIndex(ranks, before + delta);
+			out.lines.push(`${signed(delta)} standing with ${f.name}${now > was ? `: now ${ranks[now]!.name}` : now < was ? `: no longer ${ranks[was]!.name}` : ""}`);
+		} else if (e.type === "heat") {
+			if (!target.characterId) continue;
+			const before = (await first<{ h: number }>(db, "SELECT heat AS h FROM characters WHERE id = ? AND campaign_id = ?", target.characterId, campaignId))?.h ?? 0;
+			const delta = await changeHeat(c, campaignId, target.characterId, rollDice(e.amount, rng));
+			if (!delta) continue;
+			out.applied.push({ type: "heat", characterId: target.characterId, delta });
+			out.lines.push(delta > 0 ? `Heat ${signed(delta)}` : `Heat cools by ${-delta}`);
+			if (heatBand(before + delta) > heatBand(before)) await logEvent(c, { campaignId, kind: "heat.rose", summary: `${target.name} is now ${heatName(before + delta).toLowerCase()} (heat ${before + delta}). A thread to pick up.`, data: { characterId: target.characterId } });
+		} else if (e.type === "contact") {
+			const p = await first<{ name: string; role: string; known: number }>(db, "SELECT name, role, known FROM contacts WHERE id = ? AND campaign_id = ?", e.contactId, campaignId);
+			if (!p || p.known) continue;
+			await run(db, "UPDATE contacts SET known = 1 WHERE id = ?", e.contactId);
+			out.applied.push({ type: "contact", contactId: e.contactId, name: p.name });
+			out.lines.push(`A new contact: ${p.name}${p.role ? ` (${p.role})` : ""}`);
+		} else if (e.type === "clock") {
+			const ticked = await tickClock(c, e.clockId, rollDice(e.amount, rng));
+			if (!ticked || !ticked.delta) continue;
+			out.applied.push({ type: "clock", clockId: e.clockId, delta: ticked.delta, name: ticked.name });
+			// A hidden clock moves without a word to the player.
+			if (ticked.visible) out.lines.push(`${ticked.name}: ${ticked.filled} of ${ticked.size}`);
 		} else if (e.type === "note") {
 			if (!e.text.trim()) continue;
 			out.applied.push({ type: "note", text: e.text });
@@ -171,6 +226,10 @@ export async function undoApplied(c: Ctx, campaignId: string, applied: Applied[]
 		else if (a.type === "hex") await run(db, "UPDATE hex_state SET stage = ? WHERE map_id = ? AND col = ? AND row = ? AND stage = ?", a.from, a.mapId, a.col, a.row, a.to);
 		else if (a.type === "recipe") await run(db, "UPDATE recipes SET known = 0 WHERE id = ? AND campaign_id = ?", a.recipeId, campaignId);
 		else if (a.type === "box") await run(db, "UPDATE puzzle_boxes SET holder = NULL WHERE id = ? AND campaign_id = ?", a.boxId, campaignId);
+		else if (a.type === "rep") await changeRep(c, a.factionId, a.characterId, -a.delta);
+		else if (a.type === "heat") await changeHeat(c, campaignId, a.characterId, -a.delta);
+		else if (a.type === "contact") await run(db, "UPDATE contacts SET known = 0 WHERE id = ? AND campaign_id = ?", a.contactId, campaignId);
+		else if (a.type === "clock") await tickClock(c, a.clockId, -a.delta, true);
 		else if (a.type === "project") {
 			if (a.started) await run(db, "DELETE FROM projects WHERE id = ? AND campaign_id = ?", a.projectId, campaignId);
 			else await run(db, "UPDATE projects SET days_done = MAX(0, days_done - ?), status = 'active', updated_at = ? WHERE id = ? AND campaign_id = ?", a.days, Date.now(), a.projectId, campaignId);

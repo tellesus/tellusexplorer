@@ -51,7 +51,7 @@ function NoteForm(props: { initial?: JournalView; onSave: (v: { title: string; b
 
 export function JournalPage(): ReactNode {
 	const { base, path, isDm, realDm, campaign } = useCampaign();
-	const journal = useLoad<{ entries: JournalView[] }>(`${base}/journal`);
+	const journal = useLoad<{ entries: JournalView[] }>(`${base}/journal`, ["journal.", "session.", "lore."]);
 	const [editing, setEditing] = useState<string | null>(null);
 	const act = useAction();
 	const canWrite = campaign.role !== "spectator" && realDm === isDm;

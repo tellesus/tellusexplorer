@@ -4,9 +4,9 @@ An always-on campaign companion for hex crawl campaigns set on Tellus. The DM re
 table; players sign in between sessions to see the map they have uncovered and read the lore they have learned.
 One site holds any number of campaigns. The first is The Nightbloom Saga.
 
-The full design, and what comes later (factions, clocks, Discord announcements, live updates), is in [PLAN.md](PLAN.md).
+The full design is in [PLAN.md](PLAN.md).
 
-## What exists today (milestones M0 to M5)
+## What exists today (milestones M0 to M7)
 
 **Campaigns and people**
 - Sign in with Discord. On your own computer there is also a sign-in by name, for trying things out; it does not exist on the deployed site.
@@ -15,7 +15,7 @@ The full design, and what comes later (factions, clocks, Discord announcements, 
 - A timeline of everything that happened, with DM-only lines kept from players.
 - "View as": the DM can look at any screen as the party or as one player, served by the same code that serves that player.
 - Rules: the 2024 skill and tool names as a base, and per campaign you can add, remove or rename them and write house rules.
-- Download a backup of a campaign as one file.
+- Pages refresh by themselves when someone else changes something they show. A player's browser is only told that something changed, and only when the change was for that player; it then asks the server for its own view as usual.
 
 **Map and exploration**
 - Hex maps of any size, hexes pointing up or sideways. Paint terrain by dragging.
@@ -53,9 +53,28 @@ The full design, and what comes later (factions, clocks, Discord announcements, 
 - Players propose a bastion and the DM approves it; rooms are placed on a snap-to-grid plan with art by size, and bastion turns issue orders. See PLAN.md section 8.
 - A bastion can change hands: its owner offers it to another player, as a gift or in trade for one of theirs, and it passes over when they accept. The DM can found one for a player, or give any bastion to someone outright.
 
-**Not built yet, though the plan lists it:** maps drawn as rooms joined by lines (only hex maps and
-picture maps exist), a travel-time helper, undo outside downtime, restoring a campaign from a backup file, live updates
-(you reload to see changes), Discord announcements, seasons changing what downtime offers, and the remaining kinds of puzzle.
+**The living world** (the World tab)
+- Factions: guilds, temples, courts, crews. Each character earns standing with each one, standing brings the ranks the DM named, and a downtime activity can be kept for those of a given rank. A faction the party has not heard of is not sent to players, nor is the work it offers.
+- People worth knowing, inside a faction or on their own. Meeting one can be what makes a hidden faction known.
+- Heat: unwelcome attention per character, raised by risky work and cooled by lying low.
+- Clocks: counters for whatever is on its way. One can tick by itself as the calendar moves; when it fills it lands in the DM's inbox with the DM's own note on what happens. Players see only the clocks the DM shows.
+- Standing, heat, meeting someone and ticking a clock are all things a downtime result or a puzzle reward can give.
+- "Where next?": every unsettled rumour, every place heard of or left unfinished, and any lead someone wrote down, sorted by how many players want to chase it.
+- An example guild, thieves' crew, two people and five kinds of work can be brought in with one button, to learn from or rename.
+
+**Discord**
+- Paste a channel's webhook address on the Table tab and the party's news is posted there as it happens. Only what every player is told is posted, never DM-only or one-player lines. Kinds of news can be switched off. The address is kept on the server and never sent back to a browser or put in a backup.
+
+**Keeping and moving a campaign** (the Table tab and the home page)
+- Download a backup: one file holding the whole campaign and its pictures, or plain JSON without them.
+- Bring a campaign in from a file, here or on another copy of the site. It always becomes a new campaign with you as its DM; nothing existing is overwritten.
+- Either way there are two ways to bring it: everything as it was (a restore, or a move to another host), or a fresh start for a new group, which keeps maps, places, lore, items, downtime, puzzle boxes, factions and clocks, hides all of it again and leaves out what happened in play.
+- "Make a copy" does the same in one step. The owner can delete a campaign for good.
+
+**Not built yet, though the plan mentions it:** maps drawn as rooms joined by lines (only hex maps and
+picture maps exist), a travel-time helper, undo outside downtime, seasons changing what downtime offers, and the
+remaining kinds of puzzle. A picture transfer that is interrupted cannot be picked up where it stopped: the new
+campaign is left without the pictures that did not arrive, and you bring the file in again.
 
 ## Run it on your computer
 
@@ -78,7 +97,7 @@ npm run typecheck
 
 ## Put it online
 
-It runs on Cloudflare's free plan: one Worker, a D1 database and an R2 bucket for pictures.
+It runs on Cloudflare's free plan: one Worker, a D1 database, an R2 bucket for pictures, and one Durable Object per campaign that carries live updates.
 
 1. Sign in to Cloudflare: `npx cf auth login`
 2. Deploy: `npm run deploy`. The first deploy creates the database and the bucket. Note the site's address it reports.
@@ -100,26 +119,29 @@ first using the address Cloudflare shows for the Worker.
 Until step 4 is done nobody can sign in to the deployed site. The database sets itself up on the first visit, and
 again whenever a new file is added to `migrations/`.
 
+Posting news to a Discord channel is separate from sign-in and needs no application: each DM pastes a channel's
+webhook address on their campaign's Table tab.
+
 To use Discord sign-in on your own computer as well, add `http://localhost:5173/api/auth/discord/callback` as a second
 redirect and put the same two values in `.dev.vars`.
 
 ## How it is laid out
 
 ```
-cloudflare.config.ts     the Worker, its database and its bucket
+cloudflare.config.ts     the Worker, its database, its bucket and the live-update object
 migrations/              database tables, applied in order
 src/shared/              code both halves use: hex maths, types, rulesets
-src/worker/              sign-in, access checks, the database helper, the event log
+src/worker/              sign-in, access checks, the database helper, the event log, live updates, Discord
 src/modules/<name>/      one feature each
     api.ts               its server routes
     rules.ts             its rules, as plain functions with no I/O
     ui/                  its screens
 src/web/                 the app frame: routing, shared controls, styles
 src/content/             built-in lore packs
-tests/                   rule tests, access tests, the leak test
+tests/                   rule tests, access tests, the leak test, live and transfer tests
 ```
 
-A new feature is a new folder in `src/modules/` plus a migration: `core`, `map` and `lore` are the three so far.
+A new feature is a new folder in `src/modules/` plus a migration. So far: `core`, `map`, `lore`, `characters`, `downtime`, `puzzles`, `bastion`, `factions`, `clocks` and `board`.
 
 Two rules hold everywhere and the tests enforce them:
 

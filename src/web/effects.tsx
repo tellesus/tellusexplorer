@@ -3,6 +3,8 @@
 
 import type { ReactNode } from "react";
 import type { ItemView, PartyView } from "../modules/characters/rules.ts";
+import type { ClocksView } from "../modules/clocks/rules.ts";
+import type { FactionsView, Rank } from "../modules/factions/rules.ts";
 import type { DowntimeView } from "../modules/downtime/rules.ts";
 import type { PuzzlesView } from "../modules/puzzles/rules.ts";
 import { EFFECT_NAMES, type Effect, type EffectType } from "../shared/effects.ts";
@@ -17,6 +19,10 @@ export interface Refs {
 	boxes: Array<{ id: string; name: string }>;
 	entries: Array<{ id: string; title: string; stages: Array<{ id: string; label: string }> }>;
 	maps: Array<{ id: string; name: string }>;
+	factions: Array<{ id: string; name: string; ranks: Rank[] }>;
+	/** People the party does not know yet. */
+	contacts: Array<{ id: string; name: string }>;
+	clocks: Array<{ id: string; name: string }>;
 	reload: () => void;
 }
 
@@ -26,16 +32,23 @@ export function useRefs(base: string, isDm: boolean): Refs {
 	const puzzles = useLoad<PuzzlesView>(isDm ? `${base}/puzzles` : null);
 	const lore = useLoad<{ entries: LoreEntryView[] }>(isDm ? `${base}/lore` : null);
 	const maps = useLoad<{ maps: Array<{ id: string; name: string; kind: string }> }>(isDm ? `${base}/maps` : null);
+	const factions = useLoad<FactionsView>(isDm ? `${base}/factions` : null);
+	const clocks = useLoad<ClocksView>(isDm ? `${base}/clocks` : null);
 	return {
 		items: party.data?.catalog ?? [],
 		recipes: downtime.data?.recipes ?? [],
 		boxes: (puzzles.data?.boxes ?? []).filter((b) => !b.holderId),
 		entries: (lore.data?.entries ?? []).map((e) => ({ id: e.id, title: e.title, stages: e.stages.map((s, i) => ({ id: s.id, label: s.label || `Stage ${i + 1}` })) })),
 		maps: (maps.data?.maps ?? []).filter((m) => m.kind === "hex"),
+		factions: (factions.data?.factions ?? []).map((f) => ({ id: f.id, name: f.name, ranks: f.ranks })),
+		contacts: [...(factions.data?.factions ?? []).flatMap((f) => f.contacts), ...(factions.data?.loose ?? [])].filter((p) => !p.known).map((p) => ({ id: p.id, name: p.role ? `${p.name} (${p.role})` : p.name })),
+		clocks: (clocks.data?.clocks ?? []).map((k) => ({ id: k.id, name: k.name })),
 		reload: () => {
 			void party.reload();
 			void downtime.reload();
 			void puzzles.reload();
+			void factions.reload();
+			void clocks.reload();
 		},
 	};
 }
@@ -95,6 +108,14 @@ function fresh(type: EffectType, refs: Refs): Effect {
 			return { type, recipeId: refs.recipes[0]?.id ?? "" };
 		case "box":
 			return { type, boxId: refs.boxes[0]?.id ?? "" };
+		case "rep":
+			return { type, factionId: refs.factions[0]?.id ?? "", amount: "1" };
+		case "heat":
+			return { type, amount: "1" };
+		case "contact":
+			return { type, contactId: refs.contacts[0]?.id ?? "" };
+		case "clock":
+			return { type, clockId: refs.clocks[0]?.id ?? "", amount: "1" };
 		case "note":
 			return { type, text: "" };
 	}
@@ -207,6 +228,39 @@ function One(props: { effect: Effect; onChange: (e: Effect) => void; refs: Refs 
 			) : (
 				<span className="muted">Make a box on the Puzzles page first, and leave it not handed out.</span>
 			);
+		case "rep":
+			return refs.factions.length ? (
+				<>
+					<Dice value={e.amount} onChange={(amount) => onChange({ ...e, amount })} label="How much standing" />
+					<span className="muted">with</span>
+					<ItemSelect items={refs.factions} value={e.factionId} onChange={(factionId) => onChange({ ...e, factionId })} none="Choose a faction…" />
+				</>
+			) : (
+				<span className="muted">Add a faction on the World page first.</span>
+			);
+		case "heat":
+			return (
+				<>
+					<Dice value={e.amount} onChange={(amount) => onChange({ ...e, amount })} label="How much heat" />
+					<span className="muted">heat on the character (a minus cools it)</span>
+				</>
+			);
+		case "contact":
+			return refs.contacts.length || e.contactId ? (
+				<ItemSelect items={refs.contacts} value={e.contactId} onChange={(contactId) => onChange({ ...e, contactId })} none="Choose someone the party does not know yet…" />
+			) : (
+				<span className="muted">Write someone up on the World page first, and leave them unknown to the party.</span>
+			);
+		case "clock":
+			return refs.clocks.length ? (
+				<>
+					<Dice value={e.amount} onChange={(amount) => onChange({ ...e, amount })} label="How many ticks" />
+					<span className="muted">on</span>
+					<ItemSelect items={refs.clocks} value={e.clockId} onChange={(clockId) => onChange({ ...e, clockId })} none="Choose a clock…" />
+				</>
+			) : (
+				<span className="muted">Start a clock on the World page first.</span>
+			);
 		case "note":
 			return <input value={e.text} onChange={(ev) => onChange({ ...e, text: ev.target.value })} maxLength={500} placeholder="A complication to pick up at the table" />;
 	}
@@ -269,6 +323,14 @@ export function effectText(e: Effect, refs: Refs): string {
 			return `Recipe: ${refs.recipes.find((r) => r.id === e.recipeId)?.name ?? "?"}`;
 		case "box":
 			return `Puzzle box: ${refs.boxes.find((b) => b.id === e.boxId)?.name ?? "?"}`;
+		case "rep":
+			return `${e.amount} standing with ${refs.factions.find((f) => f.id === e.factionId)?.name ?? "a faction"}`;
+		case "heat":
+			return `${e.amount} heat`;
+		case "contact":
+			return "A new contact";
+		case "clock":
+			return `${e.amount} on the clock ${refs.clocks.find((k) => k.id === e.clockId)?.name ?? "?"}`;
 		case "note":
 			return `Note: ${e.text}`;
 	}

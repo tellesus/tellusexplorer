@@ -34,7 +34,7 @@ type Dialog =
 
 export function PartyPage(props: { characterId?: string }): ReactNode {
 	const { base, campaign, isDm, user } = useCampaign();
-	const party = useLoad<PartyView>(`${base}/party`);
+	const party = useLoad<PartyView>(`${base}/party`, ["character.", "calendar.", "downtime.", "project.", "stash.", "puzzle.", "heat.", "member."]);
 	const refs = useRefs(base, isDm);
 	const rules = useRuleset();
 	const [open, setOpen] = useState<string | null>(props.characterId ?? null);
@@ -539,7 +539,7 @@ function TimeForm(props: { party: PartyView; onClose: () => void; onDone: () => 
 				<span>Every character gets those days as downtime to spend</span>
 			</label>
 			<Field label="A line for the timeline (optional)">
-				<input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="The party rests at Blue Bend." />
+				<input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="The party rests in town." />
 			</Field>
 			<p className="note">
 				{turns > 0 ? `${turns} bastion turn${turns === 1 ? "" : "s"} will come round.` : every > 0 ? `No bastion turn falls in these days (one comes every ${every}).` : "Bastion turns are called by hand in this campaign."}

@@ -6,7 +6,7 @@ export interface Client {
 	get: (path: string, headers?: Record<string, string>) => Promise<{ status: number; text: string; json: any }>;
 	send: (method: string, path: string, body?: unknown) => Promise<{ status: number; text: string; json: any }>;
 	form: (path: string, form: FormData) => Promise<{ status: number; json: any }>;
-	raw: (path: string) => Promise<Response>;
+	raw: (path: string, init?: RequestInit) => Promise<Response>;
 }
 
 const ORIGIN = "http://localhost";
@@ -36,7 +36,7 @@ export async function signIn(name: string): Promise<Client> {
 		get: async (path, headers) => finish(await raw(path, { headers })),
 		send: async (method, path, body) => finish(await raw(path, { method, headers: { "X-TX": "1", "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) })),
 		form: async (path, form) => finish(await raw(path, { method: "POST", headers: { "X-TX": "1" }, body: form })),
-		raw: (path) => raw(path),
+		raw: (path, init) => raw(path, init),
 	};
 }
 

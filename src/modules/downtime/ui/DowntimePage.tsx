@@ -17,8 +17,8 @@ type Dialog = { type: "do"; activity: ActivityView } | { type: "activity"; activ
 
 export function DowntimePage(): ReactNode {
 	const { base, path, campaign, isDm } = useCampaign();
-	const down = useLoad<DowntimeView>(`${base}/downtime`);
-	const party = useLoad<PartyView>(`${base}/party`);
+	const down = useLoad<DowntimeView>(`${base}/downtime`, ["downtime.", "character.", "calendar.", "project.", "stash.", "faction.", "party."]);
+	const party = useLoad<PartyView>(`${base}/party`, ["character.", "calendar.", "downtime.", "project.", "stash.", "puzzle.", "heat.", "member."]);
 	const refs = useRefs(base, isDm);
 	const rules = useRuleset();
 	const action = useAction();
@@ -140,6 +140,7 @@ export function DowntimePage(): ReactNode {
 							<p className="act-text">{a.summary}</p>
 							<span className="chips">
 								<Cost days={a.cost.days} gold={a.cost.gold} items={a.cost.items} />
+								{a.needs && <span className="chip quiet" title="The character doing this needs that standing">Needs: {a.needs}</span>}
 								{a.dmCall && <span className="chip secret">The DM decides</span>}
 								{!a.enabled && <span className="chip quiet">Switched off</span>}
 							</span>

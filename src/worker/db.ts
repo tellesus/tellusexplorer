@@ -12,6 +12,7 @@ import characters from "../../migrations/0008_characters.sql?raw";
 import downtime from "../../migrations/0009_downtime.sql?raw";
 import puzzles from "../../migrations/0010_puzzles.sql?raw";
 import bastionOffer from "../../migrations/0011_bastion_offer.sql?raw";
+import world from "../../migrations/0012_world.sql?raw";
 
 /** Add new files to the end. Never edit one that has been deployed. */
 const MIGRATIONS: Array<{ name: string; sql: string }> = [
@@ -26,6 +27,7 @@ const MIGRATIONS: Array<{ name: string; sql: string }> = [
 	{ name: "0009_downtime", sql: downtime },
 	{ name: "0010_puzzles", sql: puzzles },
 	{ name: "0011_bastion_offer", sql: bastionOffer },
+	{ name: "0012_world", sql: world },
 ];
 
 type Param = string | number | null;

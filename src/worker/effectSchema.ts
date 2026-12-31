@@ -27,6 +27,10 @@ export const effectSchema: z.ZodType<Effect> = z.discriminatedUnion("type", [
 	z.object({ type: z.literal("hex"), mapId: id, col: z.number().int().min(0).max(200), row: z.number().int().min(0).max(200), stage: z.number().int().min(1).max(4) }),
 	z.object({ type: z.literal("recipe"), recipeId: id }),
 	z.object({ type: z.literal("box"), boxId: id }),
+	z.object({ type: z.literal("rep"), factionId: id, amount: dice }),
+	z.object({ type: z.literal("heat"), amount: dice }),
+	z.object({ type: z.literal("contact"), contactId: id }),
+	z.object({ type: z.literal("clock"), clockId: id, amount: dice }),
 	z.object({ type: z.literal("note"), text: z.string().max(500) }),
 ]) as z.ZodType<Effect>;
 

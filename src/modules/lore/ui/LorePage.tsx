@@ -17,7 +17,7 @@ const rumourText = (e: LoreEntryView): string | null => (!e.isRumour ? null : e.
 
 export function LorePage(props: { entryId?: string }): ReactNode {
 	const { base, path, isDm } = useCampaign();
-	const lore = useLoad<LoreResponse>(`${base}/lore`);
+	const lore = useLoad<LoreResponse>(`${base}/lore`, ["lore."]);
 	const [q, setQ] = useState("");
 	const [category, setCategory] = useState("");
 	const [editing, setEditing] = useState<null | "new" | string>(null);

@@ -11,11 +11,13 @@ import { MapPage } from "../../modules/map/ui/MapPage.tsx";
 import { PuzzlesPage } from "../../modules/puzzles/ui/PuzzlesPage.tsx";
 import { type CampaignDetail, type User, isDmRole } from "../../shared/types.ts";
 import { setViewAs, useLoad, useViewAs } from "../api.ts";
+import { useLive } from "../live.ts";
 import { Link } from "../router.tsx";
 import { Logo, UserMenu } from "./Home.tsx";
 import { InboxPage } from "./Inbox.tsx";
 import { TablePage } from "./Table.tsx";
 import { TimelinePage } from "./Timeline.tsx";
+import { WorldPage } from "./World.tsx";
 
 export interface CampaignCtx {
 	campaign: CampaignDetail;
@@ -42,6 +44,7 @@ const TABS = [
 	{ id: "downtime", name: "Downtime" },
 	{ id: "puzzles", name: "Puzzles" },
 	{ id: "bastions", name: "Bastions" },
+	{ id: "world", name: "World" },
 	{ id: "timeline", name: "Timeline" },
 	{ id: "table", name: "Table" },
 ];
@@ -49,10 +52,11 @@ const TABS = [
 export function CampaignPage(props: { cid: string; section: string; arg?: string; user: User; onSignedOut: () => void }): ReactNode {
 	const base = `/api/campaigns/${props.cid}`;
 	const path = `/c/${props.cid}`;
-	const camp = useLoad<CampaignDetail>(base);
+	const camp = useLoad<CampaignDetail>(base, ["member.", "session.", "campaign."]);
+	useLive(camp.data ? props.cid : null);
 	const viewAs = useViewAs();
 	// How much is waiting on the DM. Asked for only by a DM; looked at again on each change of page.
-	const inbox = useLoad<InboxView>(camp.data && isDmRole(camp.data.role) ? `${base}/inbox` : null);
+	const inbox = useLoad<InboxView>(camp.data && isDmRole(camp.data.role) ? `${base}/inbox` : null, ["character.", "downtime.", "bastion.", "puzzle.", "clock.", "project."]);
 	const reloadInbox = inbox.reload;
 	useEffect(() => void reloadInbox(), [props.section, reloadInbox]);
 	// Leaving a campaign ends any preview.
@@ -134,6 +138,7 @@ export function CampaignPage(props: { cid: string; section: string; arg?: string
 					{props.section === "puzzles" && <PuzzlesPage boxId={props.arg} />}
 					{props.section === "inbox" && ctx.isDm && <InboxPage onChanged={() => void inbox.reload()} />}
 					{props.section === "bastions" && <BastionsPage bastionId={props.arg} />}
+					{props.section === "world" && <WorldPage part={props.arg} />}
 					{props.section === "timeline" && <TimelinePage />}
 					{props.section === "table" && <TablePage />}
 				</main>

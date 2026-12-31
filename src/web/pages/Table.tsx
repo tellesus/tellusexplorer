@@ -1,11 +1,13 @@
 // The Table tab: who is in the campaign, the session clock, invitations and settings.
 
 import { type ReactNode, useState } from "react";
+import { type DiscordSettings, NEWS_GROUPS } from "../../shared/discord.ts";
 import { type NamedRule, type RulesetOverrides, resolveRuleset } from "../../shared/rulesets.ts";
 import type { Invite, Role } from "../../shared/types.ts";
 import { api, useLoad } from "../api.ts";
 import { ErrorLine, Field, useAction, when } from "../ui.tsx";
 import { useCampaign } from "./Campaign.tsx";
+import { BackupButtons, CopyDialog, DeleteDialog } from "./Transfer.tsx";
 
 const ROLE_NAMES: Record<Role, string> = { owner: "DM (owner)", dm: "DM", player: "Player", spectator: "Spectator" };
 
@@ -253,6 +255,7 @@ function Settings(): ReactNode {
 	const [ov, setOv] = useState<RulesetOverrides>((campaign.rulesetOverrides as RulesetOverrides) ?? {});
 	const act = useAction();
 	const [saved, setSaved] = useState(false);
+	const [dialog, setDialog] = useState<null | "copy" | "delete">(null);
 	const rules = resolveRuleset(campaign.ruleset, ov);
 	const change = (next: RulesetOverrides): void => {
 		setOv(next);
@@ -320,11 +323,121 @@ function Settings(): ReactNode {
 					Save settings
 				</button>
 				{saved && <span className="muted">Saved.</span>}
-				<span className="spacer" />
-				<a className="button" href={`${base}/export`} download>
-					Download a backup
-				</a>
 			</div>
+			<ErrorLine error={act.error} />
+			<h3>Keeping and moving this campaign</h3>
+			<div className="row wrap">
+				<BackupButtons base={base} name={campaign.name} />
+				<span className="spacer" />
+				<button onClick={() => setDialog("copy")}>Make a copy…</button>
+				{campaign.realRole === "owner" && (
+					<button className="ghost danger" onClick={() => setDialog("delete")}>
+						Delete this campaign…
+					</button>
+				)}
+			</div>
+			{dialog === "copy" && <CopyDialog base={base} name={campaign.name} onClose={() => setDialog(null)} />}
+			{dialog === "delete" && <DeleteDialog base={base} name={campaign.name} onClose={() => setDialog(null)} />}
+		</section>
+	);
+}
+
+function DiscordCard(): ReactNode {
+	const { base } = useCampaign();
+	const s = useLoad<DiscordSettings>(`${base}/discord`);
+	const act = useAction();
+	const [webhook, setWebhook] = useState("");
+	const [said, setSaid] = useState("");
+	const d = s.data;
+	const send = (fn: () => Promise<string>): Promise<boolean> =>
+		act.run(async () => {
+			setSaid("");
+			const note = await fn();
+			await s.reload();
+			setSaid(note);
+		});
+	if (!d) return null;
+	return (
+		<section className="card">
+			<h2>Discord</h2>
+			<p className="muted">
+				Post the party's news to a channel as it happens: where they travelled, what they found, what the library gave up. Only what every player is told is posted, never anything meant for you or for one player alone.
+			</p>
+			{d.set ? (
+				<>
+					<p>
+						<span className="chip live">Connected</span> <span className="muted small">webhook {d.webhookId}</span>
+					</p>
+					<div className="field">
+						<span className="field-label">What to post</span>
+						{NEWS_GROUPS.map((g) => (
+							<label className="check" key={g.id}>
+								<input
+									type="checkbox"
+									checked={!d.quiet.includes(g.id)}
+									disabled={act.busy}
+									onChange={(e) =>
+										void send(async () => {
+											await api("PUT", `${base}/discord`, { quiet: e.target.checked ? d.quiet.filter((q) => q !== g.id) : [...d.quiet, g.id] });
+											return "";
+										})
+									}
+								/>
+								<span>{g.name}</span>
+							</label>
+						))}
+					</div>
+					<div className="row">
+						<button
+							disabled={act.busy}
+							onClick={() =>
+								void send(async () => {
+									await api("POST", `${base}/discord/test`, {});
+									return "Sent. Look in the channel.";
+								})
+							}
+						>
+							Send a test message
+						</button>
+						<button
+							className="ghost danger"
+							disabled={act.busy}
+							onClick={() => {
+								if (window.confirm("Stop posting to this Discord channel?"))
+									void send(async () => {
+										await api("PUT", `${base}/discord`, { webhook: null, quiet: d.quiet });
+										return "Disconnected.";
+									});
+							}}
+						>
+							Disconnect
+						</button>
+						{said && <span className="muted">{said}</span>}
+					</div>
+				</>
+			) : (
+				<>
+					<Field label="Webhook address" hint="In Discord: the channel's settings, Integrations, Webhooks, New Webhook, Copy Webhook URL. Anyone holding this address can post to that channel, so it is kept on the server and never shown again.">
+						<input value={webhook} onChange={(e) => setWebhook(e.target.value)} placeholder="https://discord.com/api/webhooks/…" autoComplete="off" spellCheck={false} />
+					</Field>
+					<div className="row">
+						<button
+							className="primary"
+							disabled={act.busy || !webhook.trim()}
+							onClick={() =>
+								void send(async () => {
+									await api("PUT", `${base}/discord`, { webhook: webhook.trim(), quiet: d.quiet });
+									setWebhook("");
+									return "Connected. Send a test message to check it.";
+								})
+							}
+						>
+							Connect
+						</button>
+						{said && <span className="muted">{said}</span>}
+					</div>
+				</>
+			)}
 			<ErrorLine error={act.error} />
 		</section>
 	);
@@ -341,6 +454,7 @@ export function TablePage(): ReactNode {
 			<Members />
 			{isDm && <Invites />}
 			{isDm && <Settings />}
+			{isDm && <DiscordCard />}
 			{!isDm && ov.houseRules?.trim() && (
 				<section className="card">
 					<h2>House rules</h2>

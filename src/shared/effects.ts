@@ -27,6 +27,14 @@ export type Effect =
 	| { type: "recipe"; recipeId: string }
 	/** A puzzle box the DM has made and not yet handed out. */
 	| { type: "box"; boxId: string }
+	/** Reputation with a faction, for the character. A minus loses standing. */
+	| { type: "rep"; factionId: string; amount: string }
+	/** Unwelcome attention on the character. A minus lets it cool. */
+	| { type: "heat"; amount: string }
+	/** The party comes to know someone the DM has written up. */
+	| { type: "contact"; contactId: string }
+	/** Fills (or, with a minus, empties) segments of a clock. */
+	| { type: "clock"; clockId: string; amount: string }
 	/** A line for the DM's eyes: a complication to pick up later. */
 	| { type: "note"; text: string };
 
@@ -42,6 +50,10 @@ export const EFFECT_NAMES: Record<EffectType, string> = {
 	hex: "A hex on the map",
 	recipe: "A recipe",
 	box: "A puzzle box",
+	rep: "Reputation with a faction",
+	heat: "Heat",
+	contact: "A contact",
+	clock: "Ticks of a clock",
 	note: "A note to the DM",
 };
 
@@ -55,6 +67,10 @@ export type Applied =
 	| { type: "recipe"; recipeId: string; name: string }
 	| { type: "box"; boxId: string; name: string }
 	| { type: "project"; projectId: string; days: number; started: boolean; finished: boolean }
+	| { type: "rep"; factionId: string; characterId: string; delta: number }
+	| { type: "heat"; characterId: string; delta: number }
+	| { type: "contact"; contactId: string; name: string }
+	| { type: "clock"; clockId: string; delta: number; name: string }
 	| { type: "note"; text: string };
 
 const DICE = /^\s*(-)?\s*(?:(\d{0,2})d(\d{1,3})|(\d{1,6}))\s*(?:([+-])\s*(\d{1,6}))?\s*$/i;

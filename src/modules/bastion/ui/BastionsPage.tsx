@@ -16,7 +16,7 @@ export function BastionsPage(props: { bastionId?: string }): ReactNode {
 
 function List(): ReactNode {
 	const { base, isDm, campaign } = useCampaign();
-	const list = useLoad<BastionList>(`${base}/bastions`);
+	const list = useLoad<BastionList>(`${base}/bastions`, ["bastion.", "member."]);
 	const action = useAction();
 	const [making, setMaking] = useState(false);
 	const [calling, setCalling] = useState(false);

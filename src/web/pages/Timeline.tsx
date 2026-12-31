@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import type { EventView } from "../../shared/types.ts";
-import { api, useViewAs } from "../api.ts";
+import { api, onNews, useViewAs } from "../api.ts";
 import { Empty, whenExact } from "../ui.tsx";
 import { useCampaign } from "./Campaign.tsx";
 
@@ -19,6 +19,22 @@ export function TimelinePage(): ReactNode {
 		void load();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [base, viewAs]);
+
+	// New lines appear as they happen, unless the reader has gone back through older pages.
+	const short = events.length <= 60;
+	useEffect(() => {
+		if (!short) return;
+		let timer = 0;
+		const stop = onNews(() => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => void load().catch(() => undefined), 400);
+		});
+		return () => {
+			window.clearTimeout(timer);
+			stop();
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [base, viewAs, short]);
 
 	const nameOf = (audience: string): string => (audience === "dm" ? "DM only" : audience === "party" ? "" : `Only ${campaign.members.find((m) => m.userId === audience)?.name ?? "one player"}`);
 

@@ -40,7 +40,7 @@ function Keep(): ReactNode {
 
 export function MapPage(props: { mapId?: string }): ReactNode {
 	const { base, isDm } = useCampaign();
-	const list = useLoad<{ maps: MapSummary[] }>(`${base}/maps`);
+	const list = useLoad<{ maps: MapSummary[] }>(`${base}/maps`, ["map.", "place."]);
 	const [creating, setCreating] = useState(false);
 	const starter = useAction();
 	if (!list.data) return <div className="pad muted">{list.error ? list.error.message : "Unrolling the map…"}</div>;
@@ -79,7 +79,7 @@ export function MapPage(props: { mapId?: string }): ReactNode {
 
 function MapScreen(props: { mapId: string; maps: MapSummary[]; reloadList: () => Promise<void> }): ReactNode {
 	const { base, path } = useCampaign();
-	const map = useLoad<MapView>(`${base}/maps/${props.mapId}`);
+	const map = useLoad<MapView>(`${base}/maps/${props.mapId}`, ["map.", "party.", "place.", "hex.", "bastion."]);
 	if (!map.data) {
 		return (
 			<div className="pad narrow-block">
@@ -514,7 +514,7 @@ function HexPanel(props: {
 	const places = map.places.filter((p) => p.col === cell.col && p.row === cell.row);
 	const bastionsHere = map.bastions.filter((b) => b.col === cell.col && b.row === cell.row);
 	// The bastions this person may move: their own, or for the DM every one.
-	const owned = useLoad<BastionList>(`${base}/bastions`);
+	const owned = useLoad<BastionList>(`${base}/bastions`, ["bastion."]);
 	const [chosen, setChosen] = useState("");
 	const notes = map.notes.filter((n) => n.col === cell.col && n.row === cell.row);
 	const stage = hex?.stage ?? 0;

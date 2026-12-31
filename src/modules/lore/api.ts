@@ -9,6 +9,7 @@ import { type App, type Ctx, badRequest, cid, forbidden, notFound, readBody, req
 import { all, batch, first, run } from "../../worker/db.ts";
 import { logEvent } from "../../worker/events.ts";
 import { linkerFor } from "./links.ts";
+import { tell } from "../../worker/live.ts";
 import { type EntryRow, type LoreData, PARTY, type RevealRow, type StageRow, audienceIncludes, dmLoreView, playerLoreView, rawBodies } from "./rules.ts";
 
 export const loreApi = new Hono<App>();
@@ -256,6 +257,7 @@ loreApi.post("/journal", async (c) => {
 		now,
 		now,
 	);
+	tell(c, cid(c), body.kind === "recap" || body.shared ? "party" : v.realUserId, "journal.written");
 	return c.json({ id });
 });
 
@@ -272,12 +274,14 @@ loreApi.patch("/journal/:jid", async (c) => {
 	const j = await ownJournal(c);
 	const body = await readBody(c, journalInput.omit({ kind: true }));
 	await run(c.env.DB, "UPDATE journal SET title = ?, body = ?, shared = ?, updated_at = ? WHERE id = ?", body.title, body.body, j.kind === "recap" || body.shared ? 1 : 0, Date.now(), j.id);
+	tell(c, cid(c), "party", "journal.edited");
 	return c.json({ ok: true });
 });
 
 loreApi.delete("/journal/:jid", async (c) => {
 	const j = await ownJournal(c);
 	await run(c.env.DB, "DELETE FROM journal WHERE id = ?", j.id);
+	tell(c, cid(c), "party", "journal.removed");
 	return c.json({ ok: true });
 });
 

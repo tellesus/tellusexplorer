@@ -15,6 +15,9 @@ import { type Result, applyEffects, changeDays, changeGold, changeItem, serverDi
 import { logEvent } from "../../worker/events.ts";
 import { type CharacterRow, campaignClock, loadCharacter, mayPlay, writeLedger } from "../characters/api.ts";
 import { type PendingSheet, type Sheet, bonusFor, reviveSheet } from "../characters/rules.ts";
+import { filledClocks } from "../clocks/api.ts";
+import { factionIndex, repOf } from "../factions/api.ts";
+import type { Rank } from "../factions/rules.ts";
 import {
 	type Activity,
 	type ActivityView,
@@ -136,7 +139,16 @@ type StoredDetail = LogDetail & { applied: Applied[] };
 
 const itemNames = async (c: Ctx): Promise<Map<string, string>> => new Map((await all<{ id: string; name: string }>(c.env.DB, "SELECT id, name FROM items WHERE campaign_id = ?", cid(c))).map((i) => [i.id, i.name]));
 
-function activityView(c: Ctx, row: ActivityRow, names: Map<string, string>, at: Where): ActivityView {
+type Factions = Map<string, { name: string; ranks: Rank[]; known: boolean }>;
+/** What an activity asks of a character's standing, in words; "" when the faction or rank has since gone. */
+function needsText(def: Activity, factions: Factions): string | null {
+	if (!def.gate) return null;
+	const f = factions.get(def.gate.factionId);
+	const rank = f?.ranks[def.gate.rank];
+	return f && rank ? `${rank.name} with ${f.name}` : "";
+}
+
+function activityView(c: Ctx, row: ActivityRow, names: Map<string, string>, at: Where, factions: Factions): ActivityView {
 	const def = JSON.parse(row.def) as Activity;
 	const out: ActivityView = {
 		id: row.id,
@@ -149,6 +161,7 @@ function activityView(c: Ctx, row: ActivityRow, names: Map<string, string>, at: 
 		dmCall: def.settle === "dm",
 		repeat: def.repeat && def.settle === "auto",
 		blocked: whyNotHere(def.where, at),
+		needs: needsText(def, factions) || null,
 		enabled: !!row.enabled,
 	};
 	if (c.get("viewer").isDm) out.def = def;
@@ -182,10 +195,11 @@ const LOG = "SELECT l.*, (SELECT name FROM characters ch WHERE ch.id = l.charact
 downtimeApi.get("/downtime", async (c) => {
 	const v = c.get("viewer");
 	const db = c.env.DB;
-	const [at, names, clock, activities, recipes, projects] = await Promise.all([
+	const [at, names, clock, factions, activities, recipes, projects] = await Promise.all([
 		partyWhere(c),
 		itemNames(c),
 		campaignClock(c),
+		factionIndex(c),
 		all<ActivityRow>(db, "SELECT id, name, ord, enabled, def FROM activities WHERE campaign_id = ? ORDER BY ord, created_at", cid(c)),
 		all<RecipeRow>(db, "SELECT id, name, known, def FROM recipes WHERE campaign_id = ? ORDER BY name COLLATE NOCASE", cid(c)),
 		all<{ id: string; name: string; recipe_id: string; character_id: string; character_name: string | null; days_done: number; days_needed: number; status: ProjectView["status"] }>(
@@ -210,7 +224,8 @@ downtimeApi.get("/downtime", async (c) => {
 		date: formatDate(clock.calendar, clock.day),
 		season: dateOf(clock.calendar, clock.day).season,
 		where: at,
-		activities: activities.filter((a) => v.isDm || a.enabled).map((a) => activityView(c, a, names, at)),
+		// Work for a faction the party has not heard of is not on offer, and would give its name away.
+		activities: activities.filter((a) => v.isDm || (a.enabled && offered(JSON.parse(a.def) as Activity, factions))).map((a) => activityView(c, a, names, at, factions)),
 		recipes: recipes.filter((r) => v.isDm || r.known).map((r) => recipeView(r, names, at)),
 		projects: projects.map((p) => ({
 			id: p.id,
@@ -227,6 +242,8 @@ downtimeApi.get("/downtime", async (c) => {
 	};
 	return c.json(out);
 });
+
+const offered = (def: Activity, factions: Factions): boolean => !def.gate || !!factions.get(def.gate.factionId)?.known;
 
 // ---------- doing something ----------
 
@@ -269,6 +286,12 @@ downtimeApi.post("/downtime/do", async (c) => {
 	const blocked = whyNotHere(act.where, at);
 	// The DM may wave a character through: "you can do that on the road, this once".
 	if (blocked && !v.isDm) throw badRequest(blocked);
+	if (act.gate && !v.isDm) {
+		const f = (await factionIndex(c)).get(act.gate.factionId);
+		if (!f?.known) throw notFound("No such activity.");
+		const rank = f.ranks[act.gate.rank];
+		if (rank && (await repOf(c, act.gate.factionId, ch.id)) < rank.at) throw badRequest(`${ch.name} would need to be ${rank.name} with ${f.name} for that.`);
+	}
 	const times = act.repeat && act.settle === "auto" ? body.times : 1;
 
 	const sheet = reviveSheet(ch.sheet);
@@ -413,6 +436,7 @@ const activitySchema = z.object({
 	]),
 	settle: z.enum(["auto", "dm"]),
 	repeat: z.boolean(),
+	gate: z.object({ factionId: z.string().min(1).max(40), rank: z.number().int().min(0).max(9) }).nullable().optional(),
 	outcomes: z
 		.array(
 			z.object({
@@ -617,7 +641,8 @@ downtimeApi.get("/inbox", async (c) => {
 	requireDm(c);
 	const db = c.env.DB;
 	const owner = "(SELECT display_name FROM members m WHERE m.campaign_id = x.campaign_id AND m.user_id = x.owner_id) AS owner_name";
-	const [sheets, rulings, bastions] = await Promise.all([
+	const [clocks, sheets, rulings, bastions] = await Promise.all([
+		filledClocks(c),
 		all<{ id: string; name: string; class: string; level: number; sheet: string; pending: string; owner_name: string | null }>(db, `SELECT x.id, x.name, x.class, x.level, x.sheet, x.pending, ${owner} FROM characters x WHERE x.campaign_id = ? AND x.pending IS NOT NULL ORDER BY x.updated_at`, cid(c)),
 		all<LogRow>(db, `${LOG} WHERE l.campaign_id = ? AND l.status = 'waiting' ORDER BY l.created_at`, cid(c)),
 		all<{ id: string; name: string; owner_name: string | null }>(db, `SELECT x.id, x.name, ${owner} FROM bastions x WHERE x.campaign_id = ? AND x.status = 'proposed' ORDER BY x.updated_at`, cid(c)),
@@ -626,7 +651,8 @@ downtimeApi.get("/inbox", async (c) => {
 		sheets: sheets.map((s) => ({ characterId: s.id, name: s.name, ownerName: s.owner_name ?? "Someone who has left", class: s.class, level: s.level, sheet: reviveSheet(s.sheet), pending: JSON.parse(s.pending) as PendingSheet })),
 		rulings: rulings.map(logView),
 		bastions: bastions.map((b) => ({ id: b.id, name: b.name, ownerName: b.owner_name ?? "Someone who has left" })),
-		count: sheets.length + rulings.length + bastions.length,
+		clocks,
+		count: sheets.length + rulings.length + bastions.length + clocks.length,
 	};
 	return c.json(out);
 });

@@ -27,7 +27,7 @@ function Progress(props: { box: BoxCard }): ReactNode {
 
 function BoxList(): ReactNode {
 	const { base, path, isDm, campaign } = useCampaign();
-	const list = useLoad<PuzzlesView>(`${base}/puzzles`);
+	const list = useLoad<PuzzlesView>(`${base}/puzzles`, ["puzzle."]);
 	const party = useLoad<PartyView>(`${base}/party`);
 	const refs = useRefs(base, isDm);
 	const action = useAction();
@@ -170,7 +170,7 @@ function clock(ms: number): string {
 function BoxPage(props: { boxId: string }): ReactNode {
 	const { base, path, isDm, campaign } = useCampaign();
 	const url = `${base}/puzzles/${props.boxId}`;
-	const loaded = useLoad<BoxView>(url);
+	const loaded = useLoad<BoxView>(url, ["puzzle."]);
 	const party = useLoad<PartyView>(`${base}/party`);
 	const refs = useRefs(base, isDm);
 	const action = useAction();

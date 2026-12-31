@@ -5,6 +5,7 @@
 import { type Effect, type Rng, facilityName, pickWeighted } from "../../shared/effects.ts";
 import { terrainById } from "../../shared/types.ts";
 import type { PendingSheet, Sheet } from "../characters/rules.ts";
+import type { Gate } from "../factions/rules.ts";
 
 /** How a check came out. A margin of five either way is a clear win or a mess. */
 export type Band = "bad" | "fail" | "success" | "great";
@@ -59,6 +60,8 @@ export interface Activity {
 	/** May be done several times in one go. */
 	repeat: boolean;
 	outcomes: Outcome[];
+	/** A rank with a faction that the character must hold. None: open to anyone. */
+	gate?: Gate | null;
 }
 
 export interface Recipe {
@@ -151,6 +154,8 @@ export interface ActivityView {
 	repeat: boolean;
 	/** Null when it can be done where the party is. */
 	blocked: string | null;
+	/** The standing it asks for, in words: "Trusted with the Assayers' Guild". */
+	needs: string | null;
 	enabled: boolean;
 	/** DM only: the whole definition, for the editor. */
 	def?: Activity;
@@ -222,6 +227,8 @@ export interface InboxView {
 	sheets: Array<{ characterId: string; name: string; ownerName: string; class: string; level: number; sheet: Sheet; pending: PendingSheet }>;
 	rulings: LogView[];
 	bastions: Array<{ id: string; name: string; ownerName: string }>;
+	/** Clocks that have filled. */
+	clocks: Array<{ id: string; name: string; note: string }>;
 	count: number;
 }
 
@@ -233,6 +240,7 @@ export const blankActivity = (): Activity => ({
 	roll: { type: "check", options: [], dc: 12 },
 	settle: "auto",
 	repeat: false,
+	gate: null,
 	outcomes: [
 		{ id: "o1", band: "success", weight: 1, label: "Success", text: "", effects: [] },
 		{ id: "o2", band: "fail", weight: 1, label: "Failure", text: "", effects: [] },

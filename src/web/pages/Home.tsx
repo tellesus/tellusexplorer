@@ -1,3 +1,4 @@
+import { ImportCard } from "./Transfer.tsx";
 import { type ReactNode, useState } from "react";
 import type { CampaignSummary, MeResponse, User } from "../../shared/types.ts";
 import { bringInRegion } from "../starters.ts";
@@ -141,6 +142,7 @@ export function Home(props: { user: User; onSignedOut: () => void }): ReactNode 
 					</button>
 					<ErrorLine error={act.error} />
 				</section>
+				<ImportCard />
 			</main>
 		</div>
 	);

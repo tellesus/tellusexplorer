@@ -5,6 +5,7 @@
 
 import { exports } from "cloudflare:workers";
 import { beforeAll, describe, expect, it } from "vite-plus/test";
+import { blankActivity } from "../src/modules/downtime/rules.ts";
 import { type Client, ok, signIn, tinyPng } from "./helpers.ts";
 
 type Who = { ana?: boolean; bo?: boolean; dm?: boolean };
@@ -165,6 +166,23 @@ beforeAll(async () => {
 	await ok(dm, "POST", `${base}/lore/${lore.A!.id}/reveal`, { stageId: lore.A!.stages[1], audience: ana.userId });
 	await ok(dm, "POST", `${base}/lore/${lore.C!.id}/reveal`, { stageId: lore.C!.stages[0], audience: ana.userId });
 
+	// ----- the living world: factions, people, clocks, leads -----
+	const knownFaction = (await ok(dm, "POST", `${base}/factions`, { name: mark("factionname", BOTH), summary: mark("factionsummary", BOTH) + links, dmNotes: mark("factiondm"), known: true })).id;
+	const hiddenFaction = (await ok(dm, "POST", `${base}/factions`, { name: mark("hiddenfaction"), summary: mark("hiddenfactionsummary"), dmNotes: mark("hiddenfactiondm"), ranks: [{ name: mark("hiddenrank"), at: 1 }] })).id;
+	await ok(dm, "POST", `${base}/contacts`, { name: mark("contactname", BOTH), role: mark("contactrole", BOTH), note: mark("contactnote", BOTH), dmNotes: mark("contactdm"), factionId: knownFaction, known: true });
+	await ok(dm, "POST", `${base}/contacts`, { name: mark("unmetcontact"), note: mark("unmetnote"), dmNotes: mark("unmetdm"), factionId: knownFaction });
+	// Someone the party knows, from a faction it does not: the person is known, where they belong is not.
+	await ok(dm, "POST", `${base}/contacts`, { name: mark("loosecontact", BOTH), dmNotes: mark("loosedm"), factionId: hiddenFaction, known: true });
+	await ok(dm, "POST", `${base}/clocks`, { name: mark("clockname", BOTH), note: mark("clocknote", BOTH), dmNotes: mark("clockdm"), size: 4, visible: true });
+	await ok(dm, "POST", `${base}/clocks`, { name: mark("hiddenclock"), note: mark("hiddenclocknote"), dmNotes: mark("hiddenclockdm"), size: 4, everyDays: 1 });
+	// Written by the DM: whoever writes a lead is sent their own words back to edit, links and all.
+	await ok(dm, "POST", `${base}/leads`, { title: mark("leadtitle", BOTH), note: mark("leadnote", BOTH) + links });
+	// Work for a faction nobody has heard of is not offered, by name or otherwise.
+	await ok(dm, "POST", `${base}/activities`, { name: mark("hiddenwork"), def: { ...blankActivity(), summary: mark("hiddenworksummary"), gate: { factionId: hiddenFaction, rank: 0 } } });
+	await ok(dm, "POST", `${base}/activities`, { name: mark("openwork", BOTH), def: { ...blankActivity(), summary: mark("openworksummary", BOTH), gate: { factionId: knownFaction, rank: 0 } } });
+	// The hidden clock fills as days pass; only the DM hears of it.
+	await ok(dm, "POST", `${base}/calendar/advance`, { days: 5 });
+
 	// ----- journal -----
 	await ok(ana, "POST", `${base}/journal`, { title: mark("anajournaltitle", { ana: true, dm: false }), body: mark("anajournal", { ana: true, dm: false }), shared: false });
 	await ok(bo, "POST", `${base}/journal`, { body: mark("bojournal", BOTH), shared: true });
@@ -173,7 +191,7 @@ beforeAll(async () => {
 
 /** Everything a person can read: every list, and every map whether or not they should be able to open it. */
 async function everything(c: Client, headers?: Record<string, string>): Promise<string> {
-	const paths = ["", "/events", "/maps", "/lore", "/journal", `/maps/${world}`, `/maps/${town}`, `/maps/${vault}`, `/maps/${rumouredKid}`];
+	const paths = ["", "/events", "/maps", "/lore", "/journal", "/factions", "/clocks", "/board", "/downtime", "/party", "/inbox", "/discord", `/maps/${world}`, `/maps/${town}`, `/maps/${vault}`, `/maps/${rumouredKid}`];
 	let out = "";
 	for (const p of paths) {
 		const r = await c.get(`${base}${p}`, headers);

@@ -1,4 +1,4 @@
-// Campaigns, invitations, members, game sessions, the timeline, uploads and export.
+// Campaigns, invitations, members, game sessions, the timeline and uploads.
 
 import { Hono } from "hono";
 import { z } from "zod";
@@ -9,6 +9,9 @@ import { type App, type Ctx, badRequest, cid, forbidden, notFound, readBody, req
 import { requireUser } from "../../worker/auth.ts";
 import { all, first, run } from "../../worker/db.ts";
 import { logEvent } from "../../worker/events.ts";
+import { postToDiscord } from "../../worker/discord.ts";
+import { dropFromRoom } from "../../worker/live.ts";
+import { type DiscordSettings, NEWS_GROUPS, isDiscordWebhook, webhookId } from "../../shared/discord.ts";
 import { PLACE } from "../../shared/types.ts";
 
 export const coreApi = new Hono<App>();
@@ -209,7 +212,11 @@ coreApi.patch("/campaigns/:cid/members/:uid", async (c) => {
 		if ((body.role === "dm" || target.role === "dm") && v.realRole !== "owner") throw forbidden("Only the campaign's owner can make or unmake a DM.");
 	}
 	await run(c.env.DB, "UPDATE members SET role = COALESCE(?, role), display_name = COALESCE(?, display_name) WHERE campaign_id = ? AND user_id = ?", body.role ?? null, body.displayName ?? null, cid(c), uid);
-	if (body.role) await logEvent(c, { campaignId: cid(c), kind: "member.role", summary: `A member's role was set to ${body.role}.`, data: { uid } });
+	if (body.role) {
+		await logEvent(c, { campaignId: cid(c), kind: "member.role", summary: `A member's role was set to ${body.role}.`, data: { uid } });
+		// Their open pages reconnect, and are told from then on what the new role may hear.
+		dropFromRoom(c, cid(c), uid);
+	}
 	return c.json({ ok: true });
 });
 
@@ -223,6 +230,45 @@ coreApi.delete("/campaigns/:cid/members/:uid", async (c) => {
 	if (target.role === "dm" && v.realRole !== "owner" && uid !== v.realUserId) throw forbidden("Only the campaign's owner can remove a DM.");
 	await run(c.env.DB, "DELETE FROM members WHERE campaign_id = ? AND user_id = ?", cid(c), uid);
 	await logEvent(c, { campaignId: cid(c), kind: "member.left", summary: `${target.display_name} left the campaign.`, audience: "party" });
+	dropFromRoom(c, cid(c), uid);
+	return c.json({ ok: true });
+});
+
+// ---------- Discord ----------
+// The DM pastes in a webhook for a channel; what the whole party is told is then posted there.
+// The address lets anyone post to that channel, so it is stored but never sent back.
+
+async function discordSettings(c: Ctx): Promise<DiscordSettings & { webhook: string; name: string }> {
+	const row = await first<{ name: string; discord_webhook: string; discord_quiet: string }>(c.env.DB, "SELECT name, discord_webhook, discord_quiet FROM campaigns WHERE id = ?", cid(c));
+	if (!row) throw notFound();
+	return { set: !!row.discord_webhook, webhookId: webhookId(row.discord_webhook), quiet: row.discord_quiet ? row.discord_quiet.split(",") : [], webhook: row.discord_webhook, name: row.name };
+}
+
+coreApi.get("/campaigns/:cid/discord", async (c) => {
+	requireDm(c);
+	const s = await discordSettings(c);
+	const body: DiscordSettings = { set: s.set, webhookId: s.webhookId, quiet: s.quiet };
+	return c.json(body);
+});
+
+coreApi.put("/campaigns/:cid/discord", async (c) => {
+	requireDm(c);
+	// `webhook` left out keeps the one there is; null or "" removes it.
+	const body = await readBody(c, z.object({ webhook: z.string().trim().max(400).nullable().optional(), quiet: z.array(z.string().max(20)).max(20).default([]) }));
+	if (body.webhook && !isDiscordWebhook(body.webhook)) throw badRequest("That is not a Discord webhook address. It should start with https://discord.com/api/webhooks/");
+	const quiet = body.quiet.filter((q) => NEWS_GROUPS.some((g) => g.id === q)).join(",");
+	if (body.webhook === undefined) await run(c.env.DB, "UPDATE campaigns SET discord_quiet = ? WHERE id = ?", quiet, cid(c));
+	else await run(c.env.DB, "UPDATE campaigns SET discord_webhook = ?, discord_quiet = ? WHERE id = ?", body.webhook ?? "", quiet, cid(c));
+	await logEvent(c, { campaignId: cid(c), kind: "campaign.discord", summary: body.webhook === undefined ? "What is posted to Discord was changed." : body.webhook ? "A Discord channel was connected." : "The Discord channel was disconnected." });
+	return c.json({ ok: true });
+});
+
+coreApi.post("/campaigns/:cid/discord/test", async (c) => {
+	const v = requireDm(c);
+	const s = await discordSettings(c);
+	if (!s.webhook) throw badRequest("No Discord channel is connected.");
+	const res = await postToDiscord(s.webhook, s.name, `A test from ${s.name}, sent by ${v.name}. News for the whole party will be posted here.`);
+	if (!res.ok) throw badRequest(res.status === 404 || res.status === 401 ? "Discord says that webhook no longer exists. Make a new one and paste it in." : res.status ? `Discord refused the message (${res.status}).` : "Discord could not be reached.");
 	return c.json({ ok: true });
 });
 
@@ -294,9 +340,9 @@ coreApi.post("/campaigns/:cid/sessions/end", async (c) => {
 
 // ---------- uploads ----------
 
-const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
-const AUDIO_TYPES = new Set(["audio/mpeg", "audio/mp4", "audio/ogg", "audio/webm", "audio/wav", "audio/x-wav"]);
-const PURPOSES: Record<string, number> = { "map-source": 30_000_000, "map-image": 12_000_000, "lore-art": 5_000_000, "place-art": 5_000_000, "map-ambience": 12_000_000, "bastion-art": 5_000_000, portrait: 5_000_000 };
+export const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
+export const AUDIO_TYPES = new Set(["audio/mpeg", "audio/mp4", "audio/ogg", "audio/webm", "audio/wav", "audio/x-wav"]);
+export const PURPOSES: Record<string, number> = { "map-source": 30_000_000, "map-image": 12_000_000, "lore-art": 5_000_000, "place-art": 5_000_000, "map-ambience": 12_000_000, "bastion-art": 5_000_000, portrait: 5_000_000 };
 /** What a player may upload. Everything else is the DM's. */
 const PLAYER_PURPOSES = new Set(["bastion-art", "portrait"]);
 
@@ -368,22 +414,4 @@ coreApi.get("/campaigns/:cid/files/:fid", async (c) => {
 	});
 });
 
-// ---------- export ----------
-
-coreApi.get("/campaigns/:cid/export", async (c) => {
-	requireDm(c);
-	const db = c.env.DB;
-	const id = cid(c);
-	const byCampaign = ["members", "invites", "game_sessions", "events", "files", "maps", "places", "lore_entries", "journal", "bastions", "characters", "items", "inventory", "activities", "recipes", "projects", "downtime_log", "puzzle_boxes"];
-	const out: Record<string, unknown> = { format: "tellus-explorer/1", exportedAt: new Date().toISOString() };
-	out.campaign = await first(db, "SELECT * FROM campaigns WHERE id = ?", id);
-	for (const t of byCampaign) out[t] = await all(db, `SELECT * FROM ${t} WHERE campaign_id = ?`, id);
-	for (const t of ["hexes", "hex_state", "map_tiles", "map_notes"]) out[t] = await all(db, `SELECT x.* FROM ${t} x JOIN maps m ON m.id = x.map_id WHERE m.campaign_id = ?`, id);
-	out.place_state = await all(db, "SELECT x.* FROM place_state x JOIN places p ON p.id = x.place_id WHERE p.campaign_id = ?", id);
-	out.lore_stages = await all(db, "SELECT x.* FROM lore_stages x JOIN lore_entries e ON e.id = x.entry_id WHERE e.campaign_id = ?", id);
-	out.lore_reveals = await all(db, "SELECT x.* FROM lore_reveals x JOIN lore_stages s ON s.id = x.stage_id JOIN lore_entries e ON e.id = s.entry_id WHERE e.campaign_id = ?", id);
-	await logEvent(c, { campaignId: id, kind: "campaign.exported", summary: "The campaign was exported." });
-	return new Response(JSON.stringify(out, null, 1), {
-		headers: { "Content-Type": "application/json", "Content-Disposition": `attachment; filename="campaign-${id}.json"` },
-	});
-});
+// (Export, import and deleting a campaign are in transfer.ts.)
