@@ -17,7 +17,7 @@ async function loadLore(c: Ctx): Promise<LoreData> {
 	const db = c.env.DB;
 	const [entries, stages, reveals] = await Promise.all([
 		all<EntryRow>(db, "SELECT id, title, category, tags, is_rumour, rumour_state, art_file_id, dm_notes, updated_at FROM lore_entries WHERE campaign_id = ? ORDER BY title COLLATE NOCASE", cid(c)),
-		all<StageRow>(db, "SELECT s.id, s.entry_id, s.ord, s.label, s.body FROM lore_stages s JOIN lore_entries e ON e.id = s.entry_id WHERE e.campaign_id = ?", cid(c)),
+		all<StageRow>(db, "SELECT s.id, s.entry_id, s.ord, s.label, s.body, s.research_dc FROM lore_stages s JOIN lore_entries e ON e.id = s.entry_id WHERE e.campaign_id = ?", cid(c)),
 		all<RevealRow>(db, "SELECT r.stage_id, r.audience, r.revealed_at FROM lore_reveals r JOIN lore_stages s ON s.id = r.stage_id JOIN lore_entries e ON e.id = s.entry_id WHERE e.campaign_id = ?", cid(c)),
 	]);
 	return { entries, stages, reveals };
@@ -38,7 +38,7 @@ loreApi.post("/lore/seen", async (c) => {
 	return c.json({ ok: true });
 });
 
-const stageInput = z.object({ id: z.string().optional(), label: z.string().trim().max(60).default(""), body: z.string().max(40_000).default("") });
+const stageInput = z.object({ id: z.string().optional(), label: z.string().trim().max(60).default(""), body: z.string().max(40_000).default(""), researchDc: z.number().int().min(1).max(40).nullable().default(null) });
 const entryInput = z.object({
 	title: z.string().trim().min(1).max(120),
 	category: z.enum(LORE_CATEGORIES).default("Other"),
@@ -60,7 +60,7 @@ loreApi.post("/lore", async (c) => {
 		db
 			.prepare("INSERT INTO lore_entries (id, campaign_id, title, category, tags, is_rumour, rumour_state, art_file_id, dm_notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
 			.bind(id, cid(c), body.title, body.category, body.tags.join(", "), body.isRumour ? 1 : 0, body.rumourState, body.artFileId, body.dmNotes, now, now),
-		...body.stages.map((s, i) => db.prepare("INSERT INTO lore_stages (id, entry_id, ord, label, body) VALUES (?, ?, ?, ?, ?)").bind(newId(), id, i, s.label, s.body)),
+		...body.stages.map((s, i) => db.prepare("INSERT INTO lore_stages (id, entry_id, ord, label, body, research_dc) VALUES (?, ?, ?, ?, ?, ?)").bind(newId(), id, i, s.label, s.body, s.researchDc)),
 	]);
 	await logEvent(c, { campaignId: cid(c), kind: "lore.created", summary: `Lore written: ${body.title}.`, data: { entryId: id } });
 	return c.json({ id });
@@ -87,9 +87,9 @@ loreApi.patch("/lore/:eid", async (c) => {
 	body.stages.forEach((s, i) => {
 		if (s.id && existing.has(s.id)) {
 			kept.add(s.id);
-			statements.push(db.prepare("UPDATE lore_stages SET ord = ?, label = ?, body = ? WHERE id = ?").bind(i, s.label, s.body, s.id));
+			statements.push(db.prepare("UPDATE lore_stages SET ord = ?, label = ?, body = ?, research_dc = ? WHERE id = ?").bind(i, s.label, s.body, s.researchDc, s.id));
 		} else {
-			statements.push(db.prepare("INSERT INTO lore_stages (id, entry_id, ord, label, body) VALUES (?, ?, ?, ?, ?)").bind(newId(), entry.id, i, s.label, s.body));
+			statements.push(db.prepare("INSERT INTO lore_stages (id, entry_id, ord, label, body, research_dc) VALUES (?, ?, ?, ?, ?, ?)").bind(newId(), entry.id, i, s.label, s.body, s.researchDc));
 		}
 	});
 	// A stage taken out of the entry takes its reveals with it.

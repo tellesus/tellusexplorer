@@ -4,9 +4,9 @@ An always-on campaign companion for hex crawl campaigns set on Tellus. The DM re
 table; players sign in between sessions to see the map they have uncovered and read the lore they have learned.
 One site holds any number of campaigns. The first is The Nightbloom Saga.
 
-The full design, and what comes later (downtime, puzzle boxes, bastions), is in [PLAN.md](PLAN.md).
+The full design, and what comes later (factions, clocks, Discord announcements, live updates), is in [PLAN.md](PLAN.md).
 
-## What exists today (milestones M0 to M2)
+## What exists today (milestones M0 to M5)
 
 **Campaigns and people**
 - Sign in with Discord. On your own computer there is also a sign-in by name, for trying things out; it does not exist on the deployed site.
@@ -32,9 +32,29 @@ The full design, and what comes later (downtime, puzzle boxes, bastions), is in 
 - The history of Tellus and its twelve gods, from the handouts, can be brought into any campaign with one button. It arrives hidden.
 - A journal of session recaps and everyone's notes. Private notes are not shown to anyone else, the DM included.
 
-**Not built yet, though the plan lists it for M0 to M2:** maps drawn as rooms joined by lines (only hex maps and
-picture maps exist), a travel-time helper, undo, the DM's inbox, restoring a campaign from a backup file, live updates
-(you reload to see changes), and Discord announcements.
+**Party, calendar and downtime**
+- Characters with a light sheet: class, level, skill and tool bonuses, languages, notes, a portrait. Everyone sees the card; the sheet, purse and pack are for its player and the DM. A player's changes to class, level, skills and tools wait for the DM's approval.
+- Items exist per campaign. Characters carry them, hand them to each other, and share a party stash.
+- A calendar the DM can rename (months, weekdays, seasons, the year). Moving it on can hand every character downtime days, and calls bastion turns as they come round.
+- Downtime activities are data the DM writes: where each can be done (the land the party stands on, what the places there offer), what it costs, what is rolled and what each result gives. The server rolls. Most settle at once and the DM can undo any of them; an activity marked as the DM's call lands in the DM's inbox with the roll already made.
+- Research reveals the next stage of a library entry, for stages the DM gave a research difficulty.
+- Recipes and crafting projects: ingredients and gold up front, then days of work from anyone with the right tool.
+- A starter set of activities, items and recipes can be added with one button, then changed.
+- The DM's inbox: rulings, sheet changes and proposed bastions waiting, with a count on its tab.
+
+**Puzzle boxes**
+- A box is a stack of layers. Each layer has a puzzle, optional keys from elsewhere in the campaign (an item to fit, something the party must have learned, a hex somebody visited, a word, a date, a second character's help), hints and a reward.
+- Four kinds of puzzle so far: a riddle or word lock, a sequence lock that says how close each try came, a rune lattice, and a ring lock with geared rings. Every move is judged on the server; a player's browser is never sent an answer.
+- Hints cost downtime days. Locks that take guesses can seize for a while after too many wrong ones. The DM can free a lock, set a layer back, open it, or give a hint for nothing.
+- A "quick box" makes a solvable one-lock box at a chosen difficulty and hands it over in one step. The box builder can also have any layer's puzzle made for it.
+- Whoever holds a box works on it; a box in the stash is anybody's. Rewards use the same list of effects as downtime: gold, items, lore, a hex, a recipe, another box.
+
+**Bastions**
+- Players propose a bastion and the DM approves it; rooms are placed on a snap-to-grid plan with art by size, and bastion turns issue orders. See PLAN.md section 8.
+
+**Not built yet, though the plan lists it:** maps drawn as rooms joined by lines (only hex maps and
+picture maps exist), a travel-time helper, undo outside downtime, restoring a campaign from a backup file, live updates
+(you reload to see changes), Discord announcements, seasons changing what downtime offers, and the remaining kinds of puzzle.
 
 ## Run it on your computer
 

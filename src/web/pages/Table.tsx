@@ -277,7 +277,7 @@ function Settings(): ReactNode {
 			</Field>
 			<h3>Rules</h3>
 			<p className="muted">
-				This campaign starts from the <strong>{rules.name}</strong>. Take out what your table does not use and add your own. Downtime and crafting, when they arrive, will roll against these lists.
+				This campaign starts from the <strong>{rules.name}</strong>. Take out what your table does not use and add your own. Character sheets, downtime and crafting roll against these lists.
 			</p>
 			<RuleList
 				title={`Skills (${rules.skills.length})`}

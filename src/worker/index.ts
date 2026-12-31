@@ -4,6 +4,9 @@
 import { Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { bastionApi } from "../modules/bastion/api.ts";
+import { charactersApi } from "../modules/characters/api.ts";
+import { downtimeApi } from "../modules/downtime/api.ts";
+import { puzzlesApi } from "../modules/puzzles/api.ts";
 import { coreApi } from "../modules/core/api.ts";
 import { loreApi } from "../modules/lore/api.ts";
 import { mapApi } from "../modules/map/api.ts";
@@ -42,6 +45,9 @@ app.route("/api/campaigns/:cid", mapApi);
 app.route("/api/campaigns/:cid", starterApi);
 app.route("/api/campaigns/:cid", loreApi);
 app.route("/api/campaigns/:cid", bastionApi);
+app.route("/api/campaigns/:cid", charactersApi);
+app.route("/api/campaigns/:cid", downtimeApi);
+app.route("/api/campaigns/:cid", puzzlesApi);
 
 app.all("/api/*", (c) => c.json({ error: "Not found." }, 404));
 

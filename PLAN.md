@@ -1,6 +1,6 @@
 # Tellus Explorer: Build Plan (draft 1)
 
-> STATUS: M0 to M2 are built and run locally (2026-12-16); not yet deployed. README.md lists what exists and what was left out. Next is a session or two at the table, then M3. Tellus Explorer is the name of the whole project: one site for every campaign set on Tellus. The first campaign is **The Nightbloom Saga**.
+> STATUS (2026-12-31): M0 to M2 (foundation, map and exploration, lore library) and M5 (bastions, built ahead of order) run locally, along with the Nightbloom starter map, bastion markers on the hex map and painted terrain art. M3 (characters, calendar, downtime, crafting, the DM inbox) and M4 (puzzle boxes: riddle, sequence, lattice and ring locks) are built and run locally. M6 and M7 are not started. Not yet deployed: that needs the DM's Cloudflare sign-in and a Discord application. README.md lists what exists and what was left out. Tellus Explorer is the name of the whole project: one site for every campaign set on Tellus. The first campaign is **The Nightbloom Saga**.
 >
 > Decided by the DM on 2026-12-16: sign in with Discord; 2024 rules as the base ruleset, with room for additions, house rules and special cases (so the ruleset is data, and each campaign can override or extend it); the first campaign is The Nightbloom Saga, not the Firelands.
 
@@ -310,7 +310,7 @@ M0 to M2 is the smallest thing worth having and is where I would stop and let yo
 
 ## 13. Questions for you (my default in brackets)
 
-Answered 2026-12-16: 2 (Discord), 3 (2024 rules, extensible), 6 (no: The Nightbloom Saga). Answered 2026-12-17: 1 (Bastionmaker). Still open: 4, 5, 7.
+Answered 2026-12-16: 2 (Discord), 3 (2024 rules, extensible), 6 (no: The Nightbloom Saga). Answered 2026-12-17: 1 (Bastionmaker). Answered 2026-12-31: 5 (yes: most downtime resolves automatically, and the DM can undo). Still open: 4, 7.
 
 
 1. ~~Where is the bastion system?~~ Answered 2026-12-17: github.com/tellesus/Bastionmaker (see section 8).

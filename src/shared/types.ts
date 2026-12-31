@@ -172,6 +172,8 @@ export interface PlaceView {
 	dmNotes?: string;
 	childMapId?: string | null;
 	artFileId?: string | null;
+	/** What the place offers for downtime (ids from FACILITIES). Known once the place is found. */
+	facilities?: string[];
 }
 
 export interface NoteView {
@@ -231,6 +233,8 @@ export interface LoreStageView {
 	body: string;
 	/** DM only: who this stage has been revealed to ("party" or a user id). */
 	audiences?: string[];
+	/** DM only: how hard research finds this stage. Not set: only the DM reveals it. */
+	researchDc?: number | null;
 	/** Player only: true when only you (and the DM) know this. */
 	secret?: boolean;
 	revealedAt?: number;

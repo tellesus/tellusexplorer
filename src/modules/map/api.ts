@@ -410,6 +410,7 @@ const placeFields = z.object({
 	rumour: z.string().max(2000).default(""),
 	dmNotes: z.string().max(8000).default(""),
 	artFileId: z.string().nullable().default(null),
+	facilities: z.array(z.string().max(30)).max(12).default([]),
 	col: z.number().int().nullable().default(null),
 	row: z.number().int().nullable().default(null),
 	x: z.number().min(0).max(1).nullable().default(null),
@@ -433,7 +434,7 @@ mapApi.post("/maps/:mid/places", async (c) => {
 	const hex = map.kind === "hex";
 	await run(
 		c.env.DB,
-		"INSERT INTO places (id, campaign_id, map_id, col, row, x, y, kind, name, icon, summary, rumour_text, dm_notes, art_file_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+		"INSERT INTO places (id, campaign_id, map_id, col, row, x, y, kind, name, icon, summary, rumour_text, dm_notes, art_file_id, facilities, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
 		id,
 		cid(c),
 		map.id,
@@ -448,6 +449,7 @@ mapApi.post("/maps/:mid/places", async (c) => {
 		body.rumour,
 		body.dmNotes,
 		body.artFileId,
+		body.facilities.join(","),
 		Date.now(),
 	);
 	return c.json({ id });
@@ -468,7 +470,7 @@ mapApi.patch("/places/:pid", async (c) => {
 	checkPlacePosition(map, pos);
 	await run(
 		c.env.DB,
-		"UPDATE places SET kind = ?, name = ?, icon = ?, summary = ?, rumour_text = ?, dm_notes = ?, art_file_id = ?, col = ?, row = ?, x = ?, y = ? WHERE id = ?",
+		"UPDATE places SET kind = ?, name = ?, icon = ?, summary = ?, rumour_text = ?, dm_notes = ?, art_file_id = ?, facilities = ?, col = ?, row = ?, x = ?, y = ? WHERE id = ?",
 		body.kind ?? place.kind,
 		body.name ?? place.name,
 		body.icon ?? place.icon,
@@ -476,6 +478,7 @@ mapApi.patch("/places/:pid", async (c) => {
 		body.rumour ?? place.rumour_text,
 		body.dmNotes ?? place.dm_notes,
 		body.artFileId === undefined ? place.art_file_id : body.artFileId,
+		body.facilities === undefined ? (place.facilities ?? "") : body.facilities.join(","),
 		pos.col,
 		pos.row,
 		pos.x,

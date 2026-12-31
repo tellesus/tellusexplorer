@@ -24,7 +24,7 @@ export interface Starter {
 	/** [col, row, stage]: what the party knows at the start. */
 	known: Array<[number, number, number]>;
 	party: [number, number] | null;
-	places: Array<{ col: number; row: number; kind: string; name: string; icon: string; stage: number; summary: string; rumour: string; dmNotes: string; art?: string }>;
+	places: Array<{ col: number; row: number; kind: string; name: string; icon: string; stage: number; summary: string; rumour: string; dmNotes: string; art?: string; facilities?: string[] }>;
 	lore: Pack;
 }
 

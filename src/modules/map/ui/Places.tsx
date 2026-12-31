@@ -1,5 +1,6 @@
 // A place, as a card in the side panel, and the DM's form for writing one.
 
+import { FACILITIES, facilityName } from "../../../shared/effects.ts";
 import { type ReactNode, useState } from "react";
 import { PLACE, PLACE_KINDS, PLACE_STAGES, type PlaceKind, type PlaceView } from "../../../shared/types.ts";
 import { api, sendForm } from "../../../web/api.ts";
@@ -50,6 +51,15 @@ export function PlaceCard(props: { place: PlaceView; onChanged: () => Promise<vo
 				</h4>
 				{p.artFileId && <img className="art" src={`${base}/files/${p.artFileId}`} alt="" />}
 				{p.summary && <Prose text={p.summary} linkBase={`${path}/library`} />}
+				{p.facilities && p.facilities.length > 0 && (
+					<span className="chips" title="What the place offers for downtime">
+						{p.facilities.map((f) => (
+							<span className="chip" key={f}>
+								{facilityName(f)}
+							</span>
+						))}
+					</span>
+				)}
 				{p.childMapId && (
 					<Link to={`${path}/map/${p.childMapId}`} className="button">
 						Open its map →
@@ -120,6 +130,7 @@ export function PlaceForm(props: { mapId: string; at: { col: number; row: number
 	const [rumour, setRumour] = useState(p?.rawRumour ?? p?.rumour ?? "");
 	const [dmNotes, setDmNotes] = useState(p?.dmNotes ?? "");
 	const [artFileId, setArtFileId] = useState<string | null>(p?.artFileId ?? null);
+	const [facilities, setFacilities] = useState<string[]>(p?.facilities ?? []);
 	const act = useAction();
 
 	const uploadArt = (file: File | undefined): void => {
@@ -134,7 +145,7 @@ export function PlaceForm(props: { mapId: string; at: { col: number; row: number
 
 	const save = (): void =>
 		void act.run(async () => {
-			const body = { kind, name, icon, summary, rumour, dmNotes, artFileId };
+			const body = { kind, name, icon, summary, rumour, dmNotes, artFileId, facilities };
 			if (p) await api("PATCH", `${base}/places/${p.id}`, body);
 			else await api("POST", `${base}/maps/${props.mapId}/places`, { ...body, ...props.at });
 			await props.onDone();
@@ -169,6 +180,18 @@ export function PlaceForm(props: { mapId: string; at: { col: number; row: number
 			</Field>
 			<Field label="Once found, players read">
 				<textarea rows={4} value={summary} onChange={(e) => setSummary(e.target.value)} maxLength={8000} />
+			</Field>
+			<Field label="What it offers for downtime" hint="Once the party has found the place and stands in its hex, activities that need these open up.">
+				<span className="chips">
+					{FACILITIES.map((f) => {
+						const on = facilities.includes(f.id);
+						return (
+							<button key={f.id} type="button" className={on ? "chip on" : "chip"} aria-pressed={on} onClick={() => setFacilities(on ? facilities.filter((x) => x !== f.id) : [...facilities, f.id])}>
+								{f.name}
+							</button>
+						);
+					})}
+				</span>
 			</Field>
 			<Field label="Your notes" hint="Never shown to players.">
 				<textarea rows={3} value={dmNotes} onChange={(e) => setDmNotes(e.target.value)} maxLength={8000} />

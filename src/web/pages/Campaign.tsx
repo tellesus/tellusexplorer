@@ -2,13 +2,18 @@
 
 import { type ReactNode, createContext, useContext, useEffect } from "react";
 import { BastionsPage } from "../../modules/bastion/ui/BastionsPage.tsx";
+import { PartyPage } from "../../modules/characters/ui/PartyPage.tsx";
+import type { InboxView } from "../../modules/downtime/rules.ts";
+import { DowntimePage } from "../../modules/downtime/ui/DowntimePage.tsx";
 import { JournalPage } from "../../modules/lore/ui/JournalPage.tsx";
 import { LorePage } from "../../modules/lore/ui/LorePage.tsx";
 import { MapPage } from "../../modules/map/ui/MapPage.tsx";
+import { PuzzlesPage } from "../../modules/puzzles/ui/PuzzlesPage.tsx";
 import { type CampaignDetail, type User, isDmRole } from "../../shared/types.ts";
 import { setViewAs, useLoad, useViewAs } from "../api.ts";
 import { Link } from "../router.tsx";
 import { Logo, UserMenu } from "./Home.tsx";
+import { InboxPage } from "./Inbox.tsx";
 import { TablePage } from "./Table.tsx";
 import { TimelinePage } from "./Timeline.tsx";
 
@@ -33,6 +38,9 @@ const TABS = [
 	{ id: "map", name: "Map" },
 	{ id: "library", name: "Library" },
 	{ id: "journal", name: "Journal" },
+	{ id: "party", name: "Party" },
+	{ id: "downtime", name: "Downtime" },
+	{ id: "puzzles", name: "Puzzles" },
 	{ id: "bastions", name: "Bastions" },
 	{ id: "timeline", name: "Timeline" },
 	{ id: "table", name: "Table" },
@@ -43,6 +51,10 @@ export function CampaignPage(props: { cid: string; section: string; arg?: string
 	const path = `/c/${props.cid}`;
 	const camp = useLoad<CampaignDetail>(base);
 	const viewAs = useViewAs();
+	// How much is waiting on the DM. Asked for only by a DM; looked at again on each change of page.
+	const inbox = useLoad<InboxView>(camp.data && isDmRole(camp.data.role) ? `${base}/inbox` : null);
+	const reloadInbox = inbox.reload;
+	useEffect(() => void reloadInbox(), [props.section, reloadInbox]);
 	// Leaving a campaign ends any preview.
 	useEffect(() => () => setViewAs(null), []);
 
@@ -81,6 +93,11 @@ export function CampaignPage(props: { cid: string; section: string; arg?: string
 								{t.name}
 							</Link>
 						))}
+						{ctx.isDm && (
+							<Link to={`${path}/inbox`} className={props.section === "inbox" ? "tab active" : "tab"}>
+								Inbox{inbox.data?.count ? <span className="count">{inbox.data.count}</span> : null}
+							</Link>
+						)}
 					</nav>
 					<span className="spacer" />
 					{campaign.currentSession && <span className="chip live">Session {campaign.currentSession.number} in play</span>}
@@ -112,6 +129,10 @@ export function CampaignPage(props: { cid: string; section: string; arg?: string
 					{props.section === "map" && <MapPage mapId={props.arg} />}
 					{props.section === "library" && <LorePage entryId={props.arg} />}
 					{props.section === "journal" && <JournalPage />}
+					{props.section === "party" && <PartyPage characterId={props.arg} />}
+					{props.section === "downtime" && <DowntimePage />}
+					{props.section === "puzzles" && <PuzzlesPage boxId={props.arg} />}
+					{props.section === "inbox" && ctx.isDm && <InboxPage onChanged={() => void inbox.reload()} />}
 					{props.section === "bastions" && <BastionsPage bastionId={props.arg} />}
 					{props.section === "timeline" && <TimelinePage />}
 					{props.section === "table" && <TablePage />}

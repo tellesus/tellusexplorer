@@ -20,6 +20,7 @@ export interface StageRow {
 	ord: number;
 	label: string;
 	body: string;
+	research_dc?: number | null;
 }
 export interface RevealRow {
 	stage_id: string;
@@ -82,6 +83,7 @@ export function dmLoreView(data: LoreData): LoreEntryView[] {
 				ord: s.ord,
 				label: s.label,
 				body: resolveLinks(s.body, known, true),
+				researchDc: s.research_dc ?? null,
 				audiences: data.reveals.filter((r) => r.stage_id === s.id).map((r) => r.audience),
 			})),
 	}));

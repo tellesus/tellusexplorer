@@ -73,8 +73,8 @@ starterApi.post("/starters/:sid", async (c) => {
 		if (p.art) attach.push({ kind: "place", id, file: p.art });
 		statements.push(
 			db
-				.prepare("INSERT INTO places (id, campaign_id, map_id, col, row, kind, name, icon, summary, rumour_text, dm_notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-				.bind(id, campaignId, mapId, p.col, p.row, p.kind, p.name, p.icon, p.summary, p.rumour, p.dmNotes, now),
+				.prepare("INSERT INTO places (id, campaign_id, map_id, col, row, kind, name, icon, summary, rumour_text, dm_notes, facilities, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+				.bind(id, campaignId, mapId, p.col, p.row, p.kind, p.name, p.icon, p.summary, p.rumour, p.dmNotes, (p.facilities ?? []).join(","), now),
 		);
 		if (p.stage > 0) statements.push(db.prepare("INSERT INTO place_state (place_id, stage) VALUES (?, ?)").bind(id, p.stage));
 	}

@@ -215,7 +215,7 @@ for (const g of [...GODS, ...SILENT]) {
 
 // ---------- places on the map ----------
 const places = [
-	{ col: bend.col, row: bend.row, kind: "location", name: "Blue Bend", icon: "⌂", stage: 2, art: "blue-bend.webp", summary: `${line("A small town")}\n\nSee [[Blue Bend]] in the library for where to stay and what is in town.`, rumour: "", dmNotes: "" },
+	{ col: bend.col, row: bend.row, kind: "location", name: "Blue Bend", icon: "⌂", stage: 2, art: "blue-bend.webp", facilities: ["tavern", "library", "temple", "guildhall", "smithy", "apothecary"], summary: `${line("A small town")}\n\nSee [[Blue Bend]] in the library for where to stay and what is in town.`, rumour: "", dmNotes: "" },
 	{
 		col: lip.col,
 		row: lip.row,

@@ -242,6 +242,8 @@ interface StageDraft {
 	id?: string;
 	label: string;
 	body: string;
+	/** How hard research finds this stage. Null: only the DM reveals it. */
+	researchDc?: number | null;
 }
 
 function EntryEditor(props: { entry: LoreEntryView | null; raw: Record<string, string>; onClose: () => void; onDone: (id: string) => Promise<void> }): ReactNode {
@@ -254,7 +256,7 @@ function EntryEditor(props: { entry: LoreEntryView | null; raw: Record<string, s
 	const [rumourState, setRumourState] = useState(e?.rumourState ?? "unconfirmed");
 	const [dmNotes, setDmNotes] = useState(e?.dmNotes ?? "");
 	const [artFileId, setArtFileId] = useState<string | null>(e?.artFileId ?? null);
-	const [stages, setStages] = useState<StageDraft[]>(e ? e.stages.map((s) => ({ id: s.id, label: s.label, body: props.raw[s.id] ?? s.body })) : [{ label: "", body: "" }]);
+	const [stages, setStages] = useState<StageDraft[]>(e ? e.stages.map((s) => ({ id: s.id, label: s.label, body: props.raw[s.id] ?? s.body, researchDc: s.researchDc ?? null })) : [{ label: "", body: "" }]);
 	const act = useAction();
 
 	const setStage = (i: number, patch: Partial<StageDraft>): void => setStages((list) => list.map((s, j) => (j === i ? { ...s, ...patch } : s)));
@@ -337,6 +339,11 @@ function EntryEditor(props: { entry: LoreEntryView | null; raw: Record<string, s
 						</button>
 					</div>
 					<textarea rows={6} value={s.body} onChange={(ev) => setStage(i, { body: ev.target.value })} />
+					<label className="row small research-dc" title="A character doing research in downtime, who rolls this or better, reveals this stage to the party. Stages are found in order.">
+						<span className="muted">Research can find this at difficulty</span>
+						<input className="fx-num" type="number" min={1} max={40} value={s.researchDc ?? ""} onChange={(ev) => setStage(i, { researchDc: ev.target.value === "" ? null : Math.max(1, Math.min(40, Number(ev.target.value) || 1)) })} placeholder="—" aria-label="Research difficulty" />
+						<span className="muted">(empty: only you reveal it)</span>
+					</label>
 				</div>
 			))}
 			<button className="small" disabled={stages.length >= 12} onClick={() => setStages((list) => [...list, { label: "", body: "" }])}>

@@ -8,6 +8,9 @@ import ground from "../../migrations/0004_ground.sql?raw";
 import ambience from "../../migrations/0005_ambience.sql?raw";
 import bastions from "../../migrations/0006_bastions.sql?raw";
 import bastionPlace from "../../migrations/0007_bastion_place.sql?raw";
+import characters from "../../migrations/0008_characters.sql?raw";
+import downtime from "../../migrations/0009_downtime.sql?raw";
+import puzzles from "../../migrations/0010_puzzles.sql?raw";
 
 /** Add new files to the end. Never edit one that has been deployed. */
 const MIGRATIONS: Array<{ name: string; sql: string }> = [
@@ -18,6 +21,9 @@ const MIGRATIONS: Array<{ name: string; sql: string }> = [
 	{ name: "0005_ambience", sql: ambience },
 	{ name: "0006_bastions", sql: bastions },
 	{ name: "0007_bastion_place", sql: bastionPlace },
+	{ name: "0008_characters", sql: characters },
+	{ name: "0009_downtime", sql: downtime },
+	{ name: "0010_puzzles", sql: puzzles },
 ];
 
 type Param = string | number | null;

@@ -2049,3 +2049,645 @@ kbd {
 		padding: 2px 7px;
 	}
 }
+
+/* ---------- party, downtime and puzzle boxes ---------- */
+.tab .count {
+	display: inline-block;
+	min-width: 1.5em;
+	margin-left: 6px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: var(--gold);
+	color: #1b1508;
+	font-size: 12px;
+	font-weight: 700;
+	text-align: center;
+}
+.tabs {
+	flex-wrap: wrap;
+}
+.topbar .tab {
+	padding: 6px 10px;
+}
+.date-line {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+}
+hr {
+	border: none;
+	border-top: 1px solid var(--line);
+	margin: 16px 0;
+}
+.portrait {
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	object-fit: cover;
+	flex: none;
+	border: 1px solid var(--line);
+}
+.portrait.big {
+	width: 84px;
+	height: 84px;
+	border-radius: 10px;
+}
+.portrait.blank {
+	display: grid;
+	place-items: center;
+	background: var(--panel-2);
+	font: 600 1.2rem Georgia, serif;
+	color: var(--gold-2);
+}
+.portrait.big.blank {
+	font-size: 2rem;
+}
+.char-grid,
+.act-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 12px;
+	margin: 14px 0 18px;
+}
+.char-card,
+.who {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	text-align: left;
+	white-space: normal;
+	background: var(--panel);
+	padding: 10px 12px;
+	border-radius: 10px;
+}
+.char-card > span,
+.who > span {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+.char-card:disabled {
+	opacity: 1;
+}
+.char-card.on,
+.who.on {
+	border-color: var(--gold);
+	background: #2a2317;
+}
+.who-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 14px;
+}
+.sheet-cols {
+	gap: 24px;
+	margin-top: 6px;
+}
+.pending {
+	border: 1px solid var(--gold);
+	background: #2d2513;
+	border-radius: 8px;
+	padding: 8px 12px;
+	margin: 10px 0;
+	font-size: 14px;
+}
+.item-list {
+	list-style: none;
+	margin: 8px 0;
+	padding: 0;
+}
+.item-list li {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	padding: 6px 0;
+	border-top: 1px solid var(--line);
+}
+.item-list li:first-child {
+	border-top: none;
+}
+.item-list .qty {
+	min-width: 2em;
+	text-align: right;
+	font-weight: 700;
+	color: var(--gold-2);
+	font-variant-numeric: tabular-nums;
+}
+.item-text {
+	display: block;
+}
+@media (max-width: 640px) {
+	.sheet-cols {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* the effects editor, and the other small lists of rows built like it */
+.fx-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: stretch;
+}
+.fx-list > button,
+.fx-add {
+	align-self: flex-start;
+	width: auto;
+}
+.fx,
+.fx-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+.fx {
+	align-items: flex-start;
+	background: #15120f;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 6px 8px;
+}
+.fx-name {
+	flex: none;
+	width: 8.5em;
+	font-size: 13px;
+	color: var(--gold-2);
+	padding-top: 7px;
+}
+.fx-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+.fx-body > select,
+.fx-body > input:not(.fx-num):not(.fx-dice) {
+	flex: 1;
+	min-width: 10em;
+}
+.fx-loot {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+.fx-loot > button {
+	align-self: flex-start;
+}
+input.fx-num,
+input.fx-dice {
+	width: 4.6em;
+	flex: none;
+	padding: 6px 8px;
+}
+input.fx-dice {
+	width: 6em;
+}
+input.fx-num.wide-num {
+	width: 6.5em;
+}
+select.fx-short {
+	width: auto;
+	flex: none;
+	padding: 5px 8px;
+	font-size: 14px;
+}
+.outcome {
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 8px 10px;
+	margin: 8px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	background: var(--panel);
+}
+.outcome > .row {
+	margin: 0;
+}
+
+/* downtime */
+.where .chips {
+	display: inline-flex;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+.act {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.act > .row {
+	margin: 0;
+}
+.act h3 {
+	margin: 0;
+}
+.act > button,
+.act > .row > .button {
+	align-self: flex-start;
+	margin-top: auto;
+}
+.act.off {
+	border-style: dashed;
+}
+.act.off h3,
+.act.off .act-text {
+	color: var(--muted);
+}
+.act.hidden-act {
+	opacity: 0.7;
+}
+.act-glyph {
+	font-size: 1.3rem;
+	color: var(--gold);
+	width: 1.3em;
+	text-align: center;
+}
+.act-text {
+	margin: 0;
+	font-size: 14.5px;
+}
+.blocked {
+	color: var(--danger);
+	margin: 0;
+}
+.project .bar-back {
+	margin-top: 8px;
+}
+.log {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 10px 0 20px;
+}
+.log-entry {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-left: 3px solid var(--line);
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+.log-entry > .row {
+	margin: 0;
+}
+.log-entry.waiting {
+	border-left-color: var(--gold);
+}
+.log-entry.undone,
+.log-entry.refused {
+	opacity: 0.65;
+}
+.log-body p {
+	margin: 4px 0;
+}
+.log-body .intent {
+	font-style: italic;
+	color: var(--muted);
+}
+.log-body .story {
+	color: var(--gold-2);
+}
+.log-body.big {
+	font-size: 1.05rem;
+}
+.go {
+	margin: 6px 0;
+}
+.die-line {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 14px;
+}
+.die {
+	display: inline-grid;
+	place-items: center;
+	width: 2em;
+	height: 2em;
+	border-radius: 6px;
+	background: var(--panel-2);
+	border: 1px solid var(--line);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	transform: rotate(-4deg);
+}
+.log-body.big .die {
+	width: 2.6em;
+	height: 2.6em;
+	font-size: 1.2rem;
+	border-color: var(--gold);
+	animation: die-land 0.5s ease-out;
+}
+@keyframes die-land {
+	from {
+		transform: rotate(-200deg) scale(0.4);
+		opacity: 0;
+	}
+	to {
+		transform: rotate(-4deg) scale(1);
+		opacity: 1;
+	}
+}
+.die-line.great .chip,
+.die-line.success .chip {
+	color: var(--live);
+	border-color: #3f6b47;
+}
+.die-line.bad .chip,
+.die-line.fail .chip {
+	color: var(--danger);
+	border-color: #7a4238;
+}
+.ruling {
+	margin-top: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.research-dc {
+	margin: 4px 0 0;
+}
+
+/* puzzle boxes */
+.pz-dots {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+}
+.pz-dots .dot {
+	width: 11px;
+	height: 11px;
+	transform: rotate(45deg);
+	border: 1px solid var(--muted);
+}
+.pz-dots .dot.open {
+	background: var(--live);
+	border-color: var(--live);
+}
+.pz-dots .dot.now {
+	border-color: var(--gold-2);
+	box-shadow: 0 0 6px var(--gold);
+}
+.pz-card.solved {
+	border-color: #3f6b47;
+}
+.pz-holder {
+	margin-bottom: 14px;
+}
+.pz-past {
+	padding: 10px 14px;
+	margin-bottom: 8px;
+	border-color: #3f6b47;
+}
+.pz-past .prose p {
+	margin: 4px 0;
+}
+.pz-open {
+	border-color: var(--gold);
+	background: #2a2317;
+}
+.pz-layer blockquote,
+.pz-riddle blockquote {
+	margin: 12px 0;
+	padding: 12px 16px;
+	border-left: 3px solid var(--gold);
+	background: #15120f;
+	border-radius: 0 8px 8px 0;
+	font: italic 1.12rem/1.5 Georgia, serif;
+	white-space: pre-wrap;
+}
+.pz-needs {
+	list-style: none;
+	padding: 0;
+	margin: 10px 0;
+}
+.pz-needs li {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding: 8px 0;
+	border-top: 1px solid var(--line);
+}
+.pz-needs .need-mark {
+	color: var(--danger);
+}
+.pz-needs li.met .need-mark {
+	color: var(--live);
+}
+.pz-needs .row {
+	margin: 6px 0 0;
+}
+.pz-jam {
+	color: var(--danger);
+	font-weight: 600;
+}
+.pz-say {
+	color: var(--gold-2);
+	font-style: italic;
+	min-height: 1.5em;
+}
+.pz-hints {
+	border-top: 1px solid var(--line);
+	margin-top: 12px;
+	padding-top: 8px;
+}
+.pz-hint {
+	color: var(--secret);
+	margin: 4px 0;
+}
+.pz-center {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+}
+.pz-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+}
+.pz-answers {
+	margin: 8px 0;
+	padding-left: 1.3em;
+	color: var(--secret);
+}
+.stud {
+	display: inline-grid;
+	place-items: center;
+	width: 2.5em;
+	height: 2.5em;
+	padding: 0;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #4a4034, #29231f 70%);
+	border: 1px solid #5c5043;
+	font-size: 1.15rem;
+	color: var(--gold-2);
+}
+button.stud:active:not(:disabled) {
+	transform: translateY(1px);
+	background: #1e1a17;
+}
+.stud.slot {
+	background: #15120f;
+	border-style: dashed;
+}
+.stud.slot.empty {
+	border-color: var(--line);
+}
+.stud.key {
+	border-color: var(--gold);
+	box-shadow: 0 0 5px var(--gold);
+}
+.pz-studs,
+.pz-slots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 8px 0;
+}
+.small-studs {
+	display: inline-flex;
+	margin: 0;
+	gap: 4px;
+}
+.small-studs .stud {
+	width: 1.9em;
+	height: 1.9em;
+	font-size: 0.95rem;
+}
+.pz-tries {
+	margin: 8px 0;
+	padding-left: 1.6em;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.pz-tries li > * {
+	vertical-align: middle;
+}
+.pz-score {
+	margin-left: 10px;
+	font-size: 14px;
+	color: var(--muted);
+}
+.pz-score b {
+	color: var(--text);
+}
+.pz-lattice {
+	display: grid;
+	gap: 6px;
+	width: 100%;
+	margin: 10px 0;
+}
+.rune {
+	aspect-ratio: 1;
+	padding: 0;
+	border-radius: 8px;
+	background: #15120f;
+	border: 1px solid var(--line);
+	color: #4a4136;
+	font-size: 1.4rem;
+	transition:
+		background 0.2s,
+		color 0.2s,
+		box-shadow 0.2s;
+}
+.rune.lit {
+	background: #3b2f14;
+	border-color: var(--gold);
+	color: var(--gold-2);
+	box-shadow:
+		0 0 12px rgba(230, 197, 112, 0.45),
+		inset 0 0 10px rgba(230, 197, 112, 0.25);
+	text-shadow: 0 0 8px var(--gold-2);
+}
+.rune:disabled {
+	opacity: 1;
+}
+.pz-rings {
+	width: 100%;
+	max-width: 360px;
+}
+.pz-rings g {
+	transform-origin: 0 0;
+	transform-box: view-box;
+}
+.ring-band {
+	fill: none;
+	stroke: #3a3129;
+}
+.pz-rings g:nth-of-type(even) .ring-band {
+	stroke: #312923;
+}
+.ring-glyph {
+	fill: var(--gold-2);
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+}
+.ring-hub {
+	fill: #15120f;
+	stroke: var(--line);
+}
+.ring-line {
+	stroke: var(--gold);
+	stroke-width: 1;
+	stroke-dasharray: 3 4;
+	opacity: 0.55;
+}
+.pz-rings .notch {
+	fill: var(--gold);
+}
+.pz-ring-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	justify-content: center;
+}
+.pz-ring-buttons .row {
+	margin: 0;
+}
+.pz-ring-buttons span {
+	min-width: 5.5em;
+	text-align: center;
+}
+.gear-name {
+	min-width: 11em;
+}
+.layer-edit {
+	padding: 8px 12px;
+	margin: 10px 0;
+	background: var(--panel-2);
+}
+.layer-edit > .row {
+	margin: 0;
+}
+.layer-head {
+	text-align: left;
+	font-family: Georgia, serif;
+	font-size: 1.05rem;
+}
+.kind-settings {
+	border: 1px dashed var(--line);
+	border-radius: 8px;
+	padding: 10px 12px;
+	margin: 8px 0;
+}
+.card.dm-only {
+	border-style: dashed;
+	border-color: #5a4a86;
+}

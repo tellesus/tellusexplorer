@@ -5,7 +5,7 @@ import { z } from "zod";
 import { newId } from "../../shared/ids.ts";
 import { DEFAULT_RULESET } from "../../shared/rulesets.ts";
 import type { CampaignDetail, CampaignSummary, EventView, GameSession, Invite, Member, Role } from "../../shared/types.ts";
-import { type App, type Ctx, badRequest, cid, forbidden, notFound, readBody, requireDm } from "../../worker/app.ts";
+import { type App, type Ctx, badRequest, cid, forbidden, notFound, readBody, requireDm, requireWriter } from "../../worker/app.ts";
 import { requireUser } from "../../worker/auth.ts";
 import { all, first, run } from "../../worker/db.ts";
 import { logEvent } from "../../worker/events.ts";
@@ -296,15 +296,17 @@ coreApi.post("/campaigns/:cid/sessions/end", async (c) => {
 
 const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 const AUDIO_TYPES = new Set(["audio/mpeg", "audio/mp4", "audio/ogg", "audio/webm", "audio/wav", "audio/x-wav"]);
-const PURPOSES: Record<string, number> = { "map-source": 30_000_000, "map-image": 12_000_000, "lore-art": 5_000_000, "place-art": 5_000_000, "map-ambience": 12_000_000, "bastion-art": 5_000_000 };
+const PURPOSES: Record<string, number> = { "map-source": 30_000_000, "map-image": 12_000_000, "lore-art": 5_000_000, "place-art": 5_000_000, "map-ambience": 12_000_000, "bastion-art": 5_000_000, portrait: 5_000_000 };
+/** What a player may upload. Everything else is the DM's. */
+const PLAYER_PURPOSES = new Set(["bastion-art", "portrait"]);
 
 export const fileKey = (campaignId: string, fileId: string): string => `c/${campaignId}/f/${fileId}`;
 
 coreApi.post("/campaigns/:cid/files", async (c) => {
-	const v = requireDm(c);
 	const form = await c.req.formData();
 	const file = form.get("file");
 	const purpose = String(form.get("purpose") ?? "");
+	const v = PLAYER_PURPOSES.has(purpose) ? requireWriter(c) : requireDm(c);
 	const limit = PURPOSES[purpose];
 	if (!limit) throw badRequest("Unknown kind of upload.");
 	if (!(file instanceof File)) throw badRequest("No file was sent.");
@@ -321,6 +323,9 @@ coreApi.post("/campaigns/:cid/files", async (c) => {
 /** A player may fetch a picture only when it hangs on something they have discovered. */
 async function playerCanSeeFile(c: Ctx, fileId: string, userId: string | null): Promise<boolean> {
 	const db = c.env.DB;
+	// What you uploaded yourself, and the portrait of anyone in the party.
+	const own = await first<{ n: number }>(db, "SELECT COUNT(*) AS n FROM files f WHERE f.id = ?1 AND f.campaign_id = ?2 AND (f.uploader_id = ?3 OR EXISTS (SELECT 1 FROM characters ch WHERE ch.campaign_id = ?2 AND ch.portrait_file_id = ?1))", fileId, cid(c), userId ?? "");
+	if (own && own.n > 0) return true;
 	const lore = await first<{ n: number }>(
 		db,
 		"SELECT COUNT(*) AS n FROM lore_entries e JOIN lore_stages s ON s.entry_id = e.id JOIN lore_reveals r ON r.stage_id = s.id WHERE e.campaign_id = ? AND e.art_file_id = ? AND (r.audience = 'party' OR r.audience = ?)",
@@ -369,7 +374,7 @@ coreApi.get("/campaigns/:cid/export", async (c) => {
 	requireDm(c);
 	const db = c.env.DB;
 	const id = cid(c);
-	const byCampaign = ["members", "invites", "game_sessions", "events", "files", "maps", "places", "lore_entries", "journal", "bastions"];
+	const byCampaign = ["members", "invites", "game_sessions", "events", "files", "maps", "places", "lore_entries", "journal", "bastions", "characters", "items", "inventory", "activities", "recipes", "projects", "downtime_log", "puzzle_boxes"];
 	const out: Record<string, unknown> = { format: "tellus-explorer/1", exportedAt: new Date().toISOString() };
 	out.campaign = await first(db, "SELECT * FROM campaigns WHERE id = ?", id);
 	for (const t of byCampaign) out[t] = await all(db, `SELECT * FROM ${t} WHERE campaign_id = ?`, id);

@@ -1,6 +1,7 @@
 // What a player may be told about a hex or a place. These are the only functions that
 // build a player's copy of map data, so the leak test and the routes share them.
 
+import { splitList } from "../../shared/effects.ts";
 import { HEX, PLACE, type HexView, type PlaceKind, type PlaceView } from "../../shared/types.ts";
 
 export interface HexRow {
@@ -61,6 +62,7 @@ export interface PlaceRow {
 	dm_notes: string;
 	child_map_id: string | null;
 	art_file_id: string | null;
+	facilities?: string;
 	stage: number | null;
 }
 
@@ -80,6 +82,7 @@ export function dmPlaceView(p: PlaceRow): PlaceView {
 		dmNotes: p.dm_notes,
 		childMapId: p.child_map_id,
 		artFileId: p.art_file_id,
+		facilities: splitList(p.facilities ?? ""),
 	};
 }
 
@@ -92,7 +95,7 @@ export function playerPlaceView(p: PlaceRow): PlaceView | null {
 	if (stage <= PLACE.hidden) return null;
 	const base = { id: p.id, col: p.col, row: p.row, x: p.x, y: p.y, kind: p.kind as PlaceKind, stage };
 	if (stage === PLACE.rumoured) return { ...base, name: "", icon: "?", rumour: p.rumour_text };
-	return { ...base, name: p.name, icon: p.icon, summary: p.summary, childMapId: p.child_map_id, artFileId: p.art_file_id };
+	return { ...base, name: p.name, icon: p.icon, summary: p.summary, childMapId: p.child_map_id, artFileId: p.art_file_id, facilities: splitList(p.facilities ?? "") };
 }
 
 /** A player may open a map inside another only once the place that leads to it is found. */
