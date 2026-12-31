@@ -567,6 +567,57 @@ export function starterBastion(init: Partial<Bastion>): Bastion {
 	return b;
 }
 
+// ---------- bringing one in from Bastionmaker ----------
+
+/**
+ * A bastion as Bastionmaker saved it. That is the stand-alone builder this module grew
+ * from: the same rules and the same data, except that its map was painted one square at
+ * a time (`map`), where here each facility stands on the plan as a whole room.
+ */
+export interface OldSave extends Partial<Omit<Bastion, "plan">> {
+	plan?: unknown;
+	map?: { floors?: Array<{ name?: string; cells?: Record<string, string> }> };
+}
+
+/**
+ * Turn a Bastionmaker save into a bastion for here. Everything but the map is kept as it
+ * was. Each facility is stood where its painted squares began, if it fits there; anything
+ * that was never painted, or would overlap, takes the nearest free spot instead. Painted
+ * walls are not kept (the count of walls built is).
+ */
+export function fromBastionmaker(raw: OldSave): Bastion {
+	const { map, plan: _plan, ...rest } = raw;
+	const fresh = newBastion();
+	const b = { ...fresh, ...rest, plan: fresh.plan } as Bastion;
+	const floors = (map?.floors ?? []).slice(0, 6);
+	if (floors.length) b.plan.floors = floors.map((f, i) => text(f.name, 40) || (i === 0 ? "Ground floor" : `Floor ${i + 1}`));
+	const all = pieces(b);
+	// Where each facility's painted squares began: the top left of the first floor it appears on.
+	const painted = new Map<string, { x: number; y: number; f: number }>();
+	floors.forEach((floor, f) => {
+		const here = new Map<string, { x: number; y: number; f: number }>();
+		for (const [key, id] of Object.entries(floor.cells ?? {})) {
+			const [x, y] = key.split(",").map(Number);
+			if (painted.has(id) || !Number.isInteger(x) || !Number.isInteger(y)) continue;
+			const at = here.get(id);
+			here.set(id, at ? { x: Math.min(at.x, x!), y: Math.min(at.y, y!), f } : { x: x!, y: y!, f });
+		}
+		for (const [id, at] of here) painted.set(id, at);
+	});
+	for (const p of all) {
+		const at = painted.get(p.id);
+		if (!at) continue;
+		const spot = { x: Math.max(0, Math.min(at.x, b.plan.w - p.side)), y: Math.max(0, Math.min(at.y, b.plan.h - p.side)), f: at.f };
+		if (!placeProblem(b, p.id, spot)) b.plan.placed[p.id] = { ...spot, r: 0 };
+	}
+	for (const p of all) {
+		if (b.plan.placed[p.id]) continue;
+		const spot = freeSpot(b, p.id, painted.get(p.id)?.f ?? 0);
+		if (spot) b.plan.placed[p.id] = { ...spot, r: 0 };
+	}
+	return b;
+}
+
 // ---------- what the server sends ----------
 
 export type BastionStatus = "proposed" | "approved" | "returned";
@@ -583,6 +634,17 @@ export interface BastionCard {
 	mine: boolean;
 	/** Where it stands on the campaign's maps, when it has been marked and the viewer knows that ground. */
 	at: BastionAt | null;
+	/** An offer to hand it to someone else. Only its owner, the person it is offered to and the DM are told. */
+	offer: BastionOffer | null;
+}
+export interface BastionOffer {
+	toId: string;
+	toName: string;
+	note: string;
+	/** A bastion of theirs asked for in return: the two swap owners. */
+	want: { id: string; name: string } | null;
+	/** It is offered to you. */
+	toMe: boolean;
 }
 export interface BastionAt {
 	mapId: string;

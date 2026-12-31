@@ -207,3 +207,203 @@ describe("a bastion in a campaign", () => {
 		expect((await get(dm)).at).toBeNull();
 	});
 });
+
+describe("a bastion brought in from Bastionmaker", () => {
+	// As Bastionmaker saved it: the map is painted square by square, and walls are squares too.
+	const save = (over: object = {}): any => ({
+		v: 1,
+		name: "House Zel",
+		player: "",
+		character: "NPC",
+		level: 9,
+		traits: { martial: true },
+		memberships: [],
+		gold: 1200,
+		settings: { turnDays: 7, haunted: false },
+		turn: 2,
+		day: 7,
+		basics: [
+			{ id: "bed", type: "Bedroom", space: "Cramped", label: "Hole" },
+			{ id: "kit", type: "Kitchen", space: "Roomy", label: "" },
+		],
+		specials: [
+			{ id: "sm", key: "smithy", label: "Makers Mark", enlarged: false, haunted: false, config: {}, hirelings: ["Roc"], order: null, offline: 0 },
+			{ id: "ga", key: "garden", label: "", enlarged: false, haunted: false, config: { types: ["Herb"] }, hirelings: [], order: { opt: 0, order: "Harvest", name: "Garden Growth", daysLeft: 7, total: 7, cost: 0, what: "", size: "", value: 0, issued: 2 }, offline: 0 },
+		],
+		extraDefenders: 0,
+		walls: { built: 0, queue: [], enclosed: false },
+		inventory: [{ id: "i1", text: "Rope" }],
+		effects: [],
+		flags: {},
+		notes: "",
+		log: [{ t: 1, d: 0, k: "build", m: "Added special facility: Smithy." }],
+		pending: null,
+		map: { floors: [{ name: "Ground floor", cells: { "3,2": "bed", "4,2": "bed", "3,3": "bed", "10,5": "kit", "10,6": "sm", "0,0": "wall", "99,99": "ga" } }, { name: "Cellar", cells: {} }] },
+		...over,
+	});
+
+	it("keeps everything and stands each room on the plan without overlap", async () => {
+		const made = await ok(dm, "POST", `${base}/bastions/import`, { data: save(), ownerId: ana.userId });
+		const got = (await ana.get(`${base}/bastions/${made.id}`)).json;
+		expect(got.status).toBe("approved");
+		expect(got.mine).toBe(true);
+		expect(got.name).toBe("House Zel");
+		const b = got.data;
+		expect(b.gold).toBe(1200);
+		expect(b.turn).toBe(2);
+		expect(b.inventory.map((i: any) => i.text)).toEqual(["Rope"]);
+		expect(b.specials.map((s: any) => [s.key, s.label])).toEqual([["smithy", "Makers Mark"], ["garden", ""]]);
+		expect(b.specials[1].order.name).toBe("Garden Growth");
+		expect(b.map).toBeUndefined();
+		expect(b.plan.floors).toEqual(["Ground floor", "Cellar"]);
+		// Painted rooms stand where their squares began; one painted off the grounds is pulled back in.
+		expect(b.plan.placed.bed).toEqual({ x: 3, y: 2, f: 0, r: 0 });
+		expect(b.plan.placed.kit).toEqual({ x: 10, y: 5, f: 0, r: 0 });
+		const all = pieces(b);
+		expect(Object.keys(b.plan.placed).sort()).toEqual(all.map((p) => p.id).sort());
+		for (const p of all) expect(placeProblem(b, p.id, b.plan.placed[p.id])).toBe("");
+		// It owes nothing for the turns it took elsewhere.
+		expect(got.turnsWaiting).toBe(0);
+	});
+
+	it("gives one that never took a turn its first turn", async () => {
+		const made = await ok(dm, "POST", `${base}/bastions/import`, { data: save({ name: "Fresh", turn: 0, day: 0 }) });
+		expect((await dm.get(`${base}/bastions/${made.id}`)).json.turnsWaiting).toBe(1);
+	});
+
+	it("is for the DM, and refuses what this site does not know", async () => {
+		expect((await ana.send("POST", `${base}/bastions/import`, { data: save() })).status).toBe(403);
+		const s = save();
+		s.specials[0].key = "no-such-facility";
+		const bad = await dm.send("POST", `${base}/bastions/import`, { data: s });
+		expect(bad.status).toBe(400);
+		expect((await dm.send("POST", `${base}/bastions/import`, { data: save(), ownerId: "nobody" })).status).toBe(400);
+		expect((await dm.send("POST", `${base}/bastions/import`, { data: { name: "Half a save" } })).status).toBe(400);
+	});
+});
+
+describe("a bastion changing hands", () => {
+	let cy: Client;
+	let watcher: Client;
+	let gate = "";
+	const found = async (who: Client, name: string): Promise<string> => (await ok(dm, "POST", `${base}/bastions`, { name, ownerId: who.userId })).id;
+	const see = async (c: Client, id: string): Promise<any> => (await c.get(`${base}/bastions/${id}`)).json;
+
+	beforeAll(async () => {
+		cy = await signIn("Cy");
+		watcher = await signIn("Watcher");
+		await ok(cy, "POST", `/api/invites/${(await ok(dm, "POST", `${base}/invites`, { role: "player" })).code}/accept`, {});
+		await ok(watcher, "POST", `/api/invites/${(await ok(dm, "POST", `${base}/invites`, { role: "spectator" })).code}/accept`, {});
+		gate = await found(ana, "Gatehouse");
+	});
+
+	it("is offered by its owner and passes over, whole, when the other accepts", async () => {
+		const cur = await see(dm, gate);
+		await ok(dm, "POST", `${base}/bastions/${gate}/act`, { version: cur.version, actions: [{ type: "gold", amount: 750, why: "A windfall" }, { type: "set", notes: "The cellar key is under the third step." }] });
+		expect((await ben.send("POST", `${base}/bastions/${gate}/offer`, { to: cy.userId })).status).toBe(403);
+		expect((await ana.send("POST", `${base}/bastions/${gate}/offer`, { to: ana.userId })).status).toBe(400);
+		expect((await ana.send("POST", `${base}/bastions/${gate}/offer`, { to: watcher.userId })).status).toBe(400);
+		expect((await ana.send("POST", `${base}/bastions/${gate}/offer`, { to: "nobody" })).status).toBe(400);
+		await ok(ana, "POST", `${base}/bastions/${gate}/offer`, { to: ben.userId, note: "You will make better use of it." });
+
+		// The owner, the person offered it and the DM know; nobody else does.
+		expect((await see(ben, gate)).offer).toMatchObject({ toId: ben.userId, toName: "Ben", note: "You will make better use of it.", want: null, toMe: true });
+		expect((await see(ana, gate)).offer).toMatchObject({ toName: "Ben", toMe: false });
+		expect((await see(dm, gate)).offer).toMatchObject({ toName: "Ben", toMe: false });
+		expect((await see(cy, gate)).offer).toBeNull();
+		expect((await cy.get(`${base}/bastions`)).json.bastions.find((b: any) => b.id === gate).offer).toBeNull();
+		expect((await ben.get(`${base}/bastions`)).json.bastions.find((b: any) => b.id === gate).offer.toMe).toBe(true);
+		// Until it is accepted, nothing has changed.
+		expect((await see(ben, gate)).canEdit).toBe(false);
+		expect((await see(ben, gate)).data.notes).toBe("");
+
+		for (const c of [ana, cy]) expect((await c.send("POST", `${base}/bastions/${gate}/offer/accept`, {})).status).toBe(403);
+		expect((await watcher.send("POST", `${base}/bastions/${gate}/offer/accept`, {})).status).toBe(403);
+		await ok(ben, "POST", `${base}/bastions/${gate}/offer/accept`, {});
+
+		const bens = await see(ben, gate);
+		expect(bens).toMatchObject({ ownerId: ben.userId, ownerName: "Ben", mine: true, canEdit: true, offer: null, turnsWaiting: 1 });
+		expect(bens.data.gold).toBe(750);
+		expect(bens.data.notes).toBe("The cellar key is under the third step.");
+		expect(bens.data.log.at(-1).m).toBe("Ana handed this bastion to Ben.");
+		const anas = await see(ana, gate);
+		expect(anas).toMatchObject({ mine: false, canEdit: false });
+		expect(anas.data.notes).toBe("");
+		expect((await ana.send("POST", `${base}/bastions/${gate}/act`, { version: anas.version, actions: [{ type: "gold", amount: -750, why: "Mine" }] })).status).toBe(403);
+		expect((await ben.send("POST", `${base}/bastions/${gate}/offer/accept`, {})).status).toBe(403);
+		const news = (await cy.get(`${base}/events`)).json.events.map((e: any) => e.summary);
+		expect(news).toContain("Ana handed the bastion Gatehouse to Ben.");
+		expect(news.some((s: string) => s.includes("offered"))).toBe(false);
+	});
+
+	it("can be turned down, or taken back", async () => {
+		await ok(ben, "POST", `${base}/bastions/${gate}/offer`, { to: ana.userId });
+		expect((await cy.send("DELETE", `${base}/bastions/${gate}/offer`)).status).toBe(403);
+		await ok(ana, "DELETE", `${base}/bastions/${gate}/offer`);
+		expect(await see(ben, gate)).toMatchObject({ ownerId: ben.userId, offer: null });
+		expect((await ana.send("POST", `${base}/bastions/${gate}/offer/accept`, {})).status).toBe(403);
+
+		await ok(ben, "POST", `${base}/bastions/${gate}/offer`, { to: ana.userId });
+		await ok(ben, "POST", `${base}/bastions/${gate}/offer`, { to: cy.userId });
+		expect((await see(ana, gate)).offer).toBeNull();
+		expect((await see(cy, gate)).offer.toMe).toBe(true);
+		await ok(ben, "DELETE", `${base}/bastions/${gate}/offer`);
+		expect((await cy.send("POST", `${base}/bastions/${gate}/offer/accept`, {})).status).toBe(403);
+		expect((await ben.send("DELETE", `${base}/bastions/${gate}/offer`)).status).toBe(400);
+		// The DM can end an offer too.
+		await ok(ben, "POST", `${base}/bastions/${gate}/offer`, { to: cy.userId });
+		await ok(dm, "DELETE", `${base}/bastions/${gate}/offer`);
+		expect((await see(ben, gate)).offer).toBeNull();
+	});
+
+	it("can be traded for one of theirs, and both change owners together", async () => {
+		const mill = await found(ana, "Mill");
+		const forge = await found(cy, "Forge");
+		// Only a standing bastion of the other person can be asked for.
+		expect((await ana.send("POST", `${base}/bastions/${mill}/offer`, { to: ben.userId, wantId: forge })).status).toBe(400);
+		expect((await ana.send("POST", `${base}/bastions/${mill}/offer`, { to: ben.userId, wantId: "nothing" })).status).toBe(400);
+		await ok(ana, "POST", `${base}/bastions/${mill}/offer`, { to: ben.userId, wantId: gate });
+		expect((await see(ben, mill)).offer).toMatchObject({ toMe: true, want: { id: gate, name: "Gatehouse" } });
+		await ok(ben, "POST", `${base}/bastions/${mill}/offer/accept`, {});
+		expect(await see(ben, mill)).toMatchObject({ ownerId: ben.userId, mine: true, canEdit: true, offer: null });
+		expect(await see(ana, gate)).toMatchObject({ ownerId: ana.userId, mine: true, canEdit: true, offer: null });
+		expect((await see(ana, gate)).data.log.at(-1).m).toBe("Ben handed this bastion to Ana, in exchange for Mill.");
+		expect((await cy.get(`${base}/events`)).json.events.map((e: any) => e.summary)).toContain("Ana and Ben traded bastions: Mill for Gatehouse.");
+
+		// A trade is off once the bastion asked for has gone elsewhere.
+		await ok(cy, "POST", `${base}/bastions/${forge}/offer`, { to: ana.userId, wantId: gate });
+		await ok(dm, "POST", `${base}/bastions/${gate}/give`, { to: ben.userId });
+		expect((await see(cy, forge)).offer).toBeNull();
+		expect((await ana.send("POST", `${base}/bastions/${forge}/offer/accept`, {})).status).toBe(403);
+		expect((await see(cy, forge)).ownerId).toBe(cy.userId);
+	});
+
+	it("is the DM's to give outright, standing or not", async () => {
+		const hall = (await ok(dm, "POST", `${base}/bastions`, { name: "Hall of Echoes", character: "An old lord", level: 9 })).id;
+		expect((await see(dm, hall)).mine).toBe(true);
+		expect((await ana.send("POST", `${base}/bastions/${hall}/give`, { to: ana.userId })).status).toBe(403);
+		expect((await dm.send("POST", `${base}/bastions/${hall}/give`, { to: dm.userId })).status).toBe(400);
+		expect((await dm.send("POST", `${base}/bastions/${hall}/give`, { to: watcher.userId })).status).toBe(400);
+		expect((await dm.send("POST", `${base}/bastions/${hall}/give`, { to: "nobody" })).status).toBe(400);
+		await ok(dm, "POST", `${base}/bastions/${hall}/give`, { to: ana.userId });
+		const anas = await see(ana, hall);
+		expect(anas).toMatchObject({ ownerId: ana.userId, ownerName: "Ana", mine: true, canEdit: true, status: "approved", turnsWaiting: 1 });
+		expect(anas.data.log.at(-1).m).toBe("The DM gave this bastion to Ana.");
+		expect((await ok(ana, "POST", `${base}/bastions/${hall}/act`, { version: anas.version, actions: [{ type: "set", character: "Ana's ranger" }] })).data.character).toBe("Ana's ranger");
+		// The DM gives it without waiting on an offer the owner had out.
+		await ok(ana, "POST", `${base}/bastions/${hall}/offer`, { to: cy.userId });
+		await ok(dm, "POST", `${base}/bastions/${hall}/give`, { to: ben.userId });
+		expect(await see(ben, hall)).toMatchObject({ ownerId: ben.userId, offer: null });
+		expect((await cy.send("POST", `${base}/bastions/${hall}/offer/accept`, {})).status).toBe(403);
+
+		// A proposal can be given too, but not offered: it stays a proposal, now the other player's.
+		const idea = (await ok(ana, "POST", `${base}/bastions`, { name: "Half an idea" })).id;
+		expect((await ana.send("POST", `${base}/bastions/${idea}/offer`, { to: ben.userId })).status).toBe(400);
+		expect((await ben.get(`${base}/bastions/${idea}`)).status).toBe(404);
+		await ok(dm, "POST", `${base}/bastions/${idea}/give`, { to: ben.userId });
+		expect(await see(ben, idea)).toMatchObject({ status: "proposed", mine: true, canEdit: true });
+		expect((await ana.get(`${base}/bastions/${idea}`)).status).toBe(404);
+		// The DM cannot found one for someone who only watches.
+		expect((await dm.send("POST", `${base}/bastions`, { name: "For a watcher", ownerId: watcher.userId })).status).toBe(400);
+	});
+});

@@ -342,6 +342,7 @@ function Grounds(props: { st: BastionState; b: Bastion; view: BastionView }): Re
 				<h2>{view.name}</h2>
 				{view.status !== "approved" && <span className={`chip ${view.status === "returned" ? "rumour-debunked" : "secret"}`}>{view.status === "proposed" ? "Waiting for the DM" : "Sent back by the DM"}</span>}
 				<span className="muted small hide-narrow">{view.ownerName}</span>
+				{view.offer && <span className={`chip ${view.offer.toMe ? "live" : "quiet"}`}>{view.offer.toMe ? "Offered to you" : `On offer to ${view.offer.toName}`}</span>}
 				<span className="spacer" />
 				<Res label="Gold" value={fmt(b.gold)} tone={b.gold < 0 ? "bad" : "gold"} />
 				<Res label="Level" value={String(b.level)} />

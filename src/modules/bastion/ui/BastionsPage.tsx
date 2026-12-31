@@ -26,6 +26,7 @@ function List(): ReactNode {
 	const drafts = all.filter((b) => b.status === "returned");
 	const canMake = campaign.role !== "spectator";
 	const behind = standing.filter((b) => b.turnsWaiting > 0);
+	const offered = all.filter((b) => b.offer?.toMe);
 
 	return (
 		<div className="bastions">
@@ -49,6 +50,16 @@ function List(): ReactNode {
 			</p>
 			<ErrorLine error={action.error ?? list.error?.message ?? null} />
 
+			{offered.length > 0 && (
+				<>
+					<h2>Offered to you</h2>
+					<div className="bastion-cards">
+						{offered.map((b) => (
+							<Card key={b.id} b={b} />
+						))}
+					</div>
+				</>
+			)}
 			{isDm && waiting.length > 0 && (
 				<>
 					<h2>Waiting for your word</h2>
@@ -139,6 +150,7 @@ function Card(props: { b: BastionCard }): ReactNode {
 				<div className="row wrap tight">
 					{b.status === "proposed" && <span className="chip secret">Proposal</span>}
 					{b.status === "returned" && <span className="chip rumour-debunked">Sent back</span>}
+					{b.offer && <span className={`chip ${b.offer.toMe ? "live" : "quiet"}`}>{b.offer.toMe ? (b.offer.want ? `Offered to you for ${b.offer.want.name}` : "Offered to you") : `On offer to ${b.offer.toName}`}</span>}
 					{b.turnsWaiting > 0 && <span className="chip live">{b.turnsWaiting === 1 ? "Turn waiting" : `${b.turnsWaiting} turns waiting`}</span>}
 					{s.pending && <span className="chip live">Event waiting</span>}
 					<span className="chip quiet">Level {s.level}</span>
@@ -190,12 +202,14 @@ function NewBastion(props: { onClose: () => void }): ReactNode {
 			{isDm && (
 				<Field label="Player">
 					<select value={owner} onChange={(e) => setOwner(e.target.value)}>
-						{campaign.members.map((m) => (
-							<option key={m.userId} value={m.userId}>
-								{m.name}
-								{m.userId === user.id ? " (you)" : ""}
-							</option>
-						))}
+						{campaign.members
+							.filter((m) => m.role !== "spectator")
+							.map((m) => (
+								<option key={m.userId} value={m.userId}>
+									{m.name}
+									{m.userId === user.id ? " (you)" : ""}
+								</option>
+							))}
 					</select>
 				</Field>
 			)}

@@ -51,6 +51,7 @@ The full design, and what comes later (factions, clocks, Discord announcements, 
 
 **Bastions**
 - Players propose a bastion and the DM approves it; rooms are placed on a snap-to-grid plan with art by size, and bastion turns issue orders. See PLAN.md section 8.
+- A bastion can change hands: its owner offers it to another player, as a gift or in trade for one of theirs, and it passes over when they accept. The DM can found one for a player, or give any bastion to someone outright.
 
 **Not built yet, though the plan lists it:** maps drawn as rooms joined by lines (only hex maps and
 picture maps exist), a travel-time helper, undo outside downtime, restoring a campaign from a backup file, live updates

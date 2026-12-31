@@ -28,6 +28,7 @@ import {
 	specSpace,
 } from "../rules.ts";
 import { type BastionState, fmt } from "./Builder.tsx";
+import { OfferNotice, Ownership } from "./Handover.tsx";
 import { Thumb } from "./Room.tsx";
 
 /** A text box that makes its change when you leave it or press Enter, not on every key. */
@@ -337,6 +338,7 @@ export function OverviewPanel(props: { st: BastionState; b: Bastion; view: Basti
 	return (
 		<div className="b-panel">
 			<div className="b-panel-body">
+				<OfferNotice st={st} view={view} />
 				{view.status !== "approved" && (
 					<section className={`b-proposal ${view.status}`}>
 						<h3>{view.status === "proposed" ? "A proposal, waiting for the DM" : "Sent back by the DM"}</h3>
@@ -574,6 +576,8 @@ export function OverviewPanel(props: { st: BastionState; b: Bastion; view: Basti
 						<ErrorLine error={action.error} />
 					</details>
 				)}
+
+				<Ownership st={st} view={view} />
 
 				<details open>
 					<summary>Ledger</summary>
