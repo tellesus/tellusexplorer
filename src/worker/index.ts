@@ -27,6 +27,8 @@ const app = new Hono<App>();
 
 app.onError((err, c) => {
 	if (err instanceof HttpError) return c.json({ error: err.message }, err.status as ContentfulStatusCode);
+	// The message goes first, on its own: the hosted log keeps the stack but can drop its first line.
+	console.error(`${c.req.method} ${new URL(c.req.url).pathname} failed: ${err instanceof Error ? err.message : String(err)}`);
 	console.error(err);
 	return c.json({ error: "Something went wrong on the server." }, 500);
 });

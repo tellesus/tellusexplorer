@@ -100,23 +100,25 @@ npm run typecheck
 It runs on Cloudflare's free plan: one Worker, a D1 database, an R2 bucket for pictures, and one Durable Object per campaign that carries live updates.
 
 1. Sign in to Cloudflare: `npx cf auth login`
-2. Deploy: `npm run deploy`. The first deploy creates the database and the bucket. Note the site's address it reports.
-3. Create a Discord application at https://discord.com/developers/applications. Under OAuth2, add the redirect
-   `https://<your site's address>/api/auth/discord/callback`, and copy the client ID and client secret.
-4. Give them to the Worker. Put them in a file named `.prod.vars` (it is ignored by git):
+2. Turn on R2 for the account, once, in the Cloudflare dashboard (R2 Object Storage in the left menu). Cloudflare
+   only allows this from the dashboard. You do not need to create a bucket.
+3. Create a Discord application at https://discord.com/developers/applications. The site's address will be
+   `https://tellus-explorer.<your account's workers.dev name>.workers.dev`. On the application's OAuth2 page, add the
+   redirect `https://<your site's address>/api/auth/discord/callback`. The client ID is the application ID. The
+   client secret comes from Reset Secret on that same page; it is not the public key shown on the first page.
+4. Put both in a file named `.prod.vars` (it is ignored by git):
 
    ```
    DISCORD_CLIENT_ID=...
    DISCORD_CLIENT_SECRET=...
    ```
 
-   then run `npx cf deploy --secrets-file .prod.vars`.
+5. Deploy: `npx cf deploy --secrets-file .prod.vars`. The first deploy creates the database and the bucket and
+   reports the site's address. It refuses to run without the two secrets.
 
-These steps follow Cloudflare's documentation and `cf deploy --dry-run` passes, but a real deploy has not been done
-yet, so expect to adjust a detail. If step 2 refuses to deploy because the two secrets are missing, do steps 3 and 4
-first using the address Cloudflare shows for the Worker.
+Later deploys are just `npm run deploy`; the secrets stay. To change one, edit `.prod.vars` and run step 5 again.
 
-Until step 4 is done nobody can sign in to the deployed site. The database sets itself up on the first visit, and
+The database sets itself up on the first visit, and
 again whenever a new file is added to `migrations/`.
 
 Posting news to a Discord channel is separate from sign-in and needs no application: each DM pastes a channel's

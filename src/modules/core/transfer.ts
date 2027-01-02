@@ -263,7 +263,10 @@ transferApi.post("/import", requireUser, async (c) => {
 
 	// ----- write it all at once: either the whole campaign arrives or none of it -----
 	const columns = new Map<string, Set<string>>();
-	for (const r of await all<{ t: string; c: string }>(db, "SELECT m.name AS t, p.name AS c FROM sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.type = 'table'")) {
+	// Only the tables written below are asked about: on Cloudflare the database also holds tables of
+	// its own (_cf_KV), and asking for their columns is refused, which fails the whole query.
+	const wanted = JSON.stringify(["campaigns", "members", ...SPECS.map((s) => s.t)]);
+	for (const r of await all<{ t: string; c: string }>(db, "SELECT m.name AS t, p.name AS c FROM sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.type = 'table' AND m.name IN (SELECT value FROM json_each(?))", wanted)) {
 		if (!columns.has(r.t)) columns.set(r.t, new Set());
 		columns.get(r.t)!.add(r.c);
 	}
